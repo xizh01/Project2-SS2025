@@ -1,0 +1,420 @@
+{
+  "version": "5.3.1",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "dimension",
+      "points": [
+        [
+          435,
+          100
+        ],
+        [
+          475,
+          115
+        ]
+      ],
+      "group_id": null,
+      "description": "Dimension 4.500",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          678,
+          124
+        ],
+        [
+          710,
+          135
+        ]
+      ],
+      "group_id": null,
+      "description": "Dimension 1.100",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          678,
+          135
+        ],
+        [
+          710,
+          148
+        ]
+      ],
+      "group_id": null,
+      "description": "Tolerance +.001/-.000",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          676,
+          155
+        ],
+        [
+          735,
+          166
+        ]
+      ],
+      "group_id": null,
+      "description": "Geometric Tolerance .001 A B C",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          800,
+          172
+        ],
+        [
+          830,
+          183
+        ]
+      ],
+      "group_id": null,
+      "description": "Radius R.010",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          890,
+          188
+        ],
+        [
+          948,
+          200
+        ]
+      ],
+      "group_id": null,
+      "description": "Geometric Tolerance .010 A B C",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          670,
+          328
+        ],
+        [
+          725,
+          340
+        ]
+      ],
+      "group_id": null,
+      "description": "Chamfer 2X Ø.40x45°",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          665,
+          360
+        ],
+        [
+          680,
+          372
+        ]
+      ],
+      "group_id": null,
+      "description": "Quantity 4X",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          455,
+          390
+        ],
+        [
+          500,
+          402
+        ]
+      ],
+      "group_id": null,
+      "description": "Dimension 2X .400",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          460,
+          420
+        ],
+        [
+          530,
+          432
+        ]
+      ],
+      "group_id": null,
+      "description": "Hole Ø.128 THRU",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          650,
+          460
+        ],
+        [
+          710,
+          472
+        ]
+      ],
+      "group_id": null,
+      "description": "Hole Ø.53 THRU",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          220,
+          478
+        ],
+        [
+          275,
+          490
+        ]
+      ],
+      "group_id": null,
+      "description": "Dimension 2X 1.036",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          455,
+          535
+        ],
+        [
+          500,
+          547
+        ]
+      ],
+      "group_id": null,
+      "description": "Dimension 3X .125",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          455,
+          548
+        ],
+        [
+          495,
+          560
+        ]
+      ],
+      "group_id": null,
+      "description": "Dimension 1.000",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          676,
+          409
+        ],
+        [
+          710,
+          420
+        ]
+      ],
+      "group_id": null,
+      "description": "Diameter Ø.438",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          450,
+          412
+        ],
+        [
+          505,
+          423
+        ]
+      ],
+      "group_id": null,
+      "description": "Radius 2X R.125",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          425,
+          508
+        ],
+        [
+          455,
+          519
+        ]
+      ],
+      "group_id": null,
+      "description": "Radius R.125",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          620,
+          545
+        ],
+        [
+          645,
+          556
+        ]
+      ],
+      "group_id": null,
+      "description": "Dimension .063",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          890,
+          550
+        ],
+        [
+          940,
+          562
+        ]
+      ],
+      "group_id": null,
+      "description": "Radius 2X R.063",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          676,
+          618
+        ],
+        [
+          735,
+          629
+        ]
+      ],
+      "group_id": null,
+      "description": "Geometric Tolerance +.005 A B C",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          800,
+          625
+        ],
+        [
+          830,
+          636
+        ]
+      ],
+      "group_id": null,
+      "description": "Radius R.188",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          890,
+          635
+        ],
+        [
+          948,
+          647
+        ]
+      ],
+      "group_id": null,
+      "description": "Geometric Tolerance .005 A B C",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          890,
+          678
+        ],
+        [
+          915,
+          689
+        ]
+      ],
+      "group_id": null,
+      "description": "Dimension .188",
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "dimension",
+      "points": [
+        [
+          890,
+          689
+        ],
+        [
+          938,
+          700
+        ]
+      ],
+      "group_id": null,
+      "description": "Tolerance +.005/-.000",
+      "shape_type": "rectangle",
+      "flags": {}
+    }
+    // Note: Dimensions from the table (e.g., 0.0787, 1.3783...) are omitted as they describe properties rather than geometric features on the drawing itself.
+    // Placeholder coordinates need to be replaced with actual pixel values from an annotation tool.
+  ],
+  "imagePath": "sc23480820-A_image0.jpg",
+  "imageData": null,
+  "imageHeight": 1000, // Placeholder - Replace with actual image height
+  "imageWidth": 1294 // Placeholder - Replace with actual image width
+}
