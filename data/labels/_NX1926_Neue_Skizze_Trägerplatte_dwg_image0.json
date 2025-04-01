@@ -3,7 +3,7 @@
   "flags": {},
   "shapes": [
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           1589.875,
@@ -21,7 +21,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           1664.875,
@@ -39,7 +39,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           1852.375,
@@ -57,7 +57,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           2512.375,
@@ -75,7 +75,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           1666.125,
@@ -93,7 +93,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           2147.375,
@@ -111,7 +111,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           377.3750000000001,
@@ -129,7 +129,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           628.6250000000001,
@@ -147,7 +147,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           1291.125,
@@ -165,7 +165,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           2514.875,
@@ -183,7 +183,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           1072.375,
@@ -201,7 +201,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           2192.375,
@@ -219,7 +219,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           2377.375,
@@ -237,7 +237,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           1893.625,
@@ -255,7 +255,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           2518.625,
@@ -273,7 +273,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           2599.875,
@@ -291,7 +291,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           2766.125,
@@ -309,7 +309,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           3022.375,
@@ -327,7 +327,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           3503.625,
@@ -345,7 +345,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           3008.625,
@@ -363,7 +363,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           3082.375,
@@ -381,7 +381,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           3268.625,
@@ -399,7 +399,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           3506.125,
@@ -417,7 +417,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           4337.375,
@@ -435,7 +435,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           4429.875,
@@ -453,7 +453,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           3916.125,
@@ -471,7 +471,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           3946.125,
@@ -489,7 +489,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           4494.875,
@@ -507,7 +507,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           3917.375,
@@ -525,7 +525,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           4309.875,
@@ -543,7 +543,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           3236.125,
@@ -561,7 +561,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           2518.625,
@@ -587,7 +587,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           919.8750000000001,
@@ -613,7 +613,7 @@
       "mask": null
     },
     {
-      "label": "dimensions",
+      "label": "dimension",
       "points": [
         [
           1181.125,

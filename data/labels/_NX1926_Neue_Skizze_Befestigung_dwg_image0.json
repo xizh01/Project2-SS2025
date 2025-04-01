@@ -410,7 +410,7 @@
       "shape_type": "rectangle",
       "flags": {}
     }
-    // Note: Dimensions from the table (e.g., 0.0787, 1.3783...) are omitted as they describe properties rather than geometric features on the drawing itself.
+    // Note: dimension from the table (e.g., 0.0787, 1.3783...) are omitted as they describe properties rather than geometric features on the drawing itself.
     // Placeholder coordinates need to be replaced with actual pixel values from an annotation tool.
   ],
   "imagePath": "sc23480820-A_image0.jpg",
