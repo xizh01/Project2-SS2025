@@ -12,7 +12,8 @@ Ella Pak
 -
 
 Angelique Schygulla
--
--
+- setup labelme
+- sorting test data for labelme
+- (in process) going through ViLD and GroupViT documentations
 
 
