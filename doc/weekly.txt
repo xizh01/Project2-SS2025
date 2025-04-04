@@ -4,8 +4,9 @@ Robin Bartels
 -
 
 Felix Dirksen
--
--
+- setup labelme
+- labeled test-set-1 
+- researched ClipSeq
 
 Ella Pak
 -
