@@ -8,16 +8,16 @@ gantt
     title Project plan
     dateFormat  YYYY-MM-DD
     section research
-    Research CLIP-Seq         :active,   des1, 2025-03-27, 2025-04-04
-    Research SAM              :active,   des1, 2025-03-27, 2025-04-04
-    Research SeqGPT           :active,   des1, 2025-03-27, 2025-04-04
-    Research GroupViT & ViLD  :active,   des1, 2025-03-27, 2025-04-04
+    Research CLIP-Seg         :active,   des1, 2025-03-27, 2025-04-11
+    Research SAM              :active,   des1, 2025-03-27, 2025-04-11
+    Research SegGPT           :active,   des1, 2025-03-27, 2025-04-11
+    Research GroupViT & ViLD  :active,   des1, 2025-03-27, 2025-04-11
     section exercises
     Label images              :active,   des1, 2025-03-27, 2025-04-04
-    Test CLIP-Seq             :active,   des1, 2025-04-04, 2025-04-11
-    Test SAM                  :active,   des1, 2025-04-04, 2025-04-11
-    Test SeqGPT               :active,   des1, 2025-04-04, 2025-04-11
-    Test GroupViT             :active,   des1, 2025-04-04, 2025-04-11
+    Test CLIP-Seg             :active,   des1, 2025-04-04, 2025-04-18
+    Test SAM                  :active,   des1, 2025-04-04, 2025-04-18
+    Test SegGPT               :active,   des1, 2025-04-04, 2025-04-18
+    Test GroupViT             :active,   des1, 2025-04-04, 2025-04-18
 
     section milestones
 
