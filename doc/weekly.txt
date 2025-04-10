@@ -4,14 +4,22 @@ Robin Bartels
 - labeled test-set-3
 - setup and tested local SAM without prompting
 
+
 Felix Dirksen
-- setup labelme
-- labeled test-set-1 
-- researched ClipSeq
+- Setup labelme
+- Labeled test-set-1 
+- Researched ClipSeg
+
+- Analyzed ClipSeg paper
+- Researched ClipSeg functionality
+- Created first ClipSeg prediction notebook
+- Prepared ClipSeg functionality presentation 
+
 
 Ella Pak
 -
 -
+
 
 Angelique Schygulla
 - setup labelme
