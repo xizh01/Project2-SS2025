@@ -1,7 +1,8 @@
 Datum
 Robin Bartels
 - setup labelme
--
+- labeled test-set-3
+- setup and tested local SAM without prompting
 
 Felix Dirksen
 - setup labelme
