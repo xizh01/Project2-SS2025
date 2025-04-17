@@ -1,0 +1,131 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Projekt 1
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[12pt]{article}
+
+\usepackage[left=30mm, top=25mm, right=25mm, bottom=25mm]{geometry}
+\usepackage{microtype}
+\usepackage[german]{babel}
+\usepackage[utf8x]{inputenc}
+\usepackage{amsmath}
+\usepackage{icomma}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{wrapfig}
+%\usepackage[colorinlistoftodos]{todonotes}
+\usepackage{acronym}
+%\usepackage{url}
+\usepackage{parskip}
+\usepackage{listings}
+\usepackage{caption}    % Package to exclude figures from LoF in appendix
+\usepackage{subcaption}
+\usepackage{xcolor} %red, green, blue, yellow, cyan, magenta, black, white
+\usepackage{biblatex}
+\usepackage{hyperref}
+
+\graphicspath{{img/}}
+
+% Set Indentation of new paragraphs to 0pt
+\setlength{\parindent}{0pt}
+
+\newcommand{\autor}[1]{\textit{(Verfasser: #1)}}
+
+% Set style for code
+\definecolor{codegreen}{RGB}{28,172,0} % color values Red, Green, Blue
+\definecolor{codepurple}{RGB}{170,55,241}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{brown},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=8pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4
+}
+
+\lstset{style=mystyle}
+\newcommand{\sklearn}{\texttt{scikit-learn} }
+
+%\usepackage{fancyhdr}
+%\pagestyle{fancy}
+\begin{document}
+
+% Titelseite
+\begin{titlepage}
+\newcommand{\HRule}{\rule{\linewidth}{0.1mm}}
+\center % Center everything on the page
+
+% Großer Titel
+\HRule \\[0.5cm]
+{ \huge \bfseries Anwendung von Vision Language Modellen auf technische Zeichnungen}\\[0.1cm] % Title of your Homework/assignment
+\HRule \\[1.0cm]
+
+% Untertitel
+\textsc{\Large Projektdokumentation}\\[0.5cm] % heading course Number
+im Studiengang Angewandte Künstliche Intelligenz (AKI)\\
+Fakultät Elektrotechnik, Medizintechnik und Informatik\\
+an der Hochschule für Technik, Wirtschaft und Medien Offenburg\\[1.5cm] % Minor heading
+
+% Autoren
+\begin{minipage}{0.4\textwidth} \large
+    \emph{Autoren:}
+    \vspace{5mm}
+    \begin{flushleft}
+        Ella Pak  (000000)
+    \end{flushleft}
+    \vspace{2mm}
+    \begin{flushleft}
+        Angelique Schigulla (000000)
+    \end{flushleft}
+    \vspace{2mm}
+    \begin{flushleft}
+        Felix Dirksen (190562)
+    \end{flushleft}
+    \vspace{2mm}
+    \begin{flushleft}
+        Robin Bartels (000000)
+    \end{flushleft}
+\end{minipage}
+\begin{minipage}{0.4\textwidth}
+    \begin{flushright} \large
+        \emph{Betreuer:}\\
+        \vspace{2mm}
+        Dr. Xiao Zhao 
+    \end{flushright}
+\end{minipage}\\[1cm]
+
+\vspace{15mm}
+
+{\large Sommersemester 2025}
+
+\vspace{5mm}
+
+{\large \today}\\[0.5cm] % Date, change the \today to a set date if you want to be precise
+\vfill % Fill the rest of the page with white-space
+
+\end{titlepage}
+
+% Inhaltsverzeichnis
+\newpage
+\tableofcontents          % Required
+
+% Do not edit the below sections, enter all details in respective chapters
+% Add the images/screen-shorts to the image folder and insert them in the respective chapters
+\acresetall
+
+\input{chapters/00_projektziel}
+
+\end{document}
