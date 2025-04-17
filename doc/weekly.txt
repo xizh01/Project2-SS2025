@@ -17,8 +17,9 @@ Felix Dirksen
 
 
 Ella Pak
--
--
+- setup labelme
+- labeled test-set 2
+- create a Gantt-chart
 
 
 Angelique Schygulla
