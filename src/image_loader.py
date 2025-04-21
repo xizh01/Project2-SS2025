@@ -10,9 +10,7 @@ def is_image(filename: str) -> bool:
 
 def load_images(folder: str = "../data/test_drawings") -> list[MatLike]:
     paths = os.listdir(folder)
-    imgs = [
-        cv2.imread(os.path.join(folder, filename), cv2.IMREAD_GRAYSCALE) for filename in paths if is_image(filename)
-    ]
+    imgs = [cv2.imread(os.path.join(folder, filename)) for filename in paths if is_image(filename)]
 
     # Filter and print all unreadable images
     imgs_filtered = []
@@ -26,4 +24,4 @@ def load_images(folder: str = "../data/test_drawings") -> list[MatLike]:
 
 
 if __name__ == "__main__":
-    print(len(load_images("data/test_drawings")))
+    load_images("data/test_drawings")
