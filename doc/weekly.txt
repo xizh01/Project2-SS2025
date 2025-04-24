@@ -16,6 +16,11 @@ Felix Dirksen
 - Prepared ClipSeg functionality presentation 
 
 - Added project documentation LaTeX template
+- Improved clip seg notebook code
+- Added image loading function
+- Researched and fixed umlaut bug
+- Added clip seg binary mask & bounding box functions
+- Started with binary mask & bbox visualisation
 
 
 Ella Pak
