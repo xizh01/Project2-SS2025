@@ -20,7 +20,7 @@ def prepare_image_for_model(img_arr: MatLike) -> MatLike:
     dilated_img = cv2.dilate(inverted_img, kernel, iterations=1)  # Making Measurements and Lines Thicker
     invert_dilated_img = cv2.bitwise_not(dilated_img)
 
-    new_width = 352 * 2  # Width would be 704
+    new_width = 352 * 4  # Width would be 1408...
     ratio = new_width / width  # We need this ratio to keep the proportional height and width relationship of the image
     new_height = int(height * ratio)  # To define our new height, we just have to multiply our current height with the calculated ratio
     new_dimensions = (new_width, new_height)
