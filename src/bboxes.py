@@ -1,3 +1,5 @@
+import os
+import json
 import numpy as np
 
 
@@ -74,7 +76,7 @@ class BoundingBoxPipeline:
         t_a = self.img_shape[1] * self.img_shape[0] / 100 * area_thresehold_pct
 
         # bbox area: (xmax - xmin) * (ymax - ymin)
-        self.bboxes = self.bboxes[(self.bboxes[:, 2] - self.bboxes[:, 0]) * (self.bboxes[:, 3] - self.bboxes[:, 1]) < t_a]
+        self.bboxes = self.bboxes[bboxes_area(self.bboxes) < t_a]
 
         print(f"Removed {self.count_changes()} too big boxes.")
         return self
@@ -148,4 +150,93 @@ def combine_boxes(b1: np.ndarray, b2: np.ndarray) -> np.ndarray:
             max(b1[2], b2[2]),  # xmax
             max(b1[3], b2[3]),  # ymax
         ]
+    )
+
+
+# Expected shape [[x,y], [x,y], ...]
+def polygon_to_bbox(polygon: list[list[float, float]]) -> np.ndarray:
+    min_x, max_x = np.inf, 0
+    min_y, max_y = np.inf, 0
+
+    for x, y in polygon:
+        if x < min_x:
+            min_x = x
+        elif x > max_x:
+            max_x = x
+        if y < min_y:
+            min_y = y
+        elif y > max_y:
+            max_y = y
+
+    return np.array([min_x, min_y, max_x, max_y])
+
+
+def bboxes_area(bboxes: np.ndarray) -> np.ndarray:
+    return (bboxes[:, 2] - bboxes[:, 0]) * (bboxes[:, 3] - bboxes[:, 1])
+
+
+def bboxes_to_mask(bboxes: np.ndarray, img_shape: tuple[int, int]) -> np.ndarray:
+    mask = np.zeros(img_shape, dtype=bool)
+    for x1, y1, x2, y2 in bboxes:
+        mask[int(y1) : min(int(y2), img_shape[0]), int(x1) : min(int(x2), img_shape[0])] = True
+
+    return mask
+
+
+# Calculates overlap in percent
+def overlap_pct(bboxes_true: np.ndarray, bboxes_pred: np.ndarray, img_shape: tuple[int, int]) -> float:
+    mask_true = bboxes_to_mask(bboxes_true, img_shape)
+    mask_pred = bboxes_to_mask(bboxes_pred, img_shape)
+
+    mask_overlap = mask_pred & mask_true
+    mask_union = mask_pred | mask_true
+
+    # Formula: https://stackoverflow.com/questions/25349178/calculating-percentage-of-bounding-box-overlap-for-image-detector-evaluation
+    return mask_overlap.sum() / mask_union.sum()
+
+
+def labelme_json_to_bboxes(path: str) -> np.ndarray:
+    bboxes = []
+    with open(path, "r", encoding="utf-8") as file:
+        labels = json.load(file)
+
+    for shape in labels["shapes"]:
+        match shape["shape_type"]:
+            case "rectangle":
+                bboxes.append(np.array(shape["points"]).flatten())
+            case "polygon":
+                bboxes.append(polygon_to_bbox(shape["points"]))
+                pass
+            case shape:
+                print(f"Unkown shape type: {shape}")
+
+    return np.array(bboxes)
+
+
+# Returns dict with key: filename, value: image as cv2.MatLike
+def load_labels_as_bboxes(folder: str = "../data/labels") -> dict[str, np.ndarray]:
+    filenames = os.listdir(folder)
+    label_paths = [os.path.join(folder, filename) for filename in filenames if filename.endswith(".json")]
+
+    # Filter and print all unreadable images
+    labels_filtered = {}
+    for i in range(len(label_paths)):
+        try:
+            labels_filtered[filenames[i]] = labelme_json_to_bboxes(label_paths[i])
+        except Exception as ex:
+            print(f"Warning: Can not read file {filenames[i]}: ", ex)
+
+    print(f"Loaded {len(labels_filtered)} label files as bounding box lists.")
+
+    return labels_filtered
+
+
+if __name__ == "__main__":
+    labels = load_labels_as_bboxes("./data/labels")
+    print(
+        overlap_pct(
+            labels["_NX1926_Neue_Skizze_Befestigung_dwg_image0.json"],
+            labels["_NX1926_Neue_Skizze_Dreistern_dwg_image0.json"],
+            (4961, 3508),
+        )
     )
