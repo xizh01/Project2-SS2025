@@ -1,6 +1,7 @@
 import os
 import json
 import numpy as np
+import matplotlib.pyplot as plt
 
 
 class BoundingBoxPipeline:
@@ -182,9 +183,66 @@ def overlap_pct(bboxes_true: np.ndarray, bboxes_pred: np.ndarray, img_shape: tup
 
     mask_overlap = mask_pred & mask_true
     mask_union = mask_pred | mask_true
+    sum_union = mask_union.sum()
 
-    # Formula: https://stackoverflow.com/questions/25349178/calculating-percentage-of-bounding-box-overlap-for-image-detector-evaluation
-    return mask_overlap.sum() / mask_union.sum()
+    return 0.0 if sum_union == 0 else mask_overlap.sum() / sum_union
+
+
+def show_masks(*masks: list[np.ndarray]):
+    plt.figure(figsize=(12 * len(masks), 12))
+    for i, mask in enumerate(masks):
+        plt.subplot(1, len(masks), i + 1)
+        plt.imshow(mask, cmap="gray")
+        plt.xticks([]), plt.yticks([])
+    plt.show()
+
+
+# Formula: https://stackoverflow.com/questions/25349178/calculating-percentage-of-bounding-box-overlap-for-image-detector-evaluation
+def calc_bbox_iou(bb1: np.ndarray, bb2: np.ndarray):
+    x1 = max(bb1[0], bb2[0])
+    y1 = max(bb1[1], bb2[1])
+    x2 = min(bb1[2], bb2[2])
+    y2 = min(bb1[3], bb2[3])
+
+    intersection_area = (x2 - x1) * (y2 - y1)
+
+    bb1_area = (bb1[2] - bb1[0]) * (bb1[3] - bb1[1])
+    bb2_area = (bb2[2] - bb2[0]) * (bb2[3] - bb2[1])
+
+    return intersection_area / float(bb1_area + bb2_area - intersection_area)
+
+
+def calc_eval_metrics(bboxes_true: np.ndarray, bboxes_pred: np.ndarray, iou_threshold: float = 0.4) -> tuple[float, float, float, int]:
+    TP = 0
+    FP = 0
+    FN = 0
+
+    matched_true = set()
+
+    for pred in bboxes_pred:
+        match_found = False
+        for i, true in enumerate(bboxes_true):
+            if i in matched_true:
+                continue
+            iou = calc_bbox_iou(true, pred)
+            if iou < iou_threshold:
+                continue
+            match_found = True
+            matched_true.add(i)
+            break
+        if match_found:
+            TP += 1
+        else:
+            FP += 1
+
+    FN = len(bboxes_true) - len(matched_true)
+
+    precision = TP / (TP + FP) if (TP + FP) > 0 else 0
+    recall = TP / (TP + FN) if (TP + FN) > 0 else 0
+    f1_score = 2 * (precision * recall) / (precision + recall) if (precision + recall) > 0 else 0
+    support = len(bboxes_true)
+
+    return precision, recall, f1_score, support
 
 
 def labelme_json_to_bboxes(path: str) -> np.ndarray:
