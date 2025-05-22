@@ -155,20 +155,12 @@ def combine_boxes(b1: np.ndarray, b2: np.ndarray) -> np.ndarray:
 
 # Expected shape [[x,y], [x,y], ...]
 def polygon_to_bbox(polygon: list[list[float, float]]) -> np.ndarray:
-    min_x, max_x = np.inf, 0
-    min_y, max_y = np.inf, 0
+    bbox = np.array([np.inf, np.inf, 0, 0])
 
     for x, y in polygon:
-        if x < min_x:
-            min_x = x
-        elif x > max_x:
-            max_x = x
-        if y < min_y:
-            min_y = y
-        elif y > max_y:
-            max_y = y
+        bbox = np.array([min(x, bbox[0]), min(y, bbox[1]), max(x, bbox[2]), max(y, bbox[3])])
 
-    return np.array([min_x, min_y, max_x, max_y])
+    return bbox
 
 
 def bboxes_area(bboxes: np.ndarray) -> np.ndarray:
@@ -232,11 +224,12 @@ def load_labels_as_bboxes(folder: str = "../data/labels") -> dict[str, np.ndarra
 
 
 if __name__ == "__main__":
-    labels = load_labels_as_bboxes("./data/labels")
-    print(
-        overlap_pct(
-            labels["_NX1926_Neue_Skizze_Befestigung_dwg_image0.json"],
-            labels["_NX1926_Neue_Skizze_Dreistern_dwg_image0.json"],
-            (4961, 3508),
-        )
-    )
+    labelme_json_to_bboxes("./data/labels/Demo_Pruefteil_260_ZEICHNUNG_1.json")
+    # labels = load_labels_as_bboxes("./data/labels")
+    # print(
+    # overlap_pct(
+    # labels["_NX1926_Neue_Skizze_Befestigung_dwg_image0.json"],
+    # labels["_NX1926_Neue_Skizze_Dreistern_dwg_image0.json"],
+    # (4961, 3508),
+    # )
+    # )
