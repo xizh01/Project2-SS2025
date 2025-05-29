@@ -3,9 +3,11 @@ import json
 import numpy as np
 import matplotlib.pyplot as plt
 
+from numpy.typing import NDArray
+
 
 class BoundingBoxPipeline:
-    def __init__(self, bboxes: np.ndarray, img_shape: tuple[int, int]):
+    def __init__(self, bboxes: NDArray, img_shape: tuple[int, int]):
         self.bboxes = bboxes
         self.bbox_count = len(self.bboxes)
         self.img_shape = img_shape
@@ -130,7 +132,7 @@ class BoundingBoxPipeline:
         self.bbox_count = len(self.bboxes)
         return old_count - self.bbox_count
 
-    def output(self) -> np.ndarray:
+    def output(self) -> NDArray:
         return self.bboxes
 
 
@@ -139,11 +141,11 @@ def is_intersecting_1D(min1: float, min2: float, max1: float, max2: float) -> bo
 
 
 # (xmin, ymin, xmax, ymax)
-def is_intersecting(b1: np.ndarray, b2: np.ndarray) -> bool:
+def is_intersecting(b1: NDArray, b2: NDArray) -> bool:
     return is_intersecting_1D(b1[0], b2[0], b1[2], b2[2]) and is_intersecting_1D(b1[1], b2[1], b1[3], b2[3])
 
 
-def combine_boxes(b1: np.ndarray, b2: np.ndarray) -> np.ndarray:
+def combine_boxes(b1: NDArray, b2: NDArray) -> NDArray:
     return np.array(
         [
             min(b1[0], b2[0]),  # xmin
@@ -155,7 +157,7 @@ def combine_boxes(b1: np.ndarray, b2: np.ndarray) -> np.ndarray:
 
 
 # Expected shape [[x,y], [x,y], ...]
-def polygon_to_bbox(polygon: list[list[float, float]]) -> np.ndarray:
+def polygon_to_bbox(polygon: list[list[float]]) -> NDArray:
     bbox = np.array([np.inf, np.inf, 0, 0])
 
     for x, y in polygon:
@@ -164,11 +166,11 @@ def polygon_to_bbox(polygon: list[list[float, float]]) -> np.ndarray:
     return bbox
 
 
-def bboxes_area(bboxes: np.ndarray) -> np.ndarray:
+def bboxes_area(bboxes: NDArray) -> NDArray:
     return (bboxes[:, 2] - bboxes[:, 0]) * (bboxes[:, 3] - bboxes[:, 1])
 
 
-def bboxes_to_mask(bboxes: np.ndarray, img_shape: tuple[int, int]) -> np.ndarray:
+def bboxes_to_mask(bboxes: NDArray, img_shape: tuple[int, int]) -> NDArray:
     mask = np.zeros(img_shape, dtype=bool)
     for x1, y1, x2, y2 in bboxes:
         mask[int(y1) : min(int(y2), img_shape[0]), int(x1) : min(int(x2), img_shape[0])] = True
@@ -177,7 +179,7 @@ def bboxes_to_mask(bboxes: np.ndarray, img_shape: tuple[int, int]) -> np.ndarray
 
 
 # Calculates overlap in percent
-def overlap_pct(bboxes_true: np.ndarray, bboxes_pred: np.ndarray, img_shape: tuple[int, int]) -> float:
+def overlap_pct(bboxes_true: NDArray, bboxes_pred: NDArray, img_shape: tuple[int, int]) -> float:
     mask_true = bboxes_to_mask(bboxes_true, img_shape)
     mask_pred = bboxes_to_mask(bboxes_pred, img_shape)
 
@@ -188,17 +190,18 @@ def overlap_pct(bboxes_true: np.ndarray, bboxes_pred: np.ndarray, img_shape: tup
     return 0.0 if sum_union == 0 else mask_overlap.sum() / sum_union
 
 
-def show_masks(*masks: list[np.ndarray]):
+def show_masks(*masks: list[NDArray]):
     plt.figure(figsize=(12 * len(masks), 12))
     for i, mask in enumerate(masks):
         plt.subplot(1, len(masks), i + 1)
         plt.imshow(mask, cmap="gray")
-        plt.xticks([]), plt.yticks([])
+        plt.xticks([])
+        plt.yticks([])
     plt.show()
 
 
 # Formula: https://stackoverflow.com/questions/25349178/calculating-percentage-of-bounding-box-overlap-for-image-detector-evaluation
-def calc_bbox_iou(bb1: np.ndarray, bb2: np.ndarray):
+def calc_bbox_iou(bb1: NDArray, bb2: NDArray):
     x1 = max(bb1[0], bb2[0])
     y1 = max(bb1[1], bb2[1])
     x2 = min(bb1[2], bb2[2])
@@ -212,7 +215,7 @@ def calc_bbox_iou(bb1: np.ndarray, bb2: np.ndarray):
     return intersection_area / float(bb1_area + bb2_area - intersection_area)
 
 
-def calc_eval_metrics(bboxes_true: np.ndarray, bboxes_pred: np.ndarray, iou_threshold: float = 0.4) -> tuple[float, float, float, int]:
+def calc_eval_metrics(bboxes_true: NDArray, bboxes_pred: NDArray, iou_threshold: float = 0.4) -> tuple[float, float, float, int]:
     TP = 0
     FP = 0
     FN = 0
@@ -245,7 +248,7 @@ def calc_eval_metrics(bboxes_true: np.ndarray, bboxes_pred: np.ndarray, iou_thre
     return precision, recall, f1_score, support
 
 
-def labelme_json_to_bboxes(path: str) -> np.ndarray:
+def labelme_json_to_bboxes(path: str) -> NDArray:
     bboxes = []
     with open(path, "r", encoding="utf-8") as file:
         labels = json.load(file)
@@ -264,7 +267,7 @@ def labelme_json_to_bboxes(path: str) -> np.ndarray:
 
 
 # Returns dict with key: filename, value: image as cv2.MatLike
-def load_labels_as_bboxes(folder: str = "../data/labels") -> dict[str, np.ndarray]:
+def load_labels_as_bboxes(folder: str = "../data/labels") -> dict[str, NDArray]:
     filenames = os.listdir(folder)
     label_paths = [os.path.join(folder, filename) for filename in filenames if filename.endswith(".json")]
 
