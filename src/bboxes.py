@@ -11,7 +11,6 @@ class BoundingBoxPipeline:
         self.bboxes = bboxes
         self.bbox_count = len(self.bboxes)
         self.img_shape = img_shape
-        pass
 
     def remove_edge_bboxes(self, edge_pct: float) -> "BoundingBoxPipeline":
         """
@@ -36,6 +35,9 @@ class BoundingBoxPipeline:
             The updated instance of the BoundingBoxPipeline with edge bounding boxes removed.
         """
 
+        if len(self.bboxes) == 0:
+            return self
+
         t_x_bottom, t_y_bottom = self.img_shape[1] / 100 * edge_pct, self.img_shape[0] / 100 * edge_pct
         t_x_upper, t_y_upper = self.img_shape[1] - t_x_bottom, self.img_shape[0] - t_y_bottom
 
@@ -48,7 +50,7 @@ class BoundingBoxPipeline:
         ] 
         # fmt: on
 
-        print(f"Removed {self.count_changes()} box on the edge.")
+        # print(f"Removed {self.count_changes()} box on the edge.")
         return self
 
     def remove_too_big_bboxes(self, area_thresehold_pct: float) -> "BoundingBoxPipeline":
@@ -76,12 +78,15 @@ class BoundingBoxPipeline:
             boxes removed.
         """
 
+        if len(self.bboxes) == 0:
+            return self
+
         t_a = self.img_shape[1] * self.img_shape[0] / 100 * area_thresehold_pct
 
         # bbox area: (xmax - xmin) * (ymax - ymin)
         self.bboxes = self.bboxes[bboxes_area(self.bboxes) < t_a]
 
-        print(f"Removed {self.count_changes()} too big boxes.")
+        # print(f"Removed {self.count_changes()} too big boxes.")
         return self
 
     def combine_intersecting_boxes(self) -> "BoundingBoxPipeline":
@@ -100,6 +105,9 @@ class BoundingBoxPipeline:
             The updated instance of the BoundingBoxPipeline with intersecting bounding
             boxes combined into single boxes.
         """
+
+        if len(self.bboxes) == 0:
+            return self
 
         found_intersection = True
         while found_intersection:
@@ -124,7 +132,7 @@ class BoundingBoxPipeline:
             if found_intersection:
                 self.bboxes = np.concatenate((self.bboxes, new_bboxes))
 
-        print(f"Combined {self.count_changes() * 2} boxes.")
+        # print(f"Combined {self.count_changes() * 2} boxes.")
         return self
 
     def count_changes(self) -> int:
@@ -282,6 +290,10 @@ def load_labels_as_bboxes(folder: str = "../data/labels") -> dict[str, NDArray]:
     print(f"Loaded {len(labels_filtered)} label files as bounding box lists.")
 
     return labels_filtered
+
+
+def prepare_bboxes(bboxes: NDArray, img_shape: tuple[int, int, int]) -> NDArray:
+    return BoundingBoxPipeline(bboxes, img_shape[:2]).remove_edge_bboxes(4).remove_too_big_bboxes(1.5).combine_intersecting_boxes().output()
 
 
 if __name__ == "__main__":
