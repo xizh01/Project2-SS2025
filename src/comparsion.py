@@ -11,7 +11,7 @@ from src.slicing import ImageSlicer
 from collections.abc import Callable
 from src.bboxes import prepare_bboxes
 from src.bboxes import overlap_pct, calc_eval_metrics
-from src.evaluate import measure_time, draw_bboxes_into_img, plot_eval_scores
+from src.evaluate import measure_time, draw_bboxes_into_img, plot_eval_scores_per_img, plot_mean_eval_scores
 
 
 class ComparsionHelper:
@@ -91,8 +91,11 @@ class ComparsionHelper:
                 if cv2.imwrite(str(file_path), cv2.cvtColor(img_with_bboxes, cv2.COLOR_RGB2BGR)) is False:
                     print("Can't write file: ", file_path)
 
-    def plot_eval_scores(self) -> None:
-        plot_eval_scores(self.eval_scores)
+    def plot_mean_eval_scores(self) -> None:
+        plot_mean_eval_scores(self.eval_scores)
+
+    def plot_eval_scores_per_img(self) -> None:
+        plot_eval_scores_per_img(self.eval_scores)
 
     # --------------------------
     # Saving and loading results
