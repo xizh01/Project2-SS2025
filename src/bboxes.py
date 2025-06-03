@@ -1,4 +1,5 @@
 import os
+import cv2
 import json
 import numpy as np
 import matplotlib.pyplot as plt
@@ -178,6 +179,22 @@ def bboxes_area(bboxes: NDArray) -> NDArray:
     return (bboxes[:, 2] - bboxes[:, 0]) * (bboxes[:, 3] - bboxes[:, 1])
 
 
+def bin_mask_to_bboxes(mask: NDArray) -> list[NDArray]:
+    """Takes binary mask and returns a list of bounding boxes in shape (x1,y1,x2,y2)"""
+
+    if mask.dtype != np.uint8:
+        mask = mask.astype(np.uint8)
+
+    contours, _hierarchy = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+
+    bounding_boxes: list[NDArray] = []
+    for contour in contours:
+        x, y, w, h = cv2.boundingRect(contour)
+        bounding_boxes.append(np.array([x, y, x + w, y + h]))
+
+    return bounding_boxes
+
+
 def bboxes_to_mask(bboxes: NDArray, img_shape: tuple[int, int]) -> NDArray:
     mask = np.zeros(img_shape, dtype=bool)
     for x1, y1, x2, y2 in bboxes:
@@ -294,6 +311,11 @@ def load_labels_as_bboxes(folder: str = "../data/labels") -> dict[str, NDArray]:
 
 def prepare_bboxes(bboxes: NDArray, img_shape: tuple[int, int, int]) -> NDArray:
     return BoundingBoxPipeline(bboxes, img_shape[:2]).remove_edge_bboxes(4).remove_too_big_bboxes(1.5).combine_intersecting_boxes().output()
+
+
+def stretch_bbox(bbox: NDArray, scale: tuple[float, float]) -> NDArray:
+    x, y, w, h = bbox
+    return np.array([int(x * scale[0]), int(y * scale[1]), int(w * scale[0]), int(h * scale[1])])
 
 
 if __name__ == "__main__":

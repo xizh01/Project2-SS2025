@@ -119,5 +119,21 @@ def save_transformed_image(image: MatLike, filename: str) -> None:
     # print(f"Bild gespeichert unter: {image_path}")
 
 
+def seg_to_binary_mask(seg_mask: NDArray, threshold: float) -> NDArray:
+    """Convert segmentation to binary mask by threshold"""
+
+    return seg_mask > threshold
+
+
+def bin_img(img: MatLike) -> MatLike:
+    """Convert image to bin image"""
+    return cv2.threshold(img, 187, 255, cv2.THRESH_BINARY)[1]
+
+
+def calc_scale(original_shape: tuple[int, int], target_shape: tuple[int, int]) -> tuple[float, float]:
+    """Caclulates the scale between two sizes"""
+    return (target_shape[0] / original_shape[0], target_shape[0] / original_shape[0])
+
+
 if __name__ == "__main__":
     load_images("data/test_drawings")

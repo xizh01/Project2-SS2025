@@ -28,34 +28,34 @@ class ComparsionHelper:
         self.time_results = result_dict()
         self.eval_scores = result_dict()
 
-    def setPredictFn(self, predictFn: Callable[[MatLike, list[str]], NDArray[np.int32]]) -> None:
+    def setPredictFn(self, predictFn: Callable[[MatLike], NDArray[np.int32]]) -> None:
         """Sets the function that will used for predictions"""
 
         self.predict = predictFn
 
-    def predict_all(self, measurement: str, imgs: dict[str, MatLike], prompts: list[str]) -> None:
+    def predict_all(self, measurement: str, imgs: dict[str, MatLike]) -> None:
         """Creates and saves predictions on given images and prompts"""
 
         for filename, img in tqdm(list(imgs.items())):
-            bboxes, self.time_results[measurement][filename] = measure_time(self.predict, img, prompts)
+            bboxes, self.time_results[measurement][filename] = measure_time(self.predict, img)
             self.bbox_results[measurement][filename] = prepare_bboxes(bboxes, img.shape)
 
-    def predict_sliced(self, img: MatLike, prompts: list[str]) -> NDArray:
+    def predict_sliced(self, img: MatLike) -> NDArray:
         """Slices the given image and creates predictions for every slice"""
 
         bboxes = []
         slicer = ImageSlicer(img)
         for row_i, row in enumerate(slicer.slice().slices):
             for col_i, slice in enumerate(row):
-                pred = self.predict(slice, prompts)
+                pred = self.predict(slice)
                 bboxes += list(map(lambda bbox: slicer.scale_bbox_back(bbox, row_i, col_i), pred))
         return np.array(bboxes)
 
-    def predict_all_sliced(self, measurement: str, imgs: dict[str, MatLike], prompts: list[str]) -> None:
+    def predict_all_sliced(self, measurement: str, imgs: dict[str, MatLike]) -> None:
         """Slices images and creates, saves predictions on given images and prompts"""
 
         for filename, img in tqdm(list(imgs.items())):
-            bboxes, self.time_results[measurement][filename] = measure_time(self.predict_sliced, img, prompts)
+            bboxes, self.time_results[measurement][filename] = measure_time(self.predict_sliced, img)
             self.bbox_results[measurement][filename] = prepare_bboxes(bboxes, img.shape)
 
     def calc_eval_scores(self, images_raw: dict[str, MatLike], labels: dict) -> None:
@@ -121,19 +121,22 @@ def result_dict() -> dict[str, dict]:
     return {key: {} for key in ["raw", "transformed", "sliced", "transfAndSliced"]}
 
 
-def save_results_as_json(model: str, measurement: str, results: dict):
+def save_results_as_json(model: str, res_name: str, results: dict):
+    folder_path = Path(f"../../data/results/comparsion/{model}")
+    folder_path.mkdir(parents=True, exist_ok=True)
+
     save_dict = result_dict()
 
     for measurement, res in results.items():
         for filename, obj in res.items():
             save_dict[measurement][filename] = obj.tolist() if isinstance(obj, np.ndarray) else obj
 
-    with open(f"../../data/results/comparsion/{model}/{measurement}.json", "w") as fp:
+    with open(f"../../data/results/comparsion/{model}/{res_name}.json", "w") as fp:
         json.dump(save_dict, fp)
 
 
-def load_results_from_json(model: str, measurement: str, load_as_numpy_arrays=False) -> dict[str, dict[str, Any]]:
-    with open(f"../../data/results/comparsion/{model}/{measurement}.json") as json_file:
+def load_results_from_json(model: str, res_name: str, load_as_numpy_arrays=False) -> dict[str, dict[str, Any]]:
+    with open(f"../../data/results/comparsion/{model}/{res_name}.json") as json_file:
         results = json.loads(json_file.read())
 
         if load_as_numpy_arrays:
