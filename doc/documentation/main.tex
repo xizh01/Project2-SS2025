@@ -29,6 +29,8 @@
 % Set Indentation of new paragraphs to 0pt
 \setlength{\parindent}{0pt}
 
+\addbibresource{Bibliography.bib}
+
 \newcommand{\autor}[1]{\textit{(Verfasser: #1)}}
 
 % Set style for code
@@ -67,6 +69,9 @@
 \begin{titlepage}
 \newcommand{\HRule}{\rule{\linewidth}{0.1mm}}
 \center % Center everything on the page
+
+% Titellogo
+\includegraphics[width=0.45\textwidth]{logo3}\\[0.5cm]
 
 % Großer Titel
 \HRule \\[0.5cm]
@@ -118,6 +123,9 @@ an der Hochschule für Technik, Wirtschaft und Medien Offenburg\\[1.5cm] % Minor
 
 \end{titlepage}
 
+% Abstract
+\input{chapters/00_abstract}
+
 % Inhaltsverzeichnis
 \newpage
 \tableofcontents          % Required
@@ -126,6 +134,16 @@ an der Hochschule für Technik, Wirtschaft und Medien Offenburg\\[1.5cm] % Minor
 % Add the images/screen-shorts to the image folder and insert them in the respective chapters
 \acresetall
 
-\input{chapters/00_projektziel}
+\input{chapters/01_einleitung}
+\input{chapters/02_planung}
+\input{chapters/03_durchfuehrung}
+\input{chapters/04_ergebnisse}
+\input{chapters/05_fazit}
+
+% Anhang
+\newpage
+\appendix
+
+\input{appendix}
 
 \end{document}

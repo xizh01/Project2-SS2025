@@ -1,0 +1,110 @@
+\newpage
+\section{Projektdurchführung}
+
+\subsection{Bildtransformationen}
+\autor{Der Autor des Abschnitts}
+
+TODO
+
+\subsection{Aufbereitung der Vorhersage}
+\autor{Felix Dirksen}
+
+Da einige der getesteten Modelle eine binäre Segmentierungsmaske ausgeben, erfordert es einer Konvertierung zu Bounding-Boxen. 
+Zunächst werden zusammenhängende Pixelbereiche in der Maske mithilfe von OpenCV identifiziert und jeweils mit einer 
+umschließenden Bounding Box versehen. Um die Detektionsqualität zu verbessern und Fehldetektionen zu minimieren, wurden 
+heuristische Filter- und Verarbeitungsschritte entwickelt. Erstens werden alle Bounding Boxen entfernt, deren Abstand zum 
+Bildrand weniger als 4\% der jeweiligen Bilddimension beträgt, da Bemaßungen erfahrungsgemäß nicht in diesen Randbereichen 
+platziert werden. Zweitens werden Boxen eliminiert, die mehr als 1,5\% der Gesamtbildfläche einnehmen, da dies eine 
+unrealistische Größe für eine einzelne Bemaßung darstellt. Schließlich werden sich überlappende Bounding Boxen zu einer 
+einzigen, umfassenden Box fusioniert, um fragmentierte Erkennungen zu einer kohärenten Vorhersage zu konsolidieren.
+
+\subsection{Modelltests}
+
+\subsubsection{CLIP-Seg}
+\autor{Felix Dirksen}
+
+TODO
+
+\subsubsection{SegGPT}
+\autor{Felix Dirksen}
+
+TODO
+
+\subsubsection{OWLv2}
+\autor{Felix Dirksen}
+
+TODO
+
+\subsubsection{SAM}
+\autor{Robin Bartels}
+
+TODO
+
+\subsubsection{Florence OCR}
+\autor{Robin Bartels}
+
+TODO
+
+\subsection{Struktur und Code-Organisation}
+
+\subsubsection{Eingesetzte Tools}
+\autor{Felix Dirksen}
+
+Zur Verwaltung der Code-Abhängigkeiten wird das Werkzeug \ac{uv} verwendet, das schnell und effizient 
+Abhängigkeiten herunterladen und über mehrere Rechner synchronisieren kann. Es wird ein Code-Projekt angelegt, das eine 
+geordnete Struktur und eine Python-Installation mit allen Abhängigkeiten enthält. Dazu wird eine konsistente 
+Code-Formatierung durch den Einsatz von Ruff sichergestellt.
+
+\subsubsection{Projekt- und Code-Struktur}
+\autor{Felix Dirksen}
+
+Für die Umsetzung des Projekts wurde eine klar definierte und modulare Code-Struktur etabliert, um eine gute Zusammenarbeit 
+im Team zu gewährleisten. Die logische Gliederung des Codes erfolgte durch die Zusammenfassung komplexer Funktionalitäten 
+in Klassen und die Aufteilung einfacherer Operationen in leichtgewichtige, wiederverwendbare Funktionen, die durch 
+aussagekräftige Kommentare dokumentiert sind.
+
+Die Kernlogik ist im Verzeichnis \texttt{src/} in spezialisierte Module unterteilt:
+
+\begin{enumerate}
+  \item \texttt{bboxes.py}: 
+  Enthält Funktionen zur Verarbeitung von Bounding Boxen, einschließlich der 
+  Nachbearbeitungspipeline, der Umwandlung von Segmentierungsmasken, der \ac{iou}-Berechnung und dem 
+  Laden von Annotationen.
+
+  \item \texttt{image.py}: 
+  Bündelt Funktionen für Bildoperationen wie das Laden, Speichern und Transformieren von Bildern.
+
+  \item \texttt{slicing.py}: 
+  Implementiert eine Klasse zur Aufteilung von Bildern in kleinere Kacheln (Slicing) und zur anschließenden Rekonstruktion 
+  des Gesamtbildes sowie der zugehörigen Bounding-Box-Koordinaten.
+
+  \item \texttt{evaluate.py}: 
+  Stellt Funktionen zur Visualisierung der Ergebnisse bereit, etwa das Einzeichnen von Bounding Boxen in Bilder und 
+  Funktionen zur Laufzeitmessung.
+
+  \item \texttt{comparison.py}: 
+  Beinhaltet Hilfsfunktionen, die speziell für die Vergleichs-Notebooks entwickelt wurden, um Vorhersagen vorzubereiten 
+  und Ergebnisse zu speichern.
+
+\end{enumerate}
+
+Die übergeordnete Projektstruktur gliedert sich wie folgt:
+
+\begin{enumerate}
+  \item \texttt{data/}: 
+  Zentraler Ordner für alle Daten, unterteilt in \texttt{labels/} (manuell erstellte Annotationen im LabelMe-Format), 
+  \texttt{test\_drawings/} (Testbilder), \texttt{transformated\_images/} (bild-transformierte Testdaten), 
+  \texttt{image\_prompts/} (Bilder für Prompts) und \texttt{results/} (gespeicherte Vorhersagen und Auswertungen).
+
+  \item \texttt{doc/}: 
+  Enthält allgemeine Projektdokumentation wie wissenschaftliche Paper oder Anforderungsdefinitionen.
+
+  \item \texttt{src/}: 
+  Beherbergt den oben beschriebenen, wiederverwendbaren Quellcode.
+
+  \item \texttt{notebooks/}: 
+  Einer der zentralen Arbeitsordner, der Jupyter-Notebooks für Modelltests, Auswertungen und Experimente mit 
+  Bildtransformationen enthält. Diese Notebooks greifen intensiv auf die modularisierten Funktionen im src-Ordner zurück, 
+  wodurch eine saubere Trennung von experimenteller Analyse und stabiler Kernfunktionalität erreicht wird.  
+
+\end{enumerate}
