@@ -1,5 +1,114 @@
 \newpage
 \section{Projektergebnisse}
-\autor{Der Autor des Abschnitts}
+
+\subsection{Evaluierungsmethodik}
+\autor{Felix Dirksen}
+
+Um eine objektive und standardisierte Bewertung der verschiedenen Modelle zu gewährleisten, wird ein einheitliches 
+Evaluierungs-Framework in Form eines Jupyter-Notebook-Templates entwickelt. Dieses Vorgehen stellt sicher, dass jedes 
+Modell unter identischen Bedingungen getestet wird. Die Rahmenbedingungen umfassten einen konsistenten Dateninput, 
+die Anwendung der gleichen Slicing-Parameter, eine identische Nachbearbeitung der Modellvorhersagen sowie eine 
+einheitliche Berechnung der Bewertungsmetriken. Jedes zu evaluierende Modell wurde in eine separate Instanz dieses 
+Templates integriert und anschließend dessen Leistung gemessen, um eine faire Vergleichbarkeit der Ergebnisse sicherzustellen.
+
+\subsection{Evaluierungsmaße}
+\autor{Felix Dirksen}
+
+Zur quantitativen Bewertung der Detektionsgenauigkeit wurden die Metriken Intersection over Union (IoU), Precision, Recall 
+und der F1-Score herangezogen. Die IoU misst die Überlappung zwischen einer vorhergesagten Bounding Box (Bp​) und einer 
+Ground-Truth-Bounding-Box (Bgt​) nach der Formel:
+
+$$\text{IoU} = \frac{\text{Fläche}(B_p \cup B_{gt})}{\text{Fläche}(B_p \cap B_{gt})}$$
+
+Für die Berechnung von Precision, Recall und F1-Score wurde ein IoU-Schwellenwert von 0,4 als Kriterium für eine korrekte 
+Erkennung (True Positive) festgelegt. Eine Vorhersage gilt demnach als korrekt, wenn ihre IoU mit der zugehörigen 
+Ground-Truth-Box diesen Wert überschreitet. Dieser Schwellenwert wurde gewählt, um eine gewisse Toleranz für geringfügige 
+Abweichungen in der Positionierung der Bounding Boxen zu ermöglichen, da auch leicht versetzte, aber inhaltlich korrekte 
+Detektionen für die praktische Anwendung als erfolgreich zu werten sind.
+
+\subsection{Ergebnisse}
+
+Gemessen wird die Leistung der Modelle in 4 Kategorien an Input-Daten: 
+
+\begin{enumerate}
+  \item Unbearbeitete Rohbilder (\texttt{raw})
+  \item Transformierte Bilder (\texttt{transformed})
+  \item Geschnittene Bilder (\texttt{sliced})
+  \item Transformierte \& geschnittene Bilder (\texttt{transfAndSliced})
+\end{enumerate}
+
+\subsubsection{CLIP-Seg}
+\autor{Felix Dirksen}
+
+% Wenn der Text das Bild umranden soll, kann man das hier verwenden:
+%\begin{wrapfigure}{r}{0.5\textwidth}
+  %\centering
+  %\includegraphics[width=0.48\textwidth]{img/results_clipseg}
+  %\caption{Ergebnisse CLIP-Seg}
+%\end{wrapfigure}
+
+\begin{figure}[H]
+  \begin{minipage}{0.58\textwidth}
+    Die CLIP-Seg Ergebnisse zeigen eine klare Leistungssteigerung durch die verschiedenen Vorverarbeitungsschritte. Während CLIP-Seg auf 
+    unverarbeiteten raw-Daten eine unzureichende Leistung erbringt, führt die transformed-Methode zu einer leichten Verbesserung der Präzision. 
+    Der entscheidende Durchbruch gelingt jedoch erst durch das sliced-Verfahren, das den Recall sprunghaft ansteigen lässt und somit den Großteil der 
+    Objekte auffindbar macht, allerdings auf Kosten einer geringeren Präzision durch mehr Falsch-Positive. Die Kombination beider Techniken in der 
+    transfAndSliced-Konfiguration erweist sich schließlich als der beste Versuch, da dieser mit dem höchsten Recall und dem besten F1-Score die 
+    effektivste und ausbalancierteste Gesamtleistung für die Objekterkennung auf den technischen Zeichnungen erzielt.
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.4\textwidth}
+    \includegraphics[width=\linewidth]{img/results_clipseg}
+    \caption{Ergebnisse CLIP-Seg}
+  \end{minipage}
+\end{figure}
+
+\subsubsection{SegGPT}
+\autor{Felix Dirksen}
+
+\begin{figure}[H]
+  \begin{minipage}{0.58\textwidth}
+    Die Auswertung des SegGPT-Modells offenbart ein deutlich anderes Leistungsprofil. Auffällig ist die hohe precision von ca. 0,42 bereits bei 
+    den unverarbeiteten raw-Daten, was auf sehr genaue, aber seltene Vorhersagen bei gleichzeitig niedrigem recall hindeutet. Ähnlich zum vorherigen 
+    Modell erweist sich auch hier das Slicing als entscheidender Hebel: Es steigert den recall markant und führt bei der kombinierten 
+    transfAndSliced-Methode zu einem Spitzenwert von ca. 0,61. Dieser massive Zuwachs an gefundenen Objekten geht jedoch mit einem starken Abfall der 
+    Precision einher, weshalb der f1\_score mit ca. 0,19 seinen Höhepunkt bereits bei der sliced-Methode erreicht und sich nicht weiter verbessert. 
+    Positiv hervorzuheben ist der im Vergleich zu CLIPSeg durchweg höhere iou\_score, der auf eine grundsätzlich bessere Genauigkeit der 
+    Bounding-Box-Lokalisierung hindeutet.
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.4\textwidth}
+    \includegraphics[width=\linewidth]{img/results_seggpt}
+    \caption{Ergebnisse SegGPT}
+  \end{minipage}
+\end{figure}
+
+\subsubsection{OWLv2}
+\autor{Felix Dirksen}
+
+\begin{figure}[H]
+  \begin{minipage}{0.58\textwidth}
+    Das OWLv2-Modell demonstriert eine herausragende Ausgangspräzision von circa 0,8 auf den raw-Daten, findet dabei jedoch nur sehr wenige der 
+    relevanten Objekte, was in einem entsprechend niedrigen Recall resultiert. Während das Slicing auch hier der entscheidende Faktor ist, um den 
+    Recall auf einen exzellenten Wert von fast 0,9 (transfAndSliced) zu katapultieren, zeigt sich die wahre Stärke des Modells im letzten Schritt: 
+    Im Gegensatz zu den anderen Modellen erholt sich die precision in der kombinierten transfAndSliced-Konfiguration signifikant auf einen Wert von 
+    ca. 0,3. Diese überlegene Balance zwischen hohem Recall und solider Precision führt zu einem mit Abstand besten f1\_score von ca. 0,45 und 
+    etabliert OWLv2, auch aufgrund des höchsten iou\_scores, als das leistungsstärkste und genaueste Modell im durchgeführten Vergleich.
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.4\textwidth}
+    \includegraphics[width=\linewidth]{img/results_owlv2}
+    \caption{Ergebnisse OWLv2}
+  \end{minipage}
+\end{figure}
+
+
+\subsubsection{SAM}
+\autor{Robin Bartels}
+
+TODO
+
+\subsubsection{Florence OCR}
+\autor{Robin Bartels}
 
 TODO
