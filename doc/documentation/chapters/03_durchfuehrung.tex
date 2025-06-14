@@ -6,6 +6,20 @@
 
 TODO
 
+\subsection{Modelltests}
+\autor{Felix Dirksen}
+
+Für die Evaluierung der Modelle mittels Prompts ist eine modellspezifische Handhabung der Ein- und Ausgabedaten erforderlich. Das CLIPSeg-Modell 
+nimmt als Input einen Bild-Tensor sowie einen oder mehrere textuelle Prompts entgegen und generiert für jeden Prompt eine korrespondierende 
+Segmentierungsmaske in Form eines Graustufenbildes, bei dem die Intensität der Pixel die semantische Ähnlichkeit zum Prompt widerspiegelt. 
+SegGPT, ein In-Context-Few-Shot-Segmentierer, benötigt hingegen ein Beispielpaar aus Bild und zugehöriger Maske sowie das zu segmentierende 
+Zielbild, um eine Segmentierung des Zielobjekts abzuleiten. Für die Open-World-Objekterkennung mit OWLv2 werden ein Bild und eine Liste von 
+textuellen Klassenbeschreibungen als Prompts bereitgestellt; das Modell liefert daraufhin Bounding Boxes, die zugehörigen Klassen-Labels sowie 
+Konfidenzwerte für die detektierten Objekte. Das Segment Anything Model (SAM) kann durch eine Vielzahl von Prompts, darunter Punkte, Bounding Boxes 
+oder grobe Masken, auf ein Bild angesetzt werden und produziert präzise binäre Segmentierungsmasken für die intendierten Objekte. Zur optischen 
+Zeichenerkennung (OCR) wird das Florence-Modell eingesetzt, welches ein Bild als einzigen Input verarbeitet und als Output die erkannten 
+Textregionen inklusive des transkribierten Textes zurückgibt.
+
 \subsection{Aufbereitung der Vorhersage}
 \autor{Felix Dirksen}
 
@@ -17,33 +31,6 @@ Bildrand weniger als 4\% der jeweiligen Bilddimension beträgt, da Bemaßungen e
 platziert werden. Zweitens werden Boxen eliminiert, die mehr als 1,5\% der Gesamtbildfläche einnehmen, da dies eine 
 unrealistische Größe für eine einzelne Bemaßung darstellt. Schließlich werden sich überlappende Bounding Boxen zu einer 
 einzigen, umfassenden Box fusioniert, um fragmentierte Erkennungen zu einer kohärenten Vorhersage zu konsolidieren.
-
-\subsection{Modelltests}
-
-\subsubsection{CLIP-Seg}
-\autor{Felix Dirksen}
-
-TODO
-
-\subsubsection{SegGPT}
-\autor{Felix Dirksen}
-
-TODO
-
-\subsubsection{OWLv2}
-\autor{Felix Dirksen}
-
-TODO
-
-\subsubsection{SAM}
-\autor{Robin Bartels}
-
-TODO
-
-\subsubsection{Florence OCR}
-\autor{Robin Bartels}
-
-TODO
 
 \subsection{Struktur und Code-Organisation}
 
