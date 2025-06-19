@@ -25,7 +25,7 @@ Textregionen inklusive des transkribierten Textes zurückgibt.
 
 Da einige der getesteten Modelle eine binäre Segmentierungsmaske ausgeben, erfordert es einer Konvertierung zu Bounding-Boxen. 
 Zunächst werden zusammenhängende Pixelbereiche in der Maske mithilfe von OpenCV identifiziert und jeweils mit einer 
-umschließenden Bounding Box versehen. Um die Detektionsqualität zu verbessern und Fehldetektionen zu minimieren, wurden 
+umschließenden Bounding Box versehen. Um die Detektionsqualität zu verbessern und Fehldetektionen zu minimieren, werden 
 heuristische Filter- und Verarbeitungsschritte entwickelt. Erstens werden alle Bounding Boxen entfernt, deren Abstand zum 
 Bildrand weniger als 4\% der jeweiligen Bilddimension beträgt, da Bemaßungen erfahrungsgemäß nicht in diesen Randbereichen 
 platziert werden. Zweitens werden Boxen eliminiert, die mehr als 1,5\% der Gesamtbildfläche einnehmen, da dies eine 
@@ -37,10 +37,10 @@ einzigen, umfassenden Box fusioniert, um fragmentierte Erkennungen zu einer koh�
 \subsubsection{Eingesetzte Tools}
 \autor{Felix Dirksen}
 
-Zur Verwaltung der Code-Abhängigkeiten wird das Werkzeug \ac{uv} verwendet, das schnell und effizient 
+Zur Verwaltung der Code-Abhängigkeiten wird das Werkzeug \texttt{UV} \cite{uv} verwendet, das schnell und effizient 
 Abhängigkeiten herunterladen und über mehrere Rechner synchronisieren kann. Es wird ein Code-Projekt angelegt, das eine 
 geordnete Struktur und eine Python-Installation mit allen Abhängigkeiten enthält. Dazu wird eine konsistente 
-Code-Formatierung durch den Einsatz von Ruff sichergestellt.
+Code-Formatierung durch den Einsatz von \texttt{Ruff} \cite{ruff} sichergestellt.
 
 \subsubsection{Projekt- und Code-Struktur}
 \autor{Felix Dirksen}
