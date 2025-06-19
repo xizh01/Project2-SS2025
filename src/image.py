@@ -25,6 +25,41 @@ def apply_edge_transformation(image: MatLike) -> MatLike:
     return im_reinvert
 
 
+def apply_hough_transformation(image: MatLike) -> MatLike:
+
+    im_cvt = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    blurred = cv2.GaussianBlur(im_cvt, (5, 5), 0)
+
+    height, width = im_cvt.shape
+    edges_lines = cv2.Canny(blurred, threshold1=100, threshold2=200)
+    lines = cv2.HoughLinesP(edges_lines, 1, np.pi / 180, threshold=100, minLineLength=35, maxLineGap=15)
+    img_with_lines = cv2.cvtColor(im_cvt.copy(), cv2.COLOR_GRAY2BGR)
+
+    if lines is not None:
+        for line in lines:
+            x1, y1, x2, y2 = line[0]
+            cv2.line(img_with_lines, (x1, y1), (x2, y2), (255, 255, 255), 5)
+
+    converted = cv2.cvtColor(img_with_lines, cv2.COLOR_BGR2GRAY)
+
+    circles = cv2.HoughCircles(converted, cv2.HOUGH_GRADIENT, dp=1, minDist=150,
+                           param1=200, param2=100, minRadius=25, maxRadius=750)
+    
+    img_with_shapes = cv2.cvtColor(img_with_lines.copy(), cv2.COLOR_BGR2RGB)
+
+    if circles is not None:
+        circles = np.uint16(np.around(circles))
+        print(f"Es wurden {len(circles[0])} Kreise erkannt.")
+        for i in circles[0, :]:
+            # Kreisumrandung zeichnen
+            cv2.circle(img_with_shapes, (i[0], i[1]), i[2], (255, 255, 255), 5)
+
+            # Kreismittelpunkt zeichnen
+            cv2.circle(img_with_shapes, (i[0], i[1]), 2, (255, 255, 255), 3)
+
+    return img_with_shapes
+
+
 def rotate_image(image: MatLike, angle: float) -> MatLike:
     height, width = image.shape[:2]
     center = (width / 2, height / 2)
