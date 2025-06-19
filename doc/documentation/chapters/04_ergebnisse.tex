@@ -14,11 +14,11 @@ Templates integriert und anschließend dessen Leistung gemessen, um eine faire V
 \subsection{Evaluierungsmaße}
 \autor{Felix Dirksen}
 
-Zur quantitativen Bewertung der Detektionsgenauigkeit wurden die Metriken Intersection over Union (IoU), Precision, Recall 
+Zur quantitativen Bewertung der Detektionsgenauigkeit wurden die Metriken Intersection over Union (\ac{iou}), Precision, Recall 
 und der F1-Score herangezogen. Die IoU misst die Überlappung zwischen einer vorhergesagten Bounding Box (\texttt{Bp}​) und einer 
-Ground-Truth-Bounding-Box (\texttt{Bg}​) nach der Formel:
+Ground-Truth-Bounding-Box ($B_{gt}$​) nach der Formel:
 
-$$\text{IoU} = \frac{\text{Fläche}(B_p \cup B_{gt})}{\text{Fläche}(B_p \cap B_{gt})}$$
+$$\text{IoU} = \frac{\text{Fläche}(B_p \cap B_{gt})}{\text{Fläche}(B_p \cup B_{gt})}$$
 
 \begin{figure}[H]
   \begin{minipage}{0.48\textwidth}
