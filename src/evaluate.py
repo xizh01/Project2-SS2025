@@ -22,7 +22,7 @@ def measure_time(func: Callable[..., Any], *args: Any, **kwargs: Any) -> tuple[A
     return result, delta
 
 
-def plot_mean_times(time_results: dict[str, dict[str, float]], name: str) -> None:
+def plot_mean_times(time_results: dict[str, dict[str, float]], name: str = "") -> None:
     """Creates a bar plot of the mean execution time for every main dict entry"""
     means = {key: np.mean(list(value.values())) for key, value in time_results.items()}
 
@@ -43,7 +43,7 @@ def calc_mean_scores(eval_scores: dict[str, dict[str, NDArray]]) -> dict[str, ND
     return mean_scores
 
 
-def plot_mean_eval_scores(eval_scores: dict[str, dict[str, NDArray]], name: str) -> None:
+def plot_mean_eval_scores(eval_scores: dict[str, dict[str, NDArray]], name: str = "") -> None:
     """Creates a grouped bar plot of the mean scores for every main dict entry"""
     mean_scores: dict[str, NDArray] = calc_mean_scores(eval_scores)
 
@@ -68,7 +68,7 @@ def plot_mean_eval_scores(eval_scores: dict[str, dict[str, NDArray]], name: str)
     plt.show()
 
 
-def plot_eval_scores_per_img(eval_scores: dict[str, dict[str, NDArray]], name: str) -> None:
+def plot_eval_scores_per_img(eval_scores: dict[str, dict[str, NDArray]], name: str = "") -> None:
     """Creates grouped bar plot for every single dict entry"""
 
     bar_width = 0.15
@@ -99,7 +99,7 @@ def plot_eval_scores_per_img(eval_scores: dict[str, dict[str, NDArray]], name: s
     plt.show()
 
 
-def plot_images_eval_scores(eval_scores: dict[str, dict[str, NDArray]], name: str) -> None:
+def plot_images_eval_scores(eval_scores: dict[str, dict[str, NDArray]], name: str = "") -> None:
     """Creates a grouped bar plot of the mean scores for every main dict entry"""
     mean_scores: dict[str, NDArray] = {}
     for measurement, scores in eval_scores.items():
