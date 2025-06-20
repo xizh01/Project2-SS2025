@@ -9,7 +9,7 @@ from cv2.typing import MatLike
 from numpy.typing import NDArray
 from collections.abc import Callable
 
-plt.style.use("default")
+plt.style.use("ggplot")
 
 
 def measure_time(func: Callable[..., Any], *args: Any, **kwargs: Any) -> tuple[Any, float]:
@@ -22,24 +22,30 @@ def measure_time(func: Callable[..., Any], *args: Any, **kwargs: Any) -> tuple[A
     return result, delta
 
 
-def plot_mean_times(time_results: dict[str, dict[str, float]]) -> None:
+def plot_mean_times(time_results: dict[str, dict[str, float]], name: str) -> None:
     """Creates a bar plot of the mean execution time for every main dict entry"""
     means = {key: np.mean(list(value.values())) for key, value in time_results.items()}
 
     # Plot
     plt.bar(list(means.keys()), list(means.values()))
     plt.ylabel("Average execution time in s")
-    plt.title("Execution time measurements")
+    plt.title(f"Execution time measurements ({name})")
     plt.xticks(rotation=45)
     plt.tight_layout()
     plt.show()
 
 
-def plot_mean_eval_scores(eval_scores: dict[str, dict[str, NDArray]]) -> None:
-    """Creates a grouped bar plot of the mean scores for every main dict entry"""
+def calc_mean_scores(eval_scores: dict[str, dict[str, NDArray]]) -> dict[str, NDArray]:
+    """Creates numpy array with mean - iou_score, precision, recall, f1_score, support"""
     mean_scores: dict[str, NDArray] = {}
     for measurement, scores in eval_scores.items():
-        mean_scores[measurement] = np.array(list(scores.values())).mean(axis=0)[:-1]
+        mean_scores[measurement] = np.array(list(scores.values())).mean(axis=0)
+    return mean_scores
+
+
+def plot_mean_eval_scores(eval_scores: dict[str, dict[str, NDArray]], name: str) -> None:
+    """Creates a grouped bar plot of the mean scores for every main dict entry"""
+    mean_scores: dict[str, NDArray] = calc_mean_scores(eval_scores)
 
     values = list(mean_scores.values())
     num_groups = len(values)
@@ -47,13 +53,14 @@ def plot_mean_eval_scores(eval_scores: dict[str, dict[str, NDArray]]) -> None:
     x = np.arange(num_groups)
     bar_width = 0.15
 
-    score_keys = ["iou_score", "precision", "recall", "f1_score", "support"]
+    score_keys = ["iou_score", "precision", "recall", "f1_score"]  # "support"
     for i in range(num_bars):
         plt.bar(x + i * bar_width, [val[i] for val in values], bar_width, label=score_keys[i])
 
+    plt.ylim(0, 1)
     plt.xlabel("Measurement")
     plt.ylabel("Score")
-    plt.title("Model scores")
+    plt.title(f"Model scores ({name})")
     plt.xticks(x + bar_width * (num_bars - 1) / 2, list(mean_scores.keys()), rotation=45, ha="right")
     plt.legend(loc="center left", bbox_to_anchor=(1, 0.5))
 
@@ -61,7 +68,7 @@ def plot_mean_eval_scores(eval_scores: dict[str, dict[str, NDArray]]) -> None:
     plt.show()
 
 
-def plot_eval_scores_per_img(eval_scores: dict[str, dict[str, NDArray]]) -> None:
+def plot_eval_scores_per_img(eval_scores: dict[str, dict[str, NDArray]], name: str) -> None:
     """Creates grouped bar plot for every single dict entry"""
 
     bar_width = 0.15
@@ -86,11 +93,13 @@ def plot_eval_scores_per_img(eval_scores: dict[str, dict[str, NDArray]]) -> None
         wrapped_label = "\n".join(textwrap.wrap("".join(filename.split(".")[:-1]), width=10))
         axs[0, y].set_title(wrapped_label, fontsize=8, rotation=90)
 
+    plt.suptitle(f"Single image performance ({name})")
+    plt.ylim(0, 1)
     plt.tight_layout()
     plt.show()
 
 
-def plot_images_eval_scores(eval_scores: dict[str, dict[str, NDArray]]) -> None:
+def plot_images_eval_scores(eval_scores: dict[str, dict[str, NDArray]], name: str) -> None:
     """Creates a grouped bar plot of the mean scores for every main dict entry"""
     mean_scores: dict[str, NDArray] = {}
     for measurement, scores in eval_scores.items():
@@ -106,9 +115,10 @@ def plot_images_eval_scores(eval_scores: dict[str, dict[str, NDArray]]) -> None:
     for i in range(num_bars):
         plt.bar(x + i * bar_width, [val[i] for val in values], bar_width, label=score_keys[i])
 
+    plt.ylim(0, 1)
     plt.xlabel("Measurement")
     plt.ylabel("Score")
-    plt.title("Model scores")
+    plt.title(f"Model scores ({name})")
     plt.xticks(x + bar_width * (num_bars - 1) / 2, list(mean_scores.keys()), rotation=45, ha="right")
     plt.legend(loc="center left", bbox_to_anchor=(1, 0.5))
 

@@ -92,10 +92,10 @@ class ComparsionHelper:
                     print("Can't write file: ", file_path)
 
     def plot_mean_eval_scores(self) -> None:
-        plot_mean_eval_scores(self.eval_scores)
+        plot_mean_eval_scores(self.eval_scores, self.model_name)
 
     def plot_eval_scores_per_img(self) -> None:
-        plot_eval_scores_per_img(self.eval_scores)
+        plot_eval_scores_per_img(self.eval_scores, self.model_name)
 
     # --------------------------
     # Saving and loading results
@@ -110,11 +110,12 @@ class ComparsionHelper:
     def save_eval_scores(self) -> None:
         save_results_as_json(self.model_name, "eval_scores", self.eval_scores)
 
-    def load_saved_results(self) -> None:
+    def load_saved_results(self) -> "ComparsionHelper":
         self.bbox_results = load_results_from_json(self.model_name, "bbox_results", True)
         self.time_results = load_results_from_json(self.model_name, "time_results")
-
         self.eval_scores = load_results_from_json(self.model_name, "eval_scores", True)
+
+        return self
 
 
 def result_dict() -> dict[str, dict]:
