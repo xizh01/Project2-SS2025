@@ -3,8 +3,19 @@
 \autor{Der Autor des Abschnitts}
 
 \subsection{Ziel des Projekts}
-\autor{Angelique Schygulla \& Ella Pak}
-Ziel des Projekts ist die moeglichst genaue Segmentierung von Bemaßungen auf technischen Zeichnungen per Deep-Learning-Modell.
+\autor{Ella Pak}
+In technischen Zeichnungen sind Maßangaben für die Fertigung, Prüfung und Wieterverarbeitung von hoher Bedeutung. 
+Die manuelle Identifikation und Extraktion solcher Bemaßungen ist jedoch zeitaufwendig und fehleranfällig, 
+insbesondere bei großen Mengen historischer oder heterogener Zeichnungen in verschiedenen Formaten (PDF, TIFF, etc.).
+
+Ziel des Projekts ist es, ein Verfahren zur automatisierten Segmentierung und Extraktion von Maßangaben aus technischen Zeichnungen zu entwickeln, 
+das auf Vision-Langugae-Models \ac{vlm} basiert. Dabei liegt der Fokus ausschließlich auf der Identifikation 
+und Segmentierung der reinen Zahlenwerte, die typischerweise als Maßangaben in Zeichnungen erscheinen.
+Es werden keine Einheiten (z. B. mm), Symbole (z. B. "Durchscnittssymbol", R) oder graphische Elemente (z. B. Maßlinien oder Pfeile) berücksichtigt.
+Ziel ist es, ausschließlich die numerischen Inhalte der Bemaßungen robust zu extrahieren, unabhängig von Schriftart, Lage oder Zeichnungstyp.
+
+Die automatisierte Maßauslesung erlaubt erhebliche Effizienzgewinne in der Digitalisierung technischer Dokumentation.
+Besonders in der Qualitätssicherung, der Angebotserstellung und bei Retrofit-Projekten alter Maschinen ist der schnelle Zugriff auf strukturierte Maßdaten ein klarer Wettbewerbsvorteil.
 
 \subsection{Vision Language Models}
 \autor{Der Autor des Abschnitts}
