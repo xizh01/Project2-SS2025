@@ -25,7 +25,72 @@ Folgende Vorverarbeitungsschritte wurden angewendet und betrachtet:
 \subsubsection{Skalierung}
 \autor{Angelique Schygulla}
 
-Da die technischen Zeichnungen eine sehr hohe Auflösung betragen, müssen diese skaliert werden. 
+Technical Drawing usually have high resolutions, whereas \ac{vlm}'s are only pretrained and tested with a set resolution that is typically lower than that of
+technical drawings (e.g. \texttt{352x352 pixels} for CLIPSeg and  \texttt{224x224 pixels} for SAM). To test if there is any notable change in the performance
+of aforementioned Models, the performance of identifying measurements was tested by first rescaling the technical drawings to a lower resolution, 
+followed by using the \ac{vlm} to find the measurements.
+
+The approach to do this was to test rescaling with one technical drawing (Abbildung 1), to see how resizing works and which
+parameters would be possible to use without losing any crucial information or blurring the drawing to an extent where the lines are not sharp anymore.
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{img/rescaling_testimage}
+\centering
+\caption{Technical Drawing that is used for testing}
+\end{figure}
+
+The first important aspect which had to be considered was line thickness, to prevent grave pixelation from generating early during the resizing process. 
+To change line thickness, we use the \ac{opencv} \cite{opencv}. \ac{opencv} is an Open Source Library that offers Computer Vision Tools which supports coding 
+through C++, Java and Python.
+
+Specifically, we leveraged OpenCV's \texttt{cv2.dilate} function to achieve this. Dilation, in image processing, adds pixels to the boundaries of objects in an image. 
+This effectively thickens the lines and measurements present in the technical drawing, making them more robust against the subsequent downscaling process. Before 
+applying dilation, the image was inverted using \texttt{cv2.bitwise\_not}, as dilation typically operates on foreground pixels (white in a black background). After dilation, 
+the image was inverted back to its original representation.
+
+The implementation for increasing line thickness involved dynamically defining a \texttt{kernel\_size} based on the image's dimensions to ensure consistency across different 
+drawing aspect ratios. The kernel, a small matrix, determines the neighborhood over which the dilation operation is performed. An odd \texttt{kernel\_size} (minimum 3) was 
+enforced to ensure a central pixel for the operation. The following Python code snippet illustrates this process:
+
+\begin{verbatim}
+# Increasing line thickness
+height, width = img.shape
+
+kernel_size = int(width / height * 0.8) # Defining Kernel Size in relation 
+to height and width
+if kernel_size % 2 == 0:
+    kernel_size += 1
+if kernel_size < 3:
+    kernel_size = 3
+
+kernel = np.ones((kernel_size, kernel_size), np.uint8)
+
+inverted_img = cv2.bitwise_not(img)
+dilated_img = cv2.dilate(inverted_img, kernel, iterations=1)
+invert_dilated_img = cv2.bitwise_not(dilated\_img)
+\end{verbatim}
+
+This preprocessing step was crucial in minimizing information loss and maintaining the legibility of fine details in the technical drawings even after downsampling them to 
+lower resolutions for \ac{vlm} evaluation.
+
+Following the line thickening process, the next crucial step involved programmatically defining the new dimensions for the technical drawings. Since the goal was to evaluate 
+the performance of \ac{vlm}s at resolutions closer to their typical operating range, a target width was established, and the corresponding height was calculated to maintain 
+the original aspect ratio of the drawing. This prevents any distortion of the image during the resizing process.
+
+The approach for this was as follows:
+
+\begin{verbatim}
+height, width = invert_dilated_img.shape
+new_width = 352*4 # Width would be 1408
+ratio = new_width / width
+and width relationship of the image
+new_height = int(height*ratio)
+new_dimensions = (new_width, new_height)
+\end{verbatim}
+
+Here, a \texttt{new\_width} of 1408 pixels was chosen as a representative resolution that is still significantly higher than the \ac{vlm}'s native input but lower than the original 
+high-resolution technical drawing. By calculating a ratio based on this new width and the original width, the \texttt{new\_height} was then proportionally determined. This ensures 
+that the scaled image retains its correct proportions, which is vital for preserving the integrity of the technical drawing's content \cite{opencv_resize}.
 
 \subsubsection{Zerlegung}
 \autor{Ella Pak}
