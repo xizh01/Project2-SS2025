@@ -3,17 +3,20 @@
 \autor{Felix Dirksen}
 
 Diese Arbeit untersucht die Leistungsfähigkeit aktueller Vision Language Modelle (VLMs) zur präzisen Lokalisierung von 
-Bemaßungselementen in technischen Zeichnungen, was für die automatisierte Extraktion semantischer Informationen im Kontext 
-der Digitalisierung und intelligenten Weiterverarbeitung von Ingenieursdaten von entscheidender Bedeutung ist.
+Bemaßungselementen in technischen Zeichnungen. 
 Dazu werden die Modelle CLIPSeg, OWLv2, SegGPT sowie eine Kombination aus Segment Anything Model (SAM) und 
 Florence-OCR-basierten Ansätzen evaluiert. Der Fokus liegt auf der Fähigkeit der Modelle, die exakten räumlichen Positionen 
 der Bemaßungen auf 15 gegebenen technischen Zeichnungen zu identifizieren. Darüber hinaus wird systematisch untersucht, 
 inwiefern augmentative Verfahren die Erkennungsgenauigkeit verbessern können. Hierzu zählen einerseits diverse 
 Bildtransformationstechniken und andererseits eine Strategie des Zerteilens der Eingabebilder in kleinere Segmente ('Slices') 
-mit anschließender aggregierter Vorhersage über alle Segmente. Die vergleichende Analyse der erzielten Ergebnisse liefert 
-Einblicke in das Potenzial und die Limitationen der untersuchten VLMs und Optimierungsstrategien für die spezifische Anwendung 
-auf technische Zeichnungen.
+mit anschließender aggregierter Vorhersage über alle Segmente. 
 
-TODO: Irgendwas über die Metriken
+Zur vergleichenden Analyse werden alle Modelle in einer identischen Testumgebung gemessen. Die Leistung wird anhand der 
+Metriken Precision, Recall, F1-Score und Intersection over Union (IoU) quantifiziert, wobei ein IoU-Schwellenwert von 0,4 für 
+die Klassifizierung als True Positive festgelegt wird. 
 
-TODO: Wichtigste Ergebnisse
+Die Ergebnisse zeigen signifikante Leistungsunterschiede und eine starke Abhängigkeit von der angewandten Datenvorverarbeitung. 
+Dabei erweist sich das OWLv2-Modell als überlegen. Es erzielt bereits auf den unbearbeiteten Rohbildern mit 
+einem F1-Score von 0,67, einem Recall von 0,72 und einer Precision von 0,64 die mit Abstand besten Ergebnisse aller getesteten 
+Konfigurationen. Zusammenfassend lässt sich feststellen, dass OWLv2 das robusteste und leistungsstärkste Modell für die gestellte 
+Aufgabe ist, da es eine hohe Detektionsgenauigkeit ohne aufwendige Datenvorverarbeitung ermöglicht.
