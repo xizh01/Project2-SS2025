@@ -1,9 +1,9 @@
 \newpage
 \section{Einleitung}
-\autor{Der Autor des Abschnitts}
 
 \subsection{Ziel des Projekts}
 \autor{Ella Pak}
+
 In technischen Zeichnungen sind Maßangaben für die Fertigung, Prüfung und Wieterverarbeitung von hoher Bedeutung. 
 Die manuelle Identifikation und Extraktion solcher Bemaßungen ist jedoch zeitaufwendig und fehleranfällig, 
 insbesondere bei großen Mengen historischer oder heterogener Zeichnungen in verschiedenen Formaten (PDF, TIFF, etc.).
@@ -18,24 +18,47 @@ Die automatisierte Maßauslesung erlaubt erhebliche Effizienzgewinne in der Digi
 Besonders in der Qualitätssicherung, der Angebotserstellung und bei Retrofit-Projekten alter Maschinen ist der schnelle Zugriff auf strukturierte Maßdaten ein klarer Wettbewerbsvorteil.
 
 \subsection{Vision Language Models}
-\autor{Der Autor des Abschnitts}
 
-TODO: Was sind VLMs?
+In folgendem Abschnitten eine Kurzuebersicht der gestesteten Modelle. 
 
 \subsubsection{CLIP-Seg}
 \autor{Felix Dirksen}
 
-TODO: Kurze Erklaerung, wie das Model funzt
+\begin{figure}[H]
+  \begin{minipage}{0.48\textwidth}
+    CLIPSeg (Contrastive Language-Image Pre-training for Segmentation) ist ein Modell zur semantischen Bildsegmentierung, das Bildbereiche auf Basis von natürlichsprachlichen oder visuellen Vorgaben (Prompts) 
+    abgrenzt. Es basiert auf einem vortrainierten, eingefrorenen CLIP-Encoder und einem nachgeschalteten Segmentierungs-Decoder.  
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.5\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/clipseg_aufbau}
+    \caption{Überblick Aufbau von CLIPSeg \cite{clipSegPaper}}
+  \end{minipage}
+\end{figure}
+
+Der CLIP-Encoder transformiert sowohl das Eingangsbild als auch eine textuelle oder visuelle Eingabeaufforderung (Prompt) in einen gemeinsamen Merkmalsraum.
+In diesem Raum werden semantisch ähnliche Bild- und Textrepräsentationen nahe beieinander positioniert. Der Decoder generiert daraus eine pixelgenaue Segmentierungsmaske. Da die Gewichte des CLIP-Encoders während des 
+Trainings nicht verändert werden, bleibt dessen generalisiertes Wissen erhalten, was eine Zero-Shot-Segmentierung ermöglicht. \cite{clipSegPaper}
 
 \subsubsection{SegGPT}
 \autor{Felix Dirksen}
 
-TODO
+Das Kernprinzip von SegGPT ist das In-Context-Learning. Anstatt spezifische textuelle Anweisungen oder Klassendefinitionen für die Segmentierung zu verwenden, lernt das Modell die auszuführende Aufgabe 
+anhand von visuellen Beispielen, die im Kontext der Eingabe bereitgestellt werden. Das Modell kann räumliche Beziehungen und Merkmale über das gesamte Bild hinweg zu erfassen. Die Funktionsweise besteht 
+darin, dass alle Segmentierungsaufgaben als ein "Image-to-Image"-Problem formuliert werden. Das Modell erhält ein oder mehrere Beispielpaare, bestehend aus einem Bild und der dazugehörigen 
+Ziel-Segmentierungsmaske. Diese Maske ist als ein farbiges Bild kodiert. Dabei lernt es die Korrelation zwischen dem Bild und seiner farbigen Repräsentation der 
+Segmente. Wenn es dann ein neues, unsegmentiertes Bild erhält, wendet es die aus den Beispielen gelernte Logik an, um eine entsprechende Segmentierungsmaske zu generieren. Dieser Mechanismus wird durch eine 
+"Masked Image Modeling"-Strategie während des Trainings unterstützt, bei der das Modell lernt, fehlende oder maskierte Teile eines Bildes basierend auf dem sichtbaren Kontext zu rekonstruieren. \cite{seggptPaper}
 
 \subsubsection{OWLv2}
 \autor{Felix Dirksen}
 
-TODO
+OWLv2 ist ein Modell, das Objekte in Bildern anhand von mehreren freien Textbeschreibungen identifiziert. Seine Architektur basiert aehnlich wie CLIPSeg auf einem Vision Transformer (ViT) 
+für die Bildverarbeitung und einem CLIP-basierten Text-Encoder. Als Input verarbeitet das Modell ein Bild und Text-Prompts und gibt als Output Bounding Boxes mit den entsprechenden Labels und Konfidenzwerten aus. 
+
+Das Training von OWLv2 erfolgt mittels einer Self-Training-Methode namens OWL-ST, die einen bereits trainierten "Lehrer"-Detektor nutzt. Dieses Lehrermodell erzeugt zunächst automatisch Bounding-Box-Annotationen, 
+sogenannte Pseudo-Annotationen, auf einem riesigen Datensatz von Milliarden Bild-Text-Paaren aus dem Internet. Anschließend wird das neue OWLv2-Modell auf diesen automatisch gelabelten Daten trainiert, was zu
+einer breiteren Generalisiert führt. \cite{owlv2Paper}
 
 \subsubsection{SAM}
 \autor{Robin Bartels}
