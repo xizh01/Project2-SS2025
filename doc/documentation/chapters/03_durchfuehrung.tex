@@ -46,38 +46,19 @@ von der Bemaßungserkennung mittels des \ac{vlm}s.
 \end{figure}
 
 Der erste wichtige Aspekt, der berücksichtigt werden musste, war die Liniendicke, um eine starke Verpixelung zu verhindern, die frühzeitig während des Skalierungsprozesses entstehen 
-könnte. Um die Liniendicke zu ändern, verwenden wir \ac{opencv} \cite{opencv}. \ac{opencv} ist eine Open-Source-Bibliothek, die Computer-Vision-Tools anbietet, die die Programmierung 
+könnte. Um die Liniendicke zu ändern, wurde \ac{opencv} \cite{opencv} verwendet. \ac{opencv} ist eine Open-Source-Bibliothek, die Computer-Vision-Tools anbietet, die die Programmierung 
 mit C++, Java und Python unterstützen.
 
-Insbesondere nutzten wir die \texttt{cv2.dilate}-Funktion von OpenCV, um dies zu erreichen. Dilatation in der Bildverarbeitung fügt Pixel zu den Grenzen von Objekten in einem Bild 
-hinzu. Dies verdickt effektiv die Linien und Bemaßungen in der technischen Zeichnung, wodurch sie robuster gegenüber dem anschließenden Herunterskalierungsprozess werden. Vor der 
-Anwendung der Dilatation wurde das Bild mit \texttt{cv2.bitwise\_not} invertiert, da die Dilatation typischerweise auf Vordergrundpixeln (weiß auf schwarzem Hintergrund) arbeitet. 
+Insbesondere wurde wir die \texttt{cv2.dilate}-Funktion von \ac{opencv} genutzt, um dies zu erreichen. Dilatation in der Bildverarbeitung fügt Pixel zu den Grenzen von Objekten in 
+einem Bild hinzu. Dies verdickt effektiv die Linien und Bemaßungen in der technischen Zeichnung, wodurch sie robuster gegenüber dem anschließenden Herunterskalierungsprozess werden. 
+Vor der Anwendung der Dilatation wurde das Bild mit \texttt{cv2.bitwise\_not} invertiert, da die Dilatation typischerweise auf Vordergrundpixeln (weiß auf schwarzem Hintergrund) arbeitet. 
 Nach der Dilatation wurde das Bild wieder in seine ursprüngliche Darstellung invertiert.
 
 Die Implementierung zur Erhöhung der Liniendicke umfasste die dynamische Definition einer \texttt{kernel\_size} basierend auf den Bildabmessungen, um die Konsistenz über verschiedene 
 Seitenverhältnisse der Zeichnung hinweg zu gewährleisten. Der Kernel, eine kleine Matrix, bestimmt die Nachbarschaft, über die die Dilatationsoperation durchgeführt wird. Eine ungerade 
-\texttt{kernel\_size} (Minimum 3) wurde erzwungen, um einen zentralen Pixel für die Operation sicherzustellen. Der folgende Python-Code-Schnipsel veranschaulicht diesen Prozess:
-
-\begin{verbatim}
-Increasing line thickness
-height, width = img.shape
-
-kernel_size = int(width / height * 0.8) # Defining Kernel Size in relation
-to height and width
-if kernel_size % 2 == 0:
-kernel_size += 1
-if kernel_size < 3:
-kernel_size = 3
-
-kernel = np.ones((kernel_size, kernel_size), np.uint8)
-
-inverted_img = cv2.bitwise_not(img)
-dilated_img = cv2.dilate(inverted_img, kernel, iterations=1)
-invert_dilated_img = cv2.bitwise_not(dilated_img)
-\end{verbatim}
-
-Dieser Vorverarbeitungsschritt war entscheidend, um den Informationsverlust zu minimieren und die Lesbarkeit feiner Details in den technischen Zeichnungen auch nach dem 
-Herunterskalieren auf niedrigere Auflösungen für die \ac{vlm}-Evaluierung zu erhalten.
+\texttt{kernel\_size} (Minimum 3) wurde erzwungen, um einen zentralen Pixel für die Operation sicherzustellen. Dieser Vorverarbeitungsschritt war entscheidend, um den 
+Informationsverlust zu minimieren und die Lesbarkeit feiner Details in den technischen Zeichnungen auch nach dem Herunterskalieren auf niedrigere Auflösungen für die 
+\ac{vlm}-Evaluierung zu erhalten.
 
 Nach dem Prozess der Liniendickenverstärkung bestand der nächste entscheidende Schritt darin, die neuen Dimensionen für die technischen Zeichnungen programmatisch zu definieren. 
 Da das Ziel darin bestand, die Leistung von \ac{vlm}s bei Auflösungen zu bewerten, die näher an ihrem typischen Arbeitsbereich liegen, wurde eine Zielbreite festgelegt und 
@@ -87,9 +68,8 @@ Der Ansatz dafür war wie folgt:
 
 \begin{verbatim}
 height, width = invert_dilated_img.shape
-new_width = 3524 # Width would be 1408
+new_width = 1408
 ratio = new_width / width
-and width relationship of the image
 new_height = int(heightratio)
 new_dimensions = (new_width, new_height)
 \end{verbatim}
@@ -127,26 +107,6 @@ Die untersuchten Interpolationsmethoden mit ihren allgemeinen Eigenschaften sind
   \item \texttt{cv2.INTER\_NEAREST\_EXACT}: Analog zu \texttt{INTER\_NEAREST}, aber mit exakter Ganzzahl-Pixel-Zuordnung. Es teilt die Geschwindigkeitsvorteile von \texttt{INTER\_NEAREST} 
   und bietet gleichzeitig eine vorhersehbarere Pixelausrichtung.
 \end{enumerate}
-
-Der folgende Code wurde verwendet, um diese Interpolationsmethoden zu durchlaufen, \texttt{invert\_dilated\_img} auf \texttt{new\_dimensions} zu skalieren und die resultierenden 
-Bilder für den visuellen Vergleich zu speichern:
-
-\begin{verbatim}
-interpolation_methods = [
-  ("cv2.INTER_NEAREST", cv2.INTER_NEAREST),
-  ("cv2.INTER_LINEAR", cv2.INTER_LINEAR),
-  ("cv2.INTER_CUBIC", cv2.INTER_CUBIC),
-  ("cv2.INTER_AREA", cv2.INTER_AREA),
-  ("cv2.INTER_LANCZOS4", cv2.INTER_LANCZOS4),
-  ("cv2.INTER_LINEAR_EXACT", cv2.INTER_LINEAR_EXACT),
-  ("cv2.INTER_NEAREST_EXACT", cv2.INTER_NEAREST_EXACT)]
-
-images = []
-for (name, method) in interpolation_methods:
-    resized  = cv2.resize(invert_dilated_img, new_dimensions, 
-    interpolation=method)
-    images.append(resized)
-\end{verbatim}
 
 Die qualitative Bewertung dieser skalierten Bilder wurde anschließend anhand der technischen Zeichnung durchgeführt, um festzustellen, welche Interpolationsmethode die kritischen 
 Merkmale wie scharfe Linien und lesbare Bemaßungen am besten bewahrt, ohne dabei signifikante Unschärfen oder Artefakte einzuführen.
@@ -244,7 +204,22 @@ TODO
 \subsubsection{Entfernen von Titelblöcken und Rändern}
 \autor{Angelique Schygulla}
 
-TODO
+Technische Zeichnungen werden, zumindest innerhalb der EU, nach definierten Normen wie der DIN EN ISO erstellt. Durch diese Normen sind wesentliche Elemente wie Titelblöcke, 
+Ränderabstände, Liniendicken und weitere Parameter festgelegt. Diese Normierung ermöglicht die präzise Entfernung von Randbereichen und Titelblöcken in technischen Zeichnungen.
+
+Zeichnungsvordrucke sind nach den Normen DIN EN ISO 5457 (2010-11) und DIN EN ISO 216 (2007-12) definiert. Diese Normen legen die Abmessungen der Zeichenfläche fest. Für DIN A3 Blätter 
+beträgt die definierte Zeichenfläche beispielsweise \texttt{277mm x 390mm}. Der linke Blattrand hat typischerweise eine Breite von \texttt{20mm}, während die Abstände an den anderen Seiten 
+(rechts, oben, unten) symmetrisch \texttt{10mm} betragen.
+
+Die Entfernung dieser Ränder basiert auf der Umrechnung von metrischen Maßen in Pixelwerte. Hierfür wurde das Verhältnis von Millimetern zu Pixeln ermittelt:
+
+\begin{enumerate}
+  \item Linker Rand (ca. 20mm): Dies entspricht ca. \texttt{236,2204724px}.
+  \item Andere Ränder (ca. 10mm): Dies entspricht ca. \texttt{118,1102362px}.
+\end{enumerate}
+
+Diese Berechnung ergibt sich aus der angenommenen Zeichnungsauflösung von 4961x3508 Pixeln bei 300dpi, wobei \texttt{1px 0,084666667mm} und somit \texttt{1mm 11,81102362px} entspricht. 
+Basierend auf diesen Berechnungen und Definitionen werden die identifizierten Randbereiche in der Darstellung auf Weiß gesetzt.
 
 \subsubsection{Hough Transformation}
 \autor{Angelique Schygulla}
