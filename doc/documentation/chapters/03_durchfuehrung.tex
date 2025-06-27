@@ -34,7 +34,7 @@ von der Bemaßungserkennung mittels des \ac{vlm}s.
 
 \begin{figure}[H]
   \begin{minipage}{0.48\textwidth}
-    Um die Vorgehensweise zunächst zu testen, wurde die Neuskalierung auf eine technische Zeichnung angewendet (s. Abbildung 1), um Probleme und Herausforderungen feststellen zu können. 
+    Um die Vorgehensweise zunächst zu testen, wurde die Neuskalierung auf eine technische Zeichnung angewendet, um Probleme und Herausforderungen feststellen zu können. 
     Zusätzlich wurden Hyperparameter definiert und getestet, um zu prüfen, mit welcher Methodik keine wichtigen Informationen verloren gehen und eine Unschärfe der Linien vermieden werden 
     kann.
   \end{minipage}
@@ -42,6 +42,7 @@ von der Bemaßungserkennung mittels des \ac{vlm}s.
   \begin{minipage}{0.50\textwidth}
     \includegraphics[width=\linewidth,clip]{img/rescaling_testimage}
     \caption{Technische Zeichnung, mit der die Neuskalierung getestet, sowie auch Hyperparameter definiert wurden}
+    \label{fig:rescalingtestdrawing}
   \end{minipage}
 \end{figure}
 
@@ -49,7 +50,7 @@ Der erste wichtige Aspekt, der berücksichtigt werden musste, war die Liniendick
 könnte. Um die Liniendicke zu ändern, wurde \ac{opencv} \cite{opencv} verwendet. \ac{opencv} ist eine Open-Source-Bibliothek, die Computer-Vision-Tools anbietet, die die Programmierung 
 mit C++, Java und Python unterstützen.
 
-Insbesondere wurde wir die \texttt{cv2.dilate}-Funktion von \ac{opencv} genutzt, um dies zu erreichen. Dilatation in der Bildverarbeitung fügt Pixel zu den Grenzen von Objekten in 
+Insbesondere wurde die \texttt{cv2.dilate}-Funktion von \ac{opencv} genutzt, um dies zu erreichen. Dilatation in der Bildverarbeitung fügt Pixel zu den Grenzen von Objekten in 
 einem Bild hinzu. Dies verdickt effektiv die Linien und Bemaßungen in der technischen Zeichnung, wodurch sie robuster gegenüber dem anschließenden Herunterskalierungsprozess werden. 
 Vor der Anwendung der Dilatation wurde das Bild mit \texttt{cv2.bitwise\_not} invertiert, da die Dilatation typischerweise auf Vordergrundpixeln (weiß auf schwarzem Hintergrund) arbeitet. 
 Nach der Dilatation wurde das Bild wieder in seine ursprüngliche Darstellung invertiert.
@@ -120,6 +121,7 @@ Merkmale wie scharfe Linien und lesbare Bemaßungen am besten bewahrt, ohne dabe
   \begin{minipage}{0.50\textwidth}
     \includegraphics[width=\linewidth,clip]{img/rescaling_bestinterpolation}
     \caption{Das beste erzielte Ergebnis mittels Resampling der Pixel-Flächen-Beziehung}
+    \label{fig:bestinterpolation}
   \end{minipage}
 \end{figure}
 
@@ -205,21 +207,72 @@ TODO
 \autor{Angelique Schygulla}
 
 Technische Zeichnungen werden, zumindest innerhalb der EU, nach definierten Normen wie der DIN EN ISO erstellt. Durch diese Normen sind wesentliche Elemente wie Titelblöcke, 
-Ränderabstände, Liniendicken und weitere Parameter festgelegt. Diese Normierung ermöglicht die präzise Entfernung von Randbereichen und Titelblöcken in technischen Zeichnungen.
+Randabstände, Liniendicken und weitere Parameter standardisiert festgelegt. Diese Normierung ermöglicht die präzise Entfernung von Randbereichen und Titelblöcken in technischen 
+Zeichnungen im Rahmen der digitalen Vorverarbeitung.
 
-Zeichnungsvordrucke sind nach den Normen DIN EN ISO 5457 (2010-11) und DIN EN ISO 216 (2007-12) definiert. Diese Normen legen die Abmessungen der Zeichenfläche fest. Für DIN A3 Blätter 
-beträgt die definierte Zeichenfläche beispielsweise \texttt{277mm x 390mm}. Der linke Blattrand hat typischerweise eine Breite von \texttt{20mm}, während die Abstände an den anderen Seiten 
-(rechts, oben, unten) symmetrisch \texttt{10mm} betragen.
+Normen werden wie folgt unterschieden:
 
-Die Entfernung dieser Ränder basiert auf der Umrechnung von metrischen Maßen in Pixelwerte. Hierfür wurde das Verhältnis von Millimetern zu Pixeln ermittelt:
+\begin{itemize}
+  \item \ac{din} - Normen, die primär in Deutschland genutzt werden.
+  \item \ac{en} - Normen, die auf europäischer Ebene verwendet werden.
+  \item \ac{iso} - Globale Normen, die weltweit genutzt werden.
+\end{itemize}
 
-\begin{enumerate}
+Zeichnungsvordrucke sind nach den Normen \ac{din} \ac{en} \ac{iso} 5457 (2010-11) und \ac{din} \ac{en} \ac{iso} 216 (2007-12) definiert \cite{tabellenbuch}. Diese Normen legen die 
+Abmessungen der nutzbaren Zeichenfläche fest. Für \ac{din} A3 Blätter beträgt die definierte Zeichenfläche beispielsweise \texttt{277mm x 390mm}. Der linke Blattrand hat 
+typischerweise eine Breite von \texttt{20mm}, während die Abstände an den anderen Seiten (rechts, oben, unten) symmetrisch \texttt{10mm} betragen. Diese Ränder enthalten in der Regel 
+keine relevanten technischen Informationen und werden daher entfernt.
+
+Die Entfernung dieser Ränder basiert auf der Umrechnung von metrischen Maßen in Pixelwerte. Hierfür wurde das spezifische Verhältnis von Millimetern zu Pixeln ermittelt, basierend auf 
+der Auflösung der gescannten Zeichnung:
+
+\begin{itemize}
   \item Linker Rand (ca. 20mm): Dies entspricht ca. \texttt{236,2204724px}.
   \item Andere Ränder (ca. 10mm): Dies entspricht ca. \texttt{118,1102362px}.
-\end{enumerate}
+\end{itemize}
 
 Diese Berechnung ergibt sich aus der angenommenen Zeichnungsauflösung von 4961x3508 Pixeln bei 300dpi, wobei \texttt{1px 0,084666667mm} und somit \texttt{1mm 11,81102362px} entspricht. 
-Basierend auf diesen Berechnungen und Definitionen werden die identifizierten Randbereiche in der Darstellung auf Weiß gesetzt.
+Basierend auf diesen präzisen Berechnungen und Normdefinitionen werden die identifizierten Randbereiche in der digitalen Darstellung auf Weiß gesetzt oder zugeschnitten, um sie 
+effektiv zu entfernen.
+
+Titelblöcke werden nach der Norm \ac{din} \ac{en} \ac{iso} 7200 (2005-05) definiert. Diese Norm legt die Struktur und Abmessungen des Schriftfeldes fest, das wesentliche 
+Informationen zur Zeichnung enthält (z.B. Zeichnungsnummer, Titel, Ersteller, Maßstab). Hier wird festgelegt, dass die Breite des Schriftfeldes 180mm beträgt, während die Höhen der 
+verschiedenen Datenfelder zwischen 9mm und 27mm betragen. Somit beträgt die Mindesthöhe des gesamten Schriftfeldes 36mm. Typischerweise befindet sich dieser Titelblock unten rechts 
+auf der Zeichnung.
+
+Die Umrechnung von metrischen Maßen in Pixelwerte erfolgt hier ähnlich wie für die Randbereiche, basierend auf der gleichen Auflösung der Zeichnung. Hier wurden folgende Werte 
+ermittelt:
+
+\begin{itemize}
+  \item Breite (180mm): Dies entspricht ca. \texttt{2244,094488px} (dieser Wert beinhaltet auch den rechten Rand, da der Titelblock bis zum Rand reicht).
+  \item Höhe (min. 36mm): Dies entspricht ca. \texttt{543,3070865px} (dieser Wert beinhaltet auch den unteren Rand, da der Titelblock bis zum Rand reicht).
+\end{itemize}
+
+Durch die präzise Identifizierung dieser Pixelbereiche basierend auf den Normvorgaben kann der Titelblock automatisiert erkannt und entfernt werden, indem der entsprechende Bereich 
+ebenfalls auf Weiß gesetzt oder beschnitten wird.
+
+Um die Effektivität der beschriebenen Vorverarbeitungsschritte zu verdeutlichen, wird im Folgenden ein direkter Vergleich einer technischen Zeichnung vor und nach der Anwendung 
+dieser Methoden dargestellt. Die linke Abbildung zeigt die Originalzeichnung mit allen standardisierten Elementen, während die rechte Abbildung das Ergebnis nach der automatisierten 
+Entfernung dieser Bereiche präsentiert. Dieser Vergleich illustriert, wie die relevanten Zeichnungsinhalte für die weitere Analyse isoliert werden.
+
+\begin{figure}[H]
+  \centering
+
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/normen_testimage.png}
+    \caption{Original Skizze}
+  \end{subfigure}
+  \hspace{0.02\textwidth}
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.9\linewidth]{img/normen_result.png}
+    \caption{Skizze mit entferntem Zeichenrand und Schriftfeld}
+  \end{subfigure}
+
+  \caption{Vergleich zwischen der ursprünglichen und der verarbeiteten Skizze}
+  \label{fig:gridcompare}
+\end{figure}
 
 \subsubsection{Hough Transformation}
 \autor{Angelique Schygulla}
