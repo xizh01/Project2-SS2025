@@ -7,11 +7,13 @@
 \subsection{Bildvorverarbeitung}
 \autor{Angelique Schygulla}
 
-Da technische Zeichnungen außer den Bemaßungen etliche andere Bezeichnungen oder irrelevante Informationen beinhalten, werden mit verschiedenen 
-Bildvorverarbeitungsschritten die Zeichnungen aufbereitet. Diese Vorverarbeitungsschritte werden im Anschluss für die Evaluierung der Modelle angewendet, 
-und helfen dabei, die Laufzeiten der Modelle zu beschleunigen.
+Technische Zeichnungen stellen aufgrund ihrer Komplexität und der Menge an enthaltenen Informationen, die weit über reine Bemaßungen hinausgehen, eine besondere Herausforderung 
+für die automatische Verarbeitung dar. Sie beinhalten oft eine Vielzahl weiterer Bezeichnungen, Anmerkungen oder für die Bemaßungserkennung irrelevante grafische Elemente. 
+Um diese Zeichnungen optimal für die nachfolgende Evaluierung der Modelle aufzubereiten und gleichzeitig die Effizienz der Verarbeitung zu steigern, werden umfassende 
+Bildvorverarbeitungsschritte angewendet. Diese gezielten Maßnahmen helfen nicht nur dabei, die relevanten Informationen zu isolieren, sondern tragen auch maßgeblich dazu bei, 
+die Laufzeiten der Modelle zu beschleunigen, indem unnötige Daten reduziert und die Bildqualität für die spezifische Aufgabe optimiert wird.
 
-Folgende Vorverarbeitungsschritte wurden angewendet und betrachtet:
+Folgende Vorverarbeitungsschritte wurden angewendet und detailliert betrachtet:
 
 \begin{enumerate}
   \item Skalierung der Bilder (\texttt{image\_rescaling})
@@ -25,72 +27,141 @@ Folgende Vorverarbeitungsschritte wurden angewendet und betrachtet:
 \subsubsection{Skalierung}
 \autor{Angelique Schygulla}
 
-Technical Drawing usually have high resolutions, whereas \ac{vlm}'s are only pretrained and tested with a set resolution that is typically lower than that of
-technical drawings (e.g. \texttt{352x352 pixels} for CLIPSeg and  \texttt{224x224 pixels} for SAM). To test if there is any notable change in the performance
-of aforementioned Models, the performance of identifying measurements was tested by first rescaling the technical drawings to a lower resolution, 
-followed by using the \ac{vlm} to find the measurements.
+Technische Zeichnungen weisen üblicherweise eine sehr hohe Auflösung auf, während \ac{vlm}'s mit einer festen Auflösung trainiert und getestet werden. Diese ist typischerweise niedriger 
+als die von technischen Zeichnungen, beispielsweise \texttt{352x352 pixels} für CLIPSeg und \texttt{224x224 pixels} für SAM. Um Unterschiede in der Laufzeit und der Leistung der 
+Modelle bezüglich der Bemaßungserkennung feststellen zu können, wurden die Zeichnungen für die Identifizierung der Bemaßungen auf eine niedrigere Auflösung herunterskaliert, gefolgt 
+von der Bemaßungserkennung mittels des \ac{vlm}s.
 
-The approach to do this was to test rescaling with one technical drawing (Abbildung 1), to see how resizing works and which
-parameters would be possible to use without losing any crucial information or blurring the drawing to an extent where the lines are not sharp anymore.
-
-\begin{figure}[t]
-\includegraphics[width=\textwidth]{img/rescaling_testimage}
-\centering
-\caption{Technical Drawing that is used for testing}
+\begin{figure}[H]
+  \begin{minipage}{0.48\textwidth}
+    Um die Vorgehensweise zunächst zu testen, wurde die Neuskalierung auf eine technische Zeichnung angewendet (s. Abbildung 1), um Probleme und Herausforderungen feststellen zu können. 
+    Zusätzlich wurden Hyperparameter definiert und getestet, um zu prüfen, mit welcher Methodik keine wichtigen Informationen verloren gehen und eine Unschärfe der Linien vermieden werden 
+    kann.
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.50\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/rescaling_testimage}
+    \caption{Technische Zeichnung, mit der die Neuskalierung getestet, sowie auch Hyperparameter definiert wurden}
+  \end{minipage}
 \end{figure}
 
-The first important aspect which had to be considered was line thickness, to prevent grave pixelation from generating early during the resizing process. 
-To change line thickness, we use the \ac{opencv} \cite{opencv}. \ac{opencv} is an Open Source Library that offers Computer Vision Tools which supports coding 
-through C++, Java and Python.
+Der erste wichtige Aspekt, der berücksichtigt werden musste, war die Liniendicke, um eine starke Verpixelung zu verhindern, die frühzeitig während des Skalierungsprozesses entstehen 
+könnte. Um die Liniendicke zu ändern, verwenden wir \ac{opencv} \cite{opencv}. \ac{opencv} ist eine Open-Source-Bibliothek, die Computer-Vision-Tools anbietet, die die Programmierung 
+mit C++, Java und Python unterstützen.
 
-Specifically, we leveraged OpenCV's \texttt{cv2.dilate} function to achieve this. Dilation, in image processing, adds pixels to the boundaries of objects in an image. 
-This effectively thickens the lines and measurements present in the technical drawing, making them more robust against the subsequent downscaling process. Before 
-applying dilation, the image was inverted using \texttt{cv2.bitwise\_not}, as dilation typically operates on foreground pixels (white in a black background). After dilation, 
-the image was inverted back to its original representation.
+Insbesondere nutzten wir die \texttt{cv2.dilate}-Funktion von OpenCV, um dies zu erreichen. Dilatation in der Bildverarbeitung fügt Pixel zu den Grenzen von Objekten in einem Bild 
+hinzu. Dies verdickt effektiv die Linien und Bemaßungen in der technischen Zeichnung, wodurch sie robuster gegenüber dem anschließenden Herunterskalierungsprozess werden. Vor der 
+Anwendung der Dilatation wurde das Bild mit \texttt{cv2.bitwise\_not} invertiert, da die Dilatation typischerweise auf Vordergrundpixeln (weiß auf schwarzem Hintergrund) arbeitet. 
+Nach der Dilatation wurde das Bild wieder in seine ursprüngliche Darstellung invertiert.
 
-The implementation for increasing line thickness involved dynamically defining a \texttt{kernel\_size} based on the image's dimensions to ensure consistency across different 
-drawing aspect ratios. The kernel, a small matrix, determines the neighborhood over which the dilation operation is performed. An odd \texttt{kernel\_size} (minimum 3) was 
-enforced to ensure a central pixel for the operation. The following Python code snippet illustrates this process:
+Die Implementierung zur Erhöhung der Liniendicke umfasste die dynamische Definition einer \texttt{kernel\_size} basierend auf den Bildabmessungen, um die Konsistenz über verschiedene 
+Seitenverhältnisse der Zeichnung hinweg zu gewährleisten. Der Kernel, eine kleine Matrix, bestimmt die Nachbarschaft, über die die Dilatationsoperation durchgeführt wird. Eine ungerade 
+\texttt{kernel\_size} (Minimum 3) wurde erzwungen, um einen zentralen Pixel für die Operation sicherzustellen. Der folgende Python-Code-Schnipsel veranschaulicht diesen Prozess:
 
 \begin{verbatim}
-# Increasing line thickness
+Increasing line thickness
 height, width = img.shape
 
-kernel_size = int(width / height * 0.8) # Defining Kernel Size in relation 
+kernel_size = int(width / height * 0.8) # Defining Kernel Size in relation
 to height and width
 if kernel_size % 2 == 0:
-    kernel_size += 1
+kernel_size += 1
 if kernel_size < 3:
-    kernel_size = 3
+kernel_size = 3
 
 kernel = np.ones((kernel_size, kernel_size), np.uint8)
 
 inverted_img = cv2.bitwise_not(img)
 dilated_img = cv2.dilate(inverted_img, kernel, iterations=1)
-invert_dilated_img = cv2.bitwise_not(dilated\_img)
+invert_dilated_img = cv2.bitwise_not(dilated_img)
 \end{verbatim}
 
-This preprocessing step was crucial in minimizing information loss and maintaining the legibility of fine details in the technical drawings even after downsampling them to 
-lower resolutions for \ac{vlm} evaluation.
+Dieser Vorverarbeitungsschritt war entscheidend, um den Informationsverlust zu minimieren und die Lesbarkeit feiner Details in den technischen Zeichnungen auch nach dem 
+Herunterskalieren auf niedrigere Auflösungen für die \ac{vlm}-Evaluierung zu erhalten.
 
-Following the line thickening process, the next crucial step involved programmatically defining the new dimensions for the technical drawings. Since the goal was to evaluate 
-the performance of \ac{vlm}s at resolutions closer to their typical operating range, a target width was established, and the corresponding height was calculated to maintain 
-the original aspect ratio of the drawing. This prevents any distortion of the image during the resizing process.
+Nach dem Prozess der Liniendickenverstärkung bestand der nächste entscheidende Schritt darin, die neuen Dimensionen für die technischen Zeichnungen programmatisch zu definieren. 
+Da das Ziel darin bestand, die Leistung von \ac{vlm}s bei Auflösungen zu bewerten, die näher an ihrem typischen Arbeitsbereich liegen, wurde eine Zielbreite festgelegt und 
+die entsprechende Höhe berechnet, um das ursprüngliche Seitenverhältnis der Zeichnung beizubehalten. Dies verhindert jegliche Verzerrung des Bildes während des Skalierungsprozesses.
 
-The approach for this was as follows:
+Der Ansatz dafür war wie folgt:
 
 \begin{verbatim}
 height, width = invert_dilated_img.shape
-new_width = 352*4 # Width would be 1408
+new_width = 3524 # Width would be 1408
 ratio = new_width / width
 and width relationship of the image
-new_height = int(height*ratio)
+new_height = int(heightratio)
 new_dimensions = (new_width, new_height)
 \end{verbatim}
 
-Here, a \texttt{new\_width} of 1408 pixels was chosen as a representative resolution that is still significantly higher than the \ac{vlm}'s native input but lower than the original 
-high-resolution technical drawing. By calculating a ratio based on this new width and the original width, the \texttt{new\_height} was then proportionally determined. This ensures 
-that the scaled image retains its correct proportions, which is vital for preserving the integrity of the technical drawing's content \cite{opencv_resize}.
+Hier wurde eine \texttt{new\_width} von 1408 Pixeln als repräsentative Auflösung gewählt, die immer noch deutlich höher ist als die native Eingabe des \ac{vlm}s, aber niedriger 
+als die ursprüngliche hochauflösende technische Zeichnung. Durch die Berechnung eines Verhältnisses basierend auf dieser neuen Breite und der ursprünglichen Breite wurde dann 
+die \texttt{new\_height} proportional bestimmt. Dies stellt sicher, dass das skalierte Bild seine korrekten Proportionen beibehält, was für die Wahrung der Integrität des Inhalts 
+der technischen Zeichnung entscheidend ist \cite{opencv_resize}.
+
+Mit der angepassten Liniendicke und den definierten Zieldimensionen umfasste der nächste Schritt die Größenanpassung des Bildes an \texttt{new\_dimensions} (1408 Pixel Breite, 
+mit proportionaler Höhe). Eine kritische Überlegung während dieses Prozesses ist die Interpolationsmethode, die von der Größenänderungsfunktion verwendet wird. Die Interpolation 
+bestimmt, wie Pixelwerte im neuen Bild basierend auf den Pixelwerten des Originalbildes berechnet werden \cite[S. 2]{Guerreiro2023SuperResolution}. Die Wahl der 
+Interpolationsmethode beeinflusst die visuelle Qualität des herunterskalierten Bildes erheblich, insbesondere hinsichtlich Schärfe, Detailerhaltung und der Einführung von 
+Artefakten. Um die am besten geeignete Methode für unsere technischen Zeichnungen zu identifizieren, wurden systematisch mehrere gängige OpenCV-Interpolationsalgorithmen getestet.
+
+Die untersuchten Interpolationsmethoden mit ihren allgemeinen Eigenschaften sind wie folgt \cite{opencv_resize}\cite{opencv_inter_area}:
+
+\begin{enumerate}
+  \item Nächste-Nachbar-Interpolation (\texttt{cv2.INTER\_NEAREST}): Dies ist die einfachste und schnellste Methode. Sie weist dem neuen Pixel den Wert des nächsten Pixels im Originalbild 
+  zu. Obwohl recheneffizient, kann sie zu einem blockigen oder verpixelten Aussehen führen, insbesondere beim Hochskalieren, und Aliasing-Artefakte beim Herunterskalieren einführen.
+  \item Bilineare Interpolation (\texttt{cv2.INTER\_LINEAR}): Diese Methode berechnet den Wert für einen neuen Pixel, indem sie einen gewichteten Durchschnitt der vier nächsten Pixel im 
+  Originalbild bildet. Sie erzeugt ein glatteres Ergebnis als \texttt{INTER\_NEAREST} und ist eine gute Standardwahl für viele Größenänderungsoperationen, die im Allgemeinen ein 
+  Gleichgewicht zwischen Geschwindigkeit und Qualität bieten.
+  \item Bikubische Interpolation (\texttt{cv2.INTER\_CUBIC}): Diese Methode berechnet den Wert für einen neuen Pixel, indem sie einen gewichteten Durchschnitt der 16 nächsten Pixel im 
+  Originalbild bildet. Sie ist im Allgemeinen langsamer als \texttt{INTER\_LINEAR}, erzeugt aber noch glattere Ergebnisse mit weniger gezackten Kanten und liefert oft eine höhere Qualität 
+  beim Hochskalieren.
+  \item Resampling mittels Pixel-Flächen-Beziehung (\texttt{cv2.INTER\_AREA}): Diese Methode ist besonders effektiv für die Bilddezimierung (Verkleinerung). Sie berechnet den Pixelwert, 
+  indem sie alle Pixel im Quellbild mittelt, die in den Bereich des Zielpixels fallen. Für die Verkleinerung liefert sie typischerweise die besten Ergebnisse, verhindert Aliasing 
+  und erhält Kanten effektiv. Beim Zoomen ist sie äquivalent zu \texttt{INTER\_NEAREST}.
+  \item Lanczos-Interpolation über eine 8x8-Nachbarschaft (\texttt{cv2.INTER\_LANCZOS4}): Dies ist eine komplexere und rechenintensivere Methode, die eine Sinc-Funktion (mathematisch 
+  abgeleitet vom idealen Tiefpassfilter) verwendet, um einen gewichteten Durchschnitt über eine größere Pixelnachbarschaft (typischerweise 8x8) durchzuführen. Sie erzeugt oft 
+  sehr scharfe Ergebnisse mit minimalem Aliasing sowohl beim Hoch- als auch beim Herunterskalieren, kann aber langsamer sein als andere Methoden.
+  \item \texttt{cv2.INTER\_LINEAR\_EXACT}: Diese Methode ähnelt \texttt{INTER\_LINEAR}, bietet jedoch eine exakte Ganzzahl-Pixel-Zuordnung, was für spezifische Anwendungen, die eine 
+  präzise Pixelausrichtung erfordern, vorteilhaft sein kann, insbesondere in Szenarien, die mehrere Größenänderungsoperationen umfassen.
+  \item \texttt{cv2.INTER\_NEAREST\_EXACT}: Analog zu \texttt{INTER\_NEAREST}, aber mit exakter Ganzzahl-Pixel-Zuordnung. Es teilt die Geschwindigkeitsvorteile von \texttt{INTER\_NEAREST} 
+  und bietet gleichzeitig eine vorhersehbarere Pixelausrichtung.
+\end{enumerate}
+
+Der folgende Code wurde verwendet, um diese Interpolationsmethoden zu durchlaufen, \texttt{invert\_dilated\_img} auf \texttt{new\_dimensions} zu skalieren und die resultierenden 
+Bilder für den visuellen Vergleich zu speichern:
+
+\begin{verbatim}
+interpolation_methods = [
+  ("cv2.INTER_NEAREST", cv2.INTER_NEAREST),
+  ("cv2.INTER_LINEAR", cv2.INTER_LINEAR),
+  ("cv2.INTER_CUBIC", cv2.INTER_CUBIC),
+  ("cv2.INTER_AREA", cv2.INTER_AREA),
+  ("cv2.INTER_LANCZOS4", cv2.INTER_LANCZOS4),
+  ("cv2.INTER_LINEAR_EXACT", cv2.INTER_LINEAR_EXACT),
+  ("cv2.INTER_NEAREST_EXACT", cv2.INTER_NEAREST_EXACT)]
+
+images = []
+for (name, method) in interpolation_methods:
+    resized  = cv2.resize(invert_dilated_img, new_dimensions, 
+    interpolation=method)
+    images.append(resized)
+\end{verbatim}
+
+Die qualitative Bewertung dieser skalierten Bilder wurde anschließend anhand der technischen Zeichnung durchgeführt, um festzustellen, welche Interpolationsmethode die kritischen 
+Merkmale wie scharfe Linien und lesbare Bemaßungen am besten bewahrt, ohne dabei signifikante Unschärfen oder Artefakte einzuführen.
+
+\begin{figure}[H]
+  \begin{minipage}{0.48\textwidth}
+    Nach vergleichen der verschiedenen Interpolationsmethoden stellte sich heraus, dass \texttt{cv2.INTER\_AREA} das beste Ergebnis bringt. Wie zuvor schon erwähnt, ist diese Methode 
+    spezifisch für die Bildverkleinerung optimal, welches sich auch in diesem Anwendungsfall herauskristallisiert hat. 
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.50\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/rescaling_bestinterpolation}
+    \caption{Das beste erzielte Ergebnis mittels Resampling der Pixel-Flächen-Beziehung}
+  \end{minipage}
+\end{figure}
 
 \subsubsection{Zerlegung}
 \autor{Ella Pak}
