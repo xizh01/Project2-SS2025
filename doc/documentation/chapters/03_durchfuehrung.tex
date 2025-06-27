@@ -27,6 +27,55 @@ Folgende Vorverarbeitungsschritte wurden angewendet und detailliert betrachtet:
 \subsubsection{Skalierung}
 \autor{Angelique Schygulla}
 
+Technische Zeichnungen weisen üblicherweise eine sehr hohe Auflösung auf, während \ac{vlm}'s mit einer festen Auflösung trainiert und getestet werden. Diese ist typischerweise niedriger 
+als die von technischen Zeichnungen, beispielsweise \texttt{352x352 pixels} für CLIPSeg und \texttt{224x224 pixels} für SAM. Um Unterschiede in der Laufzeit und der Leistung der 
+Modelle bezüglich der Bemaßungserkennung feststellen zu können, wurden die Zeichnungen für die Identifizierung der Bemaßungen auf eine niedrigere Auflösung herunterskaliert, gefolgt 
+von der Bemaßungserkennung mittels des \ac{vlm}s.
+
+\begin{figure}[H]
+  \begin{minipage}{0.48\textwidth}
+    Um die Vorgehensweise zunächst zu testen, wurde die Neuskalierung auf eine technische Zeichnung angewendet (s. Abbildung 1), um Probleme und Herausforderungen feststellen zu können. 
+    Zusätzlich wurden Hyperparameter definiert und getestet, um zu prüfen, mit welcher Methodik keine wichtigen Informationen verloren gehen und eine Unschärfe der Linien vermieden werden 
+    kann.
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.50\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/rescaling_testimage}
+    \caption{Technische Zeichnung, mit der die Neuskalierung getestet, sowie auch Hyperparameter definiert wurden}
+  \end{minipage}
+\end{figure}
+
+Der erste wichtige Aspekt, der berücksichtigt werden musste, war die Liniendicke, um eine starke Verpixelung zu verhindern, die frühzeitig während des Skalierungsprozesses entstehen 
+könnte. Um die Liniendicke zu ändern, verwenden wir \ac{opencv} \cite{opencv}. \ac{opencv} ist eine Open-Source-Bibliothek, die Computer-Vision-Tools anbietet, die die Programmierung 
+mit C++, Java und Python unterstützen.
+
+Insbesondere nutzten wir die \texttt{cv2.dilate}-Funktion von OpenCV, um dies zu erreichen. Dilatation in der Bildverarbeitung fügt Pixel zu den Grenzen von Objekten in einem Bild 
+hinzu. Dies verdickt effektiv die Linien und Bemaßungen in der technischen Zeichnung, wodurch sie robuster gegenüber dem anschließenden Herunterskalierungsprozess werden. Vor der 
+Anwendung der Dilatation wurde das Bild mit \texttt{cv2.bitwise\_not} invertiert, da die Dilatation typischerweise auf Vordergrundpixeln (weiß auf schwarzem Hintergrund) arbeitet. 
+Nach der Dilatation wurde das Bild wieder in seine ursprüngliche Darstellung invertiert.
+
+Die Implementierung zur Erhöhung der Liniendicke umfasste die dynamische Definition einer \texttt{kernel\_size} basierend auf den Bildabmessungen, um die Konsistenz über verschiedene 
+Seitenverhältnisse der Zeichnung hinweg zu gewährleisten. Der Kernel, eine kleine Matrix, bestimmt die Nachbarschaft, über die die Dilatationsoperation durchgeführt wird. Eine ungerade 
+\texttt{kernel\_size} (Minimum 3) wurde erzwungen, um einen zentralen Pixel für die Operation sicherzustellen. Der folgende Python-Code-Schnipsel veranschaulicht diesen Prozess:
+
+\begin{verbatim}
+Increasing line thickness
+height, width = img.shape
+
+kernel_size = int(width / height * 0.8) # Defining Kernel Size in relation
+to height and width
+if kernel_size % 2 == 0:
+kernel_size += 1
+if kernel_size < 3:
+kernel_size = 3
+
+kernel = np.ones((kernel_size, kernel_size), np.uint8)
+
+inverted_img = cv2.bitwise_not(img)
+dilated_img = cv2.dilate(inverted_img, kernel, iterations=1)
+invert_dilated_img = cv2.bitwise_not(dilated_img)
+\end{verbatim}
+
 Dieser Vorverarbeitungsschritt war entscheidend, um den Informationsverlust zu minimieren und die Lesbarkeit feiner Details in den technischen Zeichnungen auch nach dem 
 Herunterskalieren auf niedrigere Auflösungen für die \ac{vlm}-Evaluierung zu erhalten.
 
@@ -94,12 +143,25 @@ interpolation_methods = [
 
 images = []
 for (name, method) in interpolation_methods:
-    resized  = cv2.resize(invert_dilated_img, new_dimensions, interpolation=method)
+    resized  = cv2.resize(invert_dilated_img, new_dimensions, 
+    interpolation=method)
     images.append(resized)
 \end{verbatim}
 
-Die qualitative Bewertung dieser skalierten Bilder wurde anschließend anhand von Abbildung 1 durchgeführt, um festzustellen, welche Interpolationsmethode die kritischen Merkmale wie 
-scharfe Linien und lesbare Bemaßungen am besten bewahrt, ohne dabei signifikante Unschärfen oder Artefakte einzuführen.
+Die qualitative Bewertung dieser skalierten Bilder wurde anschließend anhand der technischen Zeichnung durchgeführt, um festzustellen, welche Interpolationsmethode die kritischen 
+Merkmale wie scharfe Linien und lesbare Bemaßungen am besten bewahrt, ohne dabei signifikante Unschärfen oder Artefakte einzuführen.
+
+\begin{figure}[H]
+  \begin{minipage}{0.48\textwidth}
+    Nach vergleichen der verschiedenen Interpolationsmethoden stellte sich heraus, dass \texttt{cv2.INTER\_AREA} das beste Ergebnis bringt. Wie zuvor schon erwähnt, ist diese Methode 
+    spezifisch für die Bildverkleinerung optimal, welches sich auch in diesem Anwendungsfall herauskristallisiert hat. 
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.50\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/rescaling_bestinterpolation}
+    \caption{Das beste erzielte Ergebnis mittels Resampling der Pixel-Flächen-Beziehung}
+  \end{minipage}
+\end{figure}
 
 \subsubsection{Zerlegung}
 \autor{Ella Pak}
