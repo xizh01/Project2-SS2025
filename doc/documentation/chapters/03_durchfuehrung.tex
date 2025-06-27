@@ -114,7 +114,7 @@ Merkmale wie scharfe Linien und lesbare Bemaßungen am besten bewahrt, ohne dabe
 
 \begin{figure}[H]
   \begin{minipage}{0.48\textwidth}
-    Nach vergleichen der verschiedenen Interpolationsmethoden stellte sich heraus, dass \texttt{cv2.INTER\_AREA} das beste Ergebnis bringt. Wie zuvor schon erwähnt, ist diese Methode 
+    Nach Vergleichen der verschiedenen Interpolationsmethoden stellte sich heraus, dass \texttt{cv2.INTER\_AREA} das beste Ergebnis bringt. Wie zuvor schon erwähnt, ist diese Methode 
     spezifisch für die Bildverkleinerung optimal, welches sich auch in diesem Anwendungsfall herauskristallisiert hat. 
   \end{minipage}
   \hspace{0.02\textwidth}
@@ -201,7 +201,112 @@ und der daraus erzeugten binären Gitterdarstellung.
 \subsubsection{Transformation}
 \autor{Ella Pak}
 
-TODO
+Ein zentrales Ziel der Vorverarbeitung bestand darin, die eigentlichen Produktzeichnungen in den technischen Skizzen so weit wie möglich zu entfernen,
+um den Fokus der nachfolgenden Modellanwendung auf die Bemaßungselemente zu lenken. Da viele der dargestellten Bauteile geometrisch simpel aufgebaut sind \-–
+insbesondere in Form von rechten Winkeln, horizontalen und vertikalen Linien \-– erschien es vielversprechend, diese Linienstrukturen gezielt zu eliminieren.
+
+Zur Umsetzung dieses Ziels wurden morphologische Transformationen eingesetzt. Diese Techniken aus der Bildverarbeitung basieren auf der Formanalyse von Pixelmustern
+und werden insbesondere zur Strukturverstärkung oder -unterdrückung verwendet. Zwei grundlegende Operatoren sind dabei das Opening und das Closing:
+
+
+\begin{itemize}
+  \item \texttt{Opening}: Erosion \textrightarrow Dilation\\
+  Entfernt kleine helle Strukturen, ohne größere zu zerstören \-– nützlich zur Unterdrückung von dünnen Linien oder kleinen Artefakten.
+  \item \texttt{Closing}: Dilation \textrightarrow Erosion\\
+  Schließt kleine Lücken innerhalb von Objekten \-– z.B. nützlich, um unterbrochene Linien zu verbinden.
+\end{itemize}
+
+Für diese Anwendung wurde das Opening gewählt, da es die Fähigkeit besitzt, gezielt lange Linien zu unterdrücken, während kleinere Strukturen wie Maßzahlen erhalten bleiben.
+
+Die technische Umsetzung erfolgte auf bereits binärisierten und invertierten Bildern, sodass die Linien weiß auf schwarzem Hintergrund lagen \-– ein notwendiger Schritt,
+da OpenCVs morphologische Funktionen typischerweise auf helle Bildbereiche (Pixelwert 255) angewendet werden.
+
+Die Opening-Operation wurde jeweils in zwei Richtungen durchgeführt:
+
+\begin{itemize}
+  \item Zuerst wurde ein horizontaler Strukturkernel (1x45) angewendet, um langgezogene waagerechte Linien zu entfernen.
+  \item Anschließend wurde mit einem vertikalen Kernel (45x1) analog senkrechte Linien entfernt.
+\end{itemize}
+
+Der zugehörige Code war wie folgt aufgebaut:
+
+\begin{verbatim}
+kernel_horizontal = np.ones((1, 45))
+kernel_vertikal = np.ones((45, 1))
+
+_, im_binary = cv2.threshold(image, thresh=175, maxval=255, type=cv2.THRESH_BINARY)
+im_inverted = cv2.bitwise_not(im_binary)
+
+# open_h: image_open_horizontal
+# diff_h: image_difference_horizontal
+open_h = cv2.morphologyEx(im_inverted, cv2.MORPH_OPEN, kernel_horizontal)
+diff_h = im_inverted - open_h
+
+# open_v: image_open vertical
+# diff_v: image_difference_vertical
+open_v = cv2.morphologyEx(diff_h, cv2.MORPH_OPEN, kernel_vertikal)
+diff_v = cv2.subtract(diff_h, open_v)
+
+im_result = cv2.bitwise_not(diff_v)
+\end{verbatim}
+
+Die Zwischenbilder nach jedem Schritt wurden gespeichert, um die Wirkung der Filterung nachvollziehbar zu machen (siehe vorheriger Abschnitt).
+Diese Methode erwies sich als effektiv, um den Hauptanteil der rechteckigen Bauteildarstellung zu entfernen, sodass vorrangig die Beschriftungen, Maßlinien oder Pfeile erhalten blieben.
+
+Allerdings existieren in technischen Zeichnungen häufig auch diagonale Linien \-– etwa bei Schrägschnitten oder Hilfslinien.
+Da diese nicht durch vertikale oder horizontale Kernel erfasst werden, wurde ein erweiterter Ansatz gewählt: Die Bilder wurden nach dem oben beschriebenen Opening-Prozess
+mehrfach rotiert und erneut transformiert, um auch diese diagonalen Strukturen zu entfernen.
+
+Dazu wurde jedes Bild nacheinander um \( 15^\circ \), \( 30^\circ \) und \( 45^\circ \) nach links gedreht. Nach jeder Drehung wurde erneut die apply\_transformation-Funktion aufgerufen,
+um wieder horizontal und vertikal zu filtern. Weil durch die Rotation automatisch schwarze Ränder in das Bild eingefügt werden (nicht befüllte Bildbereiche),
+wurde das Bild am Ende wieder auf das ursprüngliche Seitenverhältnis zurückgeschnitten. Eine finale Gegenrotation war nicht nötig,
+da die Richtung der Linien durch die Mehrfachrotation vollständig abgedeckt wurde.
+
+Der Ablauf im Code sah so aus:
+
+\begin{verbatim}
+original_shape = img.shape[:2]
+resulting_image = apply_transformation(img)
+
+rotated_image = rotate_image(resulting_image, -15)
+resulting_image = apply_transformation(rotated_image)
+
+rotated_image = rotate_image(resulting_image, -30)
+resulting_image = apply_transformation(rotated_image)
+
+rotated_image = rotate_image(resulting_image, -15)
+resulting_image = apply_transformation(rotated_image)
+
+rotated_image = rotate_image(resulting_image, 60)
+final_image = center_crop_to_original(rotated_image, original_shape)
+\end{verbatim}
+
+Die Funktion center\_crop\_to\_original() stellt dabei sicher, dass das am Ende entstandene Bild wieder die Originalgröße besitzt und somit mit den vorherigen Bearbeitungsschrittenkonsistent weiterverwendet werden kann.
+
+Im Ergebnis dieser Schritte wurde eine deutliche Reduktion der ursprünglichen Linienstrukturen erzielt. Abbildung~\ref{fig:morphcompare} zeigt exemplarisch den Vergleich 
+zwischen einer originalen technischen Skizze und der daraus resultierenden, transformierten Version. Besonders gut erkennbar ist,
+dass viele der konstruktiven Linien erfolgreich entfernt wurden, während die relevanten Maßangaben und Beschriftungen weitgehend erhalten geblieben sind.
+Dies bestätigt die Eignung des gewählten Verfahrens zur Vorverarbeitung technischer Zeichnungen im Hinblick auf die Extraktion textueller Informationen.
+
+\begin{figure}[H]
+  \centering
+
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/slicing_original.png}
+    \caption{Original Skizze}
+  \end{subfigure}
+  \hspace{0.02\textwidth}
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.9\linewidth]{img/morph_transformed.png}
+    \caption{Morphologisch transformierte Skizze}
+  \end{subfigure}
+
+  \caption{Vergleich zwischen der ursprünglichen und der morphologisch transformierten Skizze}
+  \label{fig:morphcompare}
+\end{figure}
+
 
 \subsubsection{Entfernen von Titelblöcken und Rändern}
 \autor{Angelique Schygulla}
