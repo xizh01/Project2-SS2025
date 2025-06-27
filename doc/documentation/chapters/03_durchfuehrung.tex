@@ -95,7 +95,75 @@ that the scaled image retains its correct proportions, which is vital for preser
 \subsubsection{Zerlegung}
 \autor{Ella Pak}
 
-TODO
+Nachdem im ersten Schritt die Auflösung der technischen Zeichnungen an die typischen Eingabedimensionen der \ac{vlm} angepasst wurde,
+lag der Fokus im zweiten Schritt auf der Verbesserung der Segmentierungsgenauigkeit durch gezielte Bildausschnitte.
+Technische Zeichnungen sind oftmals sehr groß und enthalten feine Bemaßungselemente, die bei einer globalen Betrachtung leicht übersehen werden.
+Um die Modelle gezielter auf kleinere Bildbereiche anzuwenden, wurde daher ein Verfahren zur Aufteilung der Zeichnungen in kleinere Teilbilder entwickelt.
+
+Die Idee besteht darin, das große Bild in eine Rasterstruktur (engl. grid) zu zerlegen. Dadurch können auch kleinste Bemaßungen,
+die in einem globalen Modellkontext untergehen würden, lokal fokussiert und besser erkannt werden. Zur Umsetzung dieser Strategie
+ wurde eine Funktion img\_to\_grid implementiert, die ein gegebenes Bild in eine definierte Anzahl an Zeilen (rows) und Spalten (cols) unterteilt.
+Dabei wird das Bild intern in zusammenhängende Pixelbereiche gesplittet:
+
+\begin{verbatim}
+ww = [[i.min(), i.max()] for i in np.array_split(range(img.shape[0]), row)]
+hh = [[i.min(), i.max()] for i in np.array_split(range(img.shape[1]), col)]
+grid = [img[j:jj, i:ii] for j, jj in ww for i, ii in hh]
+return grid, len(ww), len(hh)
+\end{verbatim}
+
+Diese Methode stellt sicher, dass jeder Bildausschnitt exakt den vordefinierten Rasterbereich umfasst.
+Um die resultierenden Gridausschnitte visuell zu überprüfen, wurde eine ergänzende Funktion plot\_grid entwickelt, die das Ergebnis grafisch in Form eines Subplots anzeigt.
+
+
+\begin{figure}[H]
+  \centering
+
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/slicing_original.png}
+    \caption{Original Skizze}
+  \end{subfigure}
+  \hspace{0.02\textwidth}
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.9\linewidth]{img/slicing.png}
+    \caption{Zerlegte Skizze}
+  \end{subfigure}
+
+  \caption{Vergleich zwischen der ursprünglichen und der zerlegten Skizze}
+  \label{fig:gridcompare}
+\end{figure}
+
+Ein entscheidender Aspekt dieser Vorgehensweise ist die Vermeidung zufällig ungünstiger Schnitte. Da die Bemaßungen in technischen Zeichnungen nicht regelmäßig verteilt sind,
+kann es vorkommen, dass ein Rasterausschnitt exakt über eine Bemaßung hinwegschneidet. In einem solchen Fall wäre die Segmentierung durch das Modell unter Umständen erschwert.
+Um diesem Problem vorzubeugen, wurde ein probabilistischer Ansatz gewählt: Für jedes Bild werden mehrere zufällige Kombinationen von Zeilen- und Spaltenrastergrößen erzeugt,
+die jeweils zu leicht unterschiedlichen Slices führen.
+
+Der folgende Code illustriert diesen Schritt:
+
+\begin{verbatim}
+height, width, depth = img.shape
+size_rows = int(height/224)
+size_cols = int(width/224)
+size = 4  # Anzahl der Random-Kombinationen
+rows = np.random.randint(size_rows, size_rows+20, size)
+cols = np.random.randint(size_cols, size_cols+20, size)
+for row in rows:
+    for col in cols:
+        print(f"Anzahl Rows: {row}, Anzahl Cols: {col}")
+        grid, r, c = img_to_grid(img, row, col)
+        plot_grid(grid, r, c)
+\end{verbatim}
+
+Durch diese zufällige Variabilität wird die Wahrscheinlichkeit signifikant reduziert, dass eine bestimmte Bemaßung in allen Slices ungünstig geschnitten wird.
+Gleichzeitig erhöht sich die Chance, dass zumindest ein Slice einen vollständigen und gut segmentierbaren Ausschnitt der relevanten Zeichnung enthält.
+
+Um die Übersichtlichkeit der Zerlegung zusätzlich zu verbessern, wurden alle Kacheln, die nach dem Zuschneiden ausschließlich eine einfarbige Fläche enthalten
+also z.B. vollständig weiß sind, visuell invertiert bzw. geschwärzt. Dadurch entsteht ein binäres Kachelmuster, bei dem nur Bildausschnitte mit relevanter 
+Zeicheninformation sichtbar bleiben. Dieses Verfahren erleichtert die Analyse: Man erkennt auf einen Blick, welche Kacheln keine Informationen enthalten und 
+wo sich gegebenenfalls kleinere, fragmentierte Bemaßungselemente am Rand zweier Kacheln befinden. Abbildung~\ref{fig:gridcompare} zeigt ein Beispiel mit Originalskizze
+und der daraus erzeugten binären Gitterdarstellung.
 
 \subsubsection{Transformation}
 \autor{Ella Pak}
