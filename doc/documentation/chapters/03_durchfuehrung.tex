@@ -387,16 +387,63 @@ TODO
 \subsection{Modelltests}
 \autor{Felix Dirksen}
 
-Für die Evaluierung der Modelle mittels Prompts ist eine modellspezifische Handhabung der Ein- und Ausgabedaten erforderlich. Das CLIPSeg-Modell 
-nimmt als Input einen Bild-Tensor sowie einen oder mehrere textuelle Prompts entgegen und generiert für jeden Prompt eine korrespondierende 
-Segmentierungsmaske in Form eines Graustufenbildes, bei dem die Intensität der Pixel die semantische Ähnlichkeit zum Prompt widerspiegelt. 
+Für die Evaluierung der Modelle mittels Prompts ist eine modellspezifische Handhabung der Ein- und Ausgabedaten erforderlich. Im folgenden Abschnitt werden die
+dazu durchgeführten Schritte erläutert. 
+
+\subsubsection{CLIPSeg}
+\autor{Felix Dirksen}
+
+ 
+Das CLIPSeg-Modell nimmt als Input einen Bild-Tensor sowie einen oder mehrere textuelle Prompts entgegen und generiert für jeden Prompt eine korrespondierende 
+Segmentierungsmaske in Form eines Graustufenbildes, bei dem die Intensität der Pixel die semantische Ähnlichkeit zum Prompt widerspiegelt. Diese Maske wird
+zur Überführung zu Bounding-Boxen per Schwellwert in eine Binärmaske umgewandelt. Dabei ist aufgrund der in den Tests durchgehend niedrigen 
+Wahrscheinlichkeitswerten auf der von ClipSeg zurückgegebenen Maske auch ein niedriger Schwellwert von 0,2 sinnvoll, da sonst zu wenige Bereiche erkannt werden.
+Anhand der Binärmaske wird per OpenCV \texttt{findContours}-Funktion die zusammenhängenden Bereiche zu Bounding-Boxen umgewandelt.
+
+\begin{figure}[H]
+  \begin{minipage}{0.30\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/clipseg\_segmask}
+    \caption{\texttt{CLIPSeg} Segmentierungsmaske}
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.30\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/clipseg\_binmask}
+    \caption{\texttt{CLIPSeg} Binärmaske}
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.30\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/clipseg\_bboxes}
+    \caption{\texttt{CLIPSeg} Bounding-Boxen}
+  \end{minipage}
+\end{figure}
+
+\subsubsection{SegGPT}
+\autor{Felix Dirksen}
+
 SegGPT benötigt hingegen ein Beispielpaar aus Bild und zugehöriger Maske sowie das zu segmentierende 
-Zielbild, um eine Segmentierung des Zielobjekts abzuleiten. Bei OWLv2 werden ein Bild und eine Liste von 
-textuellen Klassenbeschreibungen als Prompts bereitgestellt. Das Modell liefert daraufhin Bounding Boxes, die zugehörigen Klassen-Labels sowie 
-Konfidenzwerte für die detektierten Objekte. Das Segment Anything Model (SAM) wird durch eine Vielzahl von Prompts, darunter Punkte, Bounding Boxes 
-oder grobe Masken, auf ein Bild angesetzt und produziert präzise binäre Segmentierungsmasken für die intendierten Objekte. Zur optischen 
-Zeichenerkennung (OCR) wird das Florence-Modell eingesetzt, welches ein Bild als einzigen Input verarbeitet und als Output die erkannten 
+Zielbild, um eine Segmentierung des Zielobjekts abzuleiten. 
+
+\subsubsection{OWLv2}
+\autor{Felix Dirksen}
+
+Bei OWLv2 werden ein Bild und eine Liste von textuellen Klassenbeschreibungen als Prompts bereitgestellt. Das Modell liefert daraufhin 
+Bounding Boxes, die zugehörigen Klassen-Labels sowie Konfidenzwerte für die detektierten Objekte. 
+
+\subsubsection{SAM}
+\autor{Robin Bartels}
+
+Das Segment Anything Model (SAM) wird durch eine Vielzahl von Prompts, darunter Punkte, Bounding Boxes 
+oder grobe Masken, auf ein Bild angesetzt und produziert präzise binäre Segmentierungsmasken für die intendierten Objekte.
+
+TODO: Erklaer hier, wie du das Modell getestet hast 
+
+\subsubsection{SAM}
+\autor{Robin Bartels}
+
+Zur optischen Zeichenerkennung (OCR) wird das Florence-Modell eingesetzt, welches ein Bild als einzigen Input verarbeitet und als Output die erkannten 
 Textregionen inklusive des transkribierten Textes zurückgibt.
+
+TODO: Erklaer hier, wie du das Modell getestet hast
 
 \subsection{Aufbereitung der Vorhersage}
 \autor{Felix Dirksen}
