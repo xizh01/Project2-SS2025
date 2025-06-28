@@ -78,7 +78,7 @@ new_dimensions = (new_width, new_height)
 Hier wurde eine \texttt{new\_width} von 1408 Pixeln als repräsentative Auflösung gewählt, die immer noch deutlich höher ist als die native Eingabe des \ac{vlm}s, aber niedriger 
 als die ursprüngliche hochauflösende technische Zeichnung. Durch die Berechnung eines Verhältnisses basierend auf dieser neuen Breite und der ursprünglichen Breite wurde dann 
 die \texttt{new\_height} proportional bestimmt. Dies stellt sicher, dass das skalierte Bild seine korrekten Proportionen beibehält, was für die Wahrung der Integrität des Inhalts 
-der technischen Zeichnung entscheidend ist \cite{opencv_resize}.
+der technischen Zeichnung entscheidend ist \cite{opencvResize}.
 
 Mit der angepassten Liniendicke und den definierten Zieldimensionen umfasste der nächste Schritt die Größenanpassung des Bildes an \texttt{new\_dimensions} (1408 Pixel Breite, 
 mit proportionaler Höhe). Eine kritische Überlegung während dieses Prozesses ist die Interpolationsmethode, die von der Größenänderungsfunktion verwendet wird. Die Interpolation 
@@ -86,7 +86,7 @@ bestimmt, wie Pixelwerte im neuen Bild basierend auf den Pixelwerten des Origina
 Interpolationsmethode beeinflusst die visuelle Qualität des herunterskalierten Bildes erheblich, insbesondere hinsichtlich Schärfe, Detailerhaltung und der Einführung von 
 Artefakten. Um die am besten geeignete Methode für unsere technischen Zeichnungen zu identifizieren, wurden systematisch mehrere gängige OpenCV-Interpolationsalgorithmen getestet.
 
-Die untersuchten Interpolationsmethoden mit ihren allgemeinen Eigenschaften sind wie folgt \cite{opencv_resize}\cite{opencv_inter_area}:
+Die untersuchten Interpolationsmethoden mit ihren allgemeinen Eigenschaften sind wie folgt \cite{opencvResize}\cite{opencvInterArea}:
 
 \begin{enumerate}
   \item Nächste-Nachbar-Interpolation (\texttt{cv2.INTER\_NEAREST}): Dies ist die einfachste und schnellste Methode. Sie weist dem neuen Pixel den Wert des nächsten Pixels im Originalbild 
