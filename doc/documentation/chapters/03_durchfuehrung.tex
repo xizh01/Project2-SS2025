@@ -394,40 +394,45 @@ dazu durchgeführten Schritte erläutert.
 \autor{Felix Dirksen}
 
  
-Das CLIPSeg-Modell nimmt als Input einen Bild-Tensor sowie einen oder mehrere textuelle Prompts entgegen und generiert für jeden Prompt eine korrespondierende 
+Das \texttt{CLIPSeg}-Modell nimmt als Input einen Bild-Tensor sowie einen oder mehrere textuelle Prompts entgegen und generiert für jeden Prompt eine korrespondierende 
 Segmentierungsmaske in Form eines Graustufenbildes, bei dem die Intensität der Pixel die semantische Ähnlichkeit zum Prompt widerspiegelt. Diese Maske wird
 zur Überführung zu Bounding-Boxen per Schwellwert in eine Binärmaske umgewandelt. Dabei ist aufgrund der in den Tests durchgehend niedrigen 
 Wahrscheinlichkeitswerten auf der von ClipSeg zurückgegebenen Maske auch ein niedriger Schwellwert von 0,2 sinnvoll, da sonst zu wenige Bereiche erkannt werden.
-Anhand der Binärmaske wird per OpenCV \texttt{findContours}-Funktion die zusammenhängenden Bereiche zu Bounding-Boxen umgewandelt.
+Anhand der Binärmaske wird per \texttt{OpenCV} \texttt{findContours}-Funktion die zusammenhängenden Bereiche zu Bounding-Boxen umgewandelt.
 
 \begin{figure}[H]
   \begin{minipage}{0.30\textwidth}
     \includegraphics[width=\linewidth,clip]{img/clipseg\_segmask}
-    \caption{\texttt{CLIPSeg} Segmentierungsmaske}
   \end{minipage}
   \hspace{0.02\textwidth}
   \begin{minipage}{0.30\textwidth}
     \includegraphics[width=\linewidth,clip]{img/clipseg\_binmask}
-    \caption{\texttt{CLIPSeg} Binärmaske}
   \end{minipage}
   \hspace{0.02\textwidth}
   \begin{minipage}{0.30\textwidth}
     \includegraphics[width=\linewidth,clip]{img/clipseg\_bboxes}
-    \caption{\texttt{CLIPSeg} Bounding-Boxen}
   \end{minipage}
+  \caption{\texttt{CLIPSeg} Von der Segmentierungsmaske zur Binärmaske zu Bounding-Boxen}
 \end{figure}
 
 \subsubsection{SegGPT}
 \autor{Felix Dirksen}
 
-SegGPT benötigt hingegen ein Beispielpaar aus Bild und zugehöriger Maske sowie das zu segmentierende 
+\texttt{SegGPT} benötigt hingegen ein Beispielpaar aus Bild und zugehöriger Maske sowie das zu segmentierende 
 Zielbild, um eine Segmentierung des Zielobjekts abzuleiten. 
 
 \subsubsection{OWLv2}
 \autor{Felix Dirksen}
 
 Bei OWLv2 werden ein Bild und eine Liste von textuellen Klassenbeschreibungen als Prompts bereitgestellt. Das Modell liefert daraufhin 
-Bounding Boxes, die zugehörigen Klassen-Labels sowie Konfidenzwerte für die detektierten Objekte. 
+Bounding Boxes, die zugehörigen Klassen-Labels sowie Konfidenzwerte für die detektierten Objekte. Durch Tests wird die 
+Promptkombination \texttt{number with a sign} und \texttt{dimension number} als am erfolgsversprechendsten ermittelt und für die weiteren 
+Messungen verwendet.
+
+\begin{figure}[H]
+  \includegraphics[width=\linewidth,clip]{img/owlv2\_example}
+  \caption{\texttt{OWLv2} Beispiel Vorhersage ohne Nachbereitung der Bounding-Boxen}
+\end{figure}
 
 \subsubsection{SAM}
 \autor{Robin Bartels}
@@ -437,7 +442,7 @@ oder grobe Masken, auf ein Bild angesetzt und produziert präzise binäre Segmen
 
 TODO: Erklaer hier, wie du das Modell getestet hast 
 
-\subsubsection{SAM}
+\subsubsection{Florence OCR}
 \autor{Robin Bartels}
 
 Zur optischen Zeichenerkennung (OCR) wird das Florence-Modell eingesetzt, welches ein Bild als einzigen Input verarbeitet und als Output die erkannten 
