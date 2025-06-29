@@ -549,21 +549,32 @@ Messungen verwendet.
   \caption{\texttt{OWLv2} Beispiel Vorhersage ohne Nachbereitung der Bounding-Boxen}
 \end{figure}
 
-\subsubsection{SAM}
-\autor{Robin Bartels}
-
-Das Segment Anything Model (SAM) wird durch eine Vielzahl von Prompts, darunter Punkte, Bounding Boxes 
-oder grobe Masken, auf ein Bild angesetzt und produziert präzise binäre Segmentierungsmasken für die intendierten Objekte.
-
-TODO: Erklaer hier, wie du das Modell getestet hast 
 
 \subsubsection{Florence OCR}
 \autor{Robin Bartels}
 
-Zur optischen Zeichenerkennung (OCR) wird das Florence-Modell eingesetzt, welches ein Bild als einzigen Input verarbeitet und als Output die erkannten 
-Textregionen inklusive des transkribierten Textes zurückgibt.
+lorenceOCR wird geladen von der Plattform Huggingface mit vortrainierten Gewichten (QUELLE). Es wird zur Vorbereitung der Bildeingaben zusätzlich zu den Vorverarbeitungsschritten,
+welche im Rahmen dieses Projektes erstellt wurden, der auf Huggingface hinterlegte Preprocessor verwendet. Es wird das Bild übergeben. Als "Prompt" wird <OCR_WITH_REGION> übergeben.
+Dies erzeugt neben der Erkennung von Buchstaben auch zu einer Ausgabe von Boxen. Es handelt sich nicht hier um einen Text basierten Prompt sondern nur um ein Flag der die Ausgabe
+beeinflusst. Die Boxen die ausgegeben werden sind Quadboxen. Es werden zu jeder der vier Ecken X und Y Koordinate ausgegeben. Es werden im Kontext dieses Projektes nur Quadrate benötigt.
+Das heißt es müssen nur 2 gegenüberliegende Ecken definiert sein. Es wird also die Ausgabe im Format für die Evaluierung angepasst gemäß dem Evaluierungsformat. Die Quadboxen zuvor
+enthielten nur Redundante Informationen da nur Quadrate ausgegeben wurden. Es kommt bei der Umwandlung also zu keinem Informationsverlust.
 
-TODO: Erklaer hier, wie du das Modell getestet hast
+Mittels der Transformers library wurde "microsoft/Florence-2-base-ft" von Huggingface heruntergeladen und lokal verwendet (Quellen)
+
+
+
+\subsubsection{SAM}
+\autor{Robin Bartels}
+
+Das Modell sam_vit_b_01ec64.pth wurde vorab heruntergeladen von github (QUELLE https://github.com/facebookresearch/segment-anything?tab=readme-ov-file#model-checkpoints).
+An SAM wird das Eingabebild und das Ergebnis von Ocr als Prompt Inform von Input Boxen übergeben.
+SAM kann jeweils unterschiedliche Masken mit einem Konfidenzwert ausgeben. Es wird die Maske mit dem höchsten Konfidenzwert Empfangen.
+Die Ausgabe von SAM ist eine binäre Maske. Es werden also Pixeldaten ausgegeben mit Werten von 0 oder 1 für ein Pixel. Die Zielausgabe sind Boxen.
+Es muss also ein Umwandlungsschritt erflogen. Hierbei wird die Funktion zur Umwandlung von Felix Dirksen verwendet siehe folgender Abschnitt "Aufbereitung der Vorhersage",
+um aus der Binärmaske eine Menge von Boxen zu generieren.
+
+
 
 \subsection{Aufbereitung der Vorhersage}
 \autor{Felix Dirksen}

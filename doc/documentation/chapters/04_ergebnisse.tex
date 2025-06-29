@@ -143,12 +143,28 @@ leistungsstärkste und genaues Modell im durchgeführten Vergleich.
   \caption{Beispiel \texttt{OWLv2} Vorhersage \texttt{raw} übertrifft \texttt{transformed}}
 \end{figure}
 
-\subsubsection{SAM}
-\autor{Robin Bartels}
-
-TODO
 
 \subsubsection{Florence OCR}
 \autor{Robin Bartels}
 
-TODO
+Die Grafik zeigt die Ergebnisse der Predictions auf verschiedenen Bildern.iou prec recal f1. In rot sieht man den IOU Score in Blau die Precision,
+in Violet den Recall und in grau den F1-Score.
+Man erkennt dass der Recall bei jeder Form der Vorverarbeitung im Schnitt am höchsten ist. Die Precision ist fast immer niedriger als der Recall. 
+Der durchschnittlich höchste IoU SCore und F1-Score wird bei den nur sliceed Bildern erreicht ohne Transformation.
+Bei der Eingabe von nicht vorverarbeiteten Bildern wird in 3 Bildern sogar ein Score von 0 in allen Kategorien erzielt.
+
+Ein höherer Recall kann ein Hinweis auf ein zu sensitives System sein.
+Das Slicen hat in den Bildern welche zuvor 0 Punkte erzielten zu 0.3 bzw. 0.4 F1-Score geführt. Der IoU ist hier 0.2 und 0.3.
+Auf den gesliceten Bildern wurden die besten Ergebnisse erzielt. Die Transformationsschritte zusätzlich zu dem Slicing konnten im Schnitt keine  
+Verbesserung des F1 Scores erzielen. Der IoU war aber sehr ähnlich und es gab Bilder bei denen dieser bei nach Verwendung der Transformationsschritte besser war. 
+Alleine die Transformation anzuwenden zeigt keine signifikante Verbesserung im Vergleich zur Prediction auf den Rohdaten.
+
+
+\subsubsection{SAM}
+\autor{Robin Bartels}
+
+Bei SAM ist wie bei der alleinigen Verwendung von Florence OCR der Recall in bei jeder Art der Vorverarbeitung im Schnitt am Höchsten. 
+SAM zusätzlich zu OCR erzielt im Schnitt niedrigere Ergebnisse bei dem Slicing als Vorverabreitung. Auffällig ist hier das der IoU Score im Schnitt bei der Verwendung 
+der Transformationen und des Slicing zusammen besser ist als nur bei der reinen Verwendung von Slicings. Dies ist anders als bei der Verwendung von Florence OCR alleine.
+SAM verbesserte die Ergebnisse im Vergleich zu Florence OCR bei der Verwendung von rohen und nur transformierten Bildern.
+Im Schnitt konnte SAM nicht das Ergebnis von einer reinen Verwendung von OCR verbessern. Die Verwendung von Florence OCR auf sliced Bildern lieferte das beste Ergebnis.
