@@ -15,14 +15,14 @@ Templates integriert und anschließend dessen Leistung gemessen, um eine faire V
 \autor{Felix Dirksen}
 
 Zur quantitativen Bewertung der Detektionsgenauigkeit wurden die Metriken Intersection over Union (\ac{iou}), Precision, Recall 
-und der F1-Score herangezogen. Die IoU misst die Überlappung zwischen einer vorhergesagten Bounding Box (\texttt{Bp}) und einer 
+und der F1-Score herangezogen. Die IoU misst die Überlappung zwischen einer vorhergesagten Bounding Box ($B_p$) und einer 
 Ground-Truth-Bounding-Box ($B_{gt}$) nach der Formel:
 
 $$\text{IoU} = \frac{\text{Fläche}(B_p \cap B_{gt})}{\text{Fläche}(B_p \cup B_{gt})}$$
 
 \begin{figure}[H]
   \begin{minipage}{0.48\textwidth}
-    Für die Berechnung von Precision, Recall und F1-Score wurde ein IoU-Schwellenwert von 0,4 als Kriterium für eine korrekte 
+    Für die Berechnung von Precision, Recall und F1-Score wurde ein \ac{iou}-Schwellenwert von 0,4 als Kriterium für eine korrekte 
     Erkennung (True Positive) festgelegt. Eine Vorhersage gilt demnach als korrekt, wenn ihre IoU mit der zugehörigen 
     Ground-Truth-Box diesen Wert überschreitet. Dieser Schwellenwert wurde gewählt, um eine gewisse Toleranz für geringfügige 
     Abweichungen in der Positionierung der Bounding Boxen zu ermöglichen, da auch leicht versetzte, aber inhaltlich korrekte 
@@ -31,7 +31,7 @@ $$\text{IoU} = \frac{\text{Fläche}(B_p \cap B_{gt})}{\text{Fläche}(B_p \cup B_
   \hspace{0.02\textwidth}
   \begin{minipage}{0.5\textwidth}
     \includegraphics[width=\linewidth,clip]{img/perfect_result}
-    \caption{Ergebnis mit leichten Abweichungen aber dennoch mit bestmöglicher Precision, Recall und F1-Score (Label in grün, Vorhersage in rot)}
+    \caption{Ergebnis mit leichten Abweichungen aber dennoch mit bestmöglicher Precision, Recall und F1-Score (Label in \textcolor{green}{grün}, Vorhersage in \textcolor{red}{rot})}
   \end{minipage}
 \end{figure}
 
@@ -53,7 +53,7 @@ Nachfolgend werden pro Modell die Auswirkungen der genannten Bildbearbeitungen a
 
 \begin{figure}[H]
   \begin{minipage}{0.48\textwidth}
-    Die CLIP-Seg Ergebnisse zeigen eine Leistungssteigerung durch die verschiedenen Vorverarbeitungsschritte. Während CLIP-Seg auf 
+    Die \texttt{CLIPSeg} Ergebnisse zeigen eine Leistungssteigerung durch die verschiedenen Vorverarbeitungsschritte. Während \texttt{CLIPSeg} auf 
     unverarbeiteten \texttt{raw}-Daten die schlechteste Leistung erbringt, führt die \texttt{transformed}-Methode zu einer leichten Verbesserung 
     der Präzision. Merklich verbessert wird das Ergebnis jedoch erst durch das \texttt{sliced}-Verfahren, das den Recall ansteigen lässt 
     und somit den Großteil der Objekte auffindbar macht, allerdings auf Kosten einer geringeren Präzision durch mehr Falsch-Positive. 
@@ -68,19 +68,30 @@ Die Kombination beider Techniken in der \texttt{transfAndSliced}-Konfiguration e
 höchsten Recall und dem besten F1-Score die effektivste und ausbalancierteste Gesamtleistung für die Objekterkennung auf den technischen 
 Zeichnungen erzielt.
 
+\begin{figure}[H]
+  \begin{minipage}{0.4\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/res\_clipseg\_sliced}
+  \end{minipage}
+  \hspace{0.2\textwidth}
+  \begin{minipage}{0.4\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/res\_clipseg\_transfsliced}
+  \end{minipage}
+  \caption{Beispiele \texttt{CLIPSeg} Vorhersagen \texttt{sliced} \& \texttt{transfAndSliced}}
+\end{figure}
+
 \subsubsection{SegGPT}
 \autor{Felix Dirksen}
 
-Die Auswertung des SegGPT-Modells offenbart ein deutlich anderes Leistungsprofil. Auffällig ist die hohe precision von ca. 0,42 bereits bei 
-den unverarbeiteten \texttt{raw}-Daten, was auf sehr genaue, aber seltene Vorhersagen bei gleichzeitig niedrigem recall hindeutet.
-Ähnlich zum vorherigen Modell erweist sich auch hier das Slicing als entscheidender Hebel: Es steigert den recall markant und führt bei der 
+Die Auswertung des SegGPT-Modells offenbart ein deutlich anderes Leistungsprofil. Auffällig ist die hohe Precision von ca. 0,42 bereits bei 
+den unverarbeiteten \texttt{raw}-Daten, was auf sehr genaue, aber seltene Vorhersagen bei gleichzeitig niedrigem Recall hindeutet.
+Ähnlich zum vorherigen Modell erweist sich auch hier das Slicing als entscheidender Hebel: Es steigert den Recall deutlich und führt bei der 
 kombinierten \texttt{transfAndSliced}-Methode zu einem Spitzenwert von ca. 0,61. 
 
 \begin{figure}[H]
   \begin{minipage}{0.48\textwidth}
-    Dieser massive Zuwachs an gefundenen Objekten geht jedoch mit einem starken Abfall der Precision einher, weshalb der f1\_score mit ca. 0,19 seinen 
-    Höhepunkt bereits bei der \texttt{sliced}-Methode erreicht und sich nicht weiter verbessert. Positiv hervorzuheben ist der im Vergleich zu CLIPSeg durchweg 
-    höhere iou\_score, der auf eine grundsätzlich bessere Genauigkeit der Bounding-Box-Lokalisierung hindeutet.   
+    Dieser massive Zuwachs an gefundenen Objekten geht jedoch mit einem starken Abfall der Precision einher, weshalb der F1-Score mit ca. 0,19 seinen 
+    Höhepunkt bereits bei der \texttt{sliced}-Methode erreicht und sich nicht weiter verbessert. Positiv hervorzuheben ist der im Vergleich zu \texttt{CLIPSeg} durchweg 
+    höhere \ac{iou}, der auf eine grundsätzlich bessere Genauigkeit der Bounding-Box-Lokalisierung hindeutet.   
   \end{minipage}
   \hspace{0.02\textwidth}
   \begin{minipage}{0.5\textwidth}
@@ -89,15 +100,27 @@ kombinierten \texttt{transfAndSliced}-Methode zu einem Spitzenwert von ca. 0,61.
   \end{minipage}
 \end{figure}
 
+\begin{figure}[H]
+  \begin{minipage}{0.49\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/res\_seggpt\_raw}
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.49\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/res\_seggpt\_transfsliced}
+  \end{minipage}
+  \caption{Beispiel \texttt{SegGPT} Vorhersagen \texttt{raw} gegen \texttt{transfAndSliced}}
+\end{figure}
+
+\newpage
 \subsubsection{OWLv2}
 \autor{Felix Dirksen}
 
 \begin{figure}[H]
   \begin{minipage}{0.48\textwidth}
-    Das OWLv2-Modell erreicht auft den \texttt{raw}-Daten den bisher besten F1-Score von 0,67. Dabei werden die meisten der  
+    Das \texttt{OWLv2}-Modell erreicht auft den \texttt{raw}-Daten den bisher besten F1-Score von 0,67. Dabei werden die meisten der  
     relevanten Objekte gefunden, was in einem entsprechend hohen Recall von 0,72 resultiert. Auch die Precision ist mit 0,64 im Vergleich sehr hoch, 
     das bedeutet unter den detektierten befinden sich nur wenige Falsch-Positive.  Während das Slicing allein hier den Recall nicht 
-    beeinträchtigt, so verschlechtern alle der angewandten Bildtransformationen die Gesamtleistung. Damit biltet OWLv2 im Vergleich mit den anderen
+    beeinträchtigt, so verschlechtern alle der angewandten Bildtransformationen die Gesamtleistung. Damit biltet \texttt{OWLv2} im Vergleich mit den anderen
     getesteten Modellen eine Ausnahme.
   \end{minipage}
   \hspace{0.02\textwidth}
@@ -106,8 +129,19 @@ kombinierten \texttt{transfAndSliced}-Methode zu einem Spitzenwert von ca. 0,61.
     \caption{Ergebnisse OWLv2}
   \end{minipage}
 \end{figure}
-Diese gute Balance zwischen hohem Recall und solider Precision führt zu einem mit Abstand besten Ergebnis und etabliert OWLv2 als ein sehr 
+Diese gute Balance zwischen hohem Recall und solider Precision führt zu einem mit Abstand besten Ergebnis und etabliert \texttt{OWLv2} als ein sehr 
 leistungsstärkste und genaues Modell im durchgeführten Vergleich.
+
+\begin{figure}[H]
+  \begin{minipage}{0.49\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/res\_owlv2\_raw}
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.49\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/res\_owlv2\_trans}
+  \end{minipage}
+  \caption{Beispiel \texttt{OWLv2} Vorhersage \texttt{raw} übertrifft \texttt{transformed}}
+\end{figure}
 
 \subsubsection{SAM}
 \autor{Robin Bartels}

@@ -498,7 +498,7 @@ Das \texttt{CLIPSeg}-Modell nimmt als Input einen Bild-Tensor sowie einen oder m
 Segmentierungsmaske in Form eines Graustufenbildes, bei dem die Intensität der Pixel die semantische Ähnlichkeit zum Prompt widerspiegelt. Diese Maske wird
 zur Überführung zu Bounding-Boxen per Schwellwert in eine Binärmaske umgewandelt. Dabei ist aufgrund der in den Tests durchgehend niedrigen 
 Wahrscheinlichkeitswerten auf der von ClipSeg zurückgegebenen Maske auch ein niedriger Schwellwert von 0,2 sinnvoll, da sonst zu wenige Bereiche erkannt werden.
-Anhand der Binärmaske wird per \texttt{OpenCV} \texttt{findContours}-Funktion die zusammenhängenden Bereiche zu Bounding-Boxen umgewandelt.
+Anhand der Binärmaske werden per \texttt{OpenCV} \texttt{findContours}-Funktion die zusammenhängenden Bereiche zu Bounding-Boxen umgewandelt.
 
 \begin{figure}[H]
   \begin{minipage}{0.30\textwidth}
@@ -519,7 +519,22 @@ Anhand der Binärmaske wird per \texttt{OpenCV} \texttt{findContours}-Funktion d
 \autor{Felix Dirksen}
 
 \texttt{SegGPT} benötigt hingegen ein Beispielpaar aus Bild und zugehöriger Maske sowie das zu segmentierende 
-Zielbild, um eine Segmentierung des Zielobjekts abzuleiten. 
+Zielbild, um eine Segmentierung des Zielobjekts abzuleiten. Für den Vergleichstest wird folgendes Paar verwendet:
+
+\begin{figure}[H]
+  \begin{minipage}{0.30\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/seggpt\_img\_prompt}
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.30\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/seggpt\_mask\_prompt}
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.30\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/seggpt\_img\_mask\_prompt}
+  \end{minipage}
+  \caption{\texttt{SegGPT} Bild-Prompt, Masken-Prompt \& beide übereinander}
+\end{figure}
 
 \subsubsection{OWLv2}
 \autor{Felix Dirksen}

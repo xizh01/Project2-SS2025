@@ -4,12 +4,12 @@
 \subsection{Ziel des Projekts}
 \autor{Ella Pak}
 
-In technischen Zeichnungen sind Maßangaben für die Fertigung, Prüfung und Wieterverarbeitung von hoher Bedeutung. 
+In technischen Zeichnungen sind Maßangaben für die Fertigung, Prüfung und Wiederverarbeitung von hoher Bedeutung. 
 Die manuelle Identifikation und Extraktion solcher Bemaßungen ist jedoch zeitaufwendig und fehleranfällig, 
 insbesondere bei großen Mengen historischer oder heterogener Zeichnungen in verschiedenen Formaten (PDF, TIFF, etc.).
 
 Ziel des Projekts ist es, ein Verfahren zur automatisierten Segmentierung und Extraktion von Maßangaben aus technischen Zeichnungen zu entwickeln, 
-das auf Vision-Langugae-Models \ac{vlm} basiert. Dabei liegt der Fokus ausschließlich auf der Identifikation 
+das auf Vision-Language-Models \ac{vlm} basiert. Dabei liegt der Fokus ausschließlich auf der Identifikation 
 und Segmentierung der reinen Zahlenwerte, die typischerweise als Maßangaben in Zeichnungen erscheinen.
 Es werden keine Einheiten (z. B. mm), Symbole (z. B. "Durchscnittssymbol", R) oder graphische Elemente (z. B. Maßlinien oder Pfeile) berücksichtigt.
 Ziel ist es, ausschließlich die numerischen Inhalte der Bemaßungen robust zu extrahieren, unabhängig von Schriftart, Lage oder Zeichnungstyp.
@@ -29,7 +29,7 @@ Ziel ist es, eine semantisch kohärente, kontextuelle Integration beider Modalit
 In folgendem Abschnitten eine Kurzuebersicht der gestesteten Modelle. 
 
 
-
+\newpage
 \subsubsection{CLIP-Seg}
 \autor{Felix Dirksen}
 
@@ -53,21 +53,23 @@ Trainings nicht verändert werden, bleibt dessen generalisiertes Wissen erhalten
 \autor{Felix Dirksen}
 
 Das Kernprinzip von SegGPT ist das In-Context-Learning. Anstatt spezifische textuelle Anweisungen oder Klassendefinitionen für die Segmentierung zu verwenden, lernt das Modell die auszuführende Aufgabe 
-anhand von visuellen Beispielen, die im Kontext der Eingabe bereitgestellt werden. Das Modell kann räumliche Beziehungen und Merkmale über das gesamte Bild hinweg zu erfassen. Die Funktionsweise besteht 
-darin, dass alle Segmentierungsaufgaben als ein "Image-to-Image"-Problem formuliert werden. Das Modell erhält ein oder mehrere Beispielpaare, bestehend aus einem Bild und der dazugehörigen 
+anhand von visuellen Beispielen, die im Kontext der Eingabe bereitgestellt werden. Das Modell kann räumliche Beziehungen und Merkmale über das gesamte Bild hinweg zu erfassen. 
+
+Die Funktionsweise besteht darin, dass alle Segmentierungsaufgaben als ein \texttt{Image-to-Image} -Problem formuliert werden. Das Modell erhält ein oder mehrere Beispielpaare, bestehend aus einem Bild und der dazugehörigen 
 Ziel-Segmentierungsmaske. Diese Maske ist als ein farbiges Bild kodiert. Dabei lernt es die Korrelation zwischen dem Bild und seiner farbigen Repräsentation der 
 Segmente. Wenn es dann ein neues, unsegmentiertes Bild erhält, wendet es die aus den Beispielen gelernte Logik an, um eine entsprechende Segmentierungsmaske zu generieren. Dieser Mechanismus wird durch eine 
-"Masked Image Modeling"-Strategie während des Trainings unterstützt, bei der das Modell lernt, fehlende oder maskierte Teile eines Bildes basierend auf dem sichtbaren Kontext zu rekonstruieren. \cite{seggptPaper}
+\texttt{Masked Image Modeling}-Strategie während des Trainings unterstützt, bei der das Modell lernt, fehlende oder maskierte Teile eines Bildes basierend auf dem sichtbaren Kontext zu rekonstruieren. \cite{seggptPaper}
 
 \subsubsection{OWLv2}
 \autor{Felix Dirksen}
 
-OWLv2 ist ein Modell, das Objekte in Bildern anhand von mehreren freien Textbeschreibungen identifiziert. Seine Architektur basiert aehnlich wie CLIPSeg auf einem Vision Transformer (ViT) 
-für die Bildverarbeitung und einem CLIP-basierten Text-Encoder. Als Input verarbeitet das Modell ein Bild und Text-Prompts und gibt als Output Bounding Boxes mit den entsprechenden Labels und Konfidenzwerten aus. 
+\texttt{OWLv2} ist ein Modell, das Objekte in Bildern anhand von mehreren freien Textbeschreibungen identifiziert. Seine Architektur basiert ähnlich wie \texttt{CLIPSeg} auf einem \ac{vit} 
+für die Bildverarbeitung und einem CLIP-basierten Text-Encoder. Als Input verarbeitet das Modell ein Bild und Text-Prompts und gibt als Output Bounding Boxen mit den entsprechenden Labels und Konfidenzwerten aus. 
 
-Das Training von OWLv2 erfolgt mittels einer Self-Training-Methode namens OWL-ST, die einen bereits trainierten "Lehrer"-Detektor nutzt. Dieses Lehrermodell erzeugt zunächst automatisch Bounding-Box-Annotationen, 
-sogenannte Pseudo-Annotationen, auf einem riesigen Datensatz von Milliarden Bild-Text-Paaren aus dem Internet. Anschließend wird das neue OWLv2-Modell auf diesen automatisch gelabelten Daten trainiert, was zu
-einer breiteren Generalisiert führt. \cite{owlv2Paper}
+Im Unterschied zu \texttt{CLIPSeg} erfolgte das Training von \texttt{OWLv2} nicht nur auf von Menschen galabelten, sondern auch auf syntetischen Trainingsdaten. Dies wird mittels einer Self-Training-Methode 
+namens \texttt{OWL-ST} ungesetzt, die ein bereits trainierten Lehrer-Detektor-Modell nutzt. 
+Dieses Lehrermodell erzeugt zunächst automatisch Bounding-Box-Annotationen, sogenannte Pseudo-Annotationen, auf einem riesigen Datensatz von Milliarden Bild-Text-Paaren aus dem Internet. 
+Anschließend wird das neue \texttt{OWLv2}-Modell auf diesen automatisch gelabelten Daten trainiert, was zu einer breiteren Generalisiert führt. \cite{owlv2Paper}
 
 \subsubsection{SAM}
 \autor{Robin Bartels}
