@@ -54,7 +54,7 @@ def plot_mean_eval_scores(eval_scores: dict[str, dict[str, NDArray]], name: str 
     bar_width = 0.15
 
     score_keys = ["iou_score", "precision", "recall", "f1_score"]  # "support"
-    for i in range(num_bars):
+    for i in range(len(score_keys)):
         plt.bar(x + i * bar_width, [val[i] for val in values], bar_width, label=score_keys[i])
 
     plt.ylim(0, 1)
@@ -62,7 +62,9 @@ def plot_mean_eval_scores(eval_scores: dict[str, dict[str, NDArray]], name: str 
     plt.ylabel("Score")
     plt.title(f"Model scores ({name})")
     plt.xticks(x + bar_width * (num_bars - 1) / 2, list(mean_scores.keys()), rotation=45, ha="right")
-    plt.legend(loc="center left", bbox_to_anchor=(1, 0.5))
+    legend = plt.legend(loc="center left", bbox_to_anchor=(1, 0.5))
+    for text in legend.get_texts():
+        text.set_color("black")
 
     plt.tight_layout()
     plt.show()
@@ -91,9 +93,9 @@ def plot_eval_scores_per_img(eval_scores: dict[str, dict[str, NDArray]], name: s
     ## Row descriptions
     for y, filename in enumerate(list(first_entry.keys())):
         wrapped_label = "\n".join(textwrap.wrap("".join(filename.split(".")[:-1]), width=10))
-        axs[0, y].set_title(wrapped_label, fontsize=8, rotation=90)
+        axs[0, y].set_title(wrapped_label, fontsize=8, rotation=90, c="black")
 
-    plt.suptitle(f"Single image performance ({name})")
+    plt.suptitle(f"Single image performance ({name})", c="black")
     plt.ylim(0, 1)
     plt.tight_layout()
     plt.show()
