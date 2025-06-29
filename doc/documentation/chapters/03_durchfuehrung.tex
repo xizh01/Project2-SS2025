@@ -376,13 +376,104 @@ Entfernung dieser Bereiche präsentiert. Dieser Vergleich illustriert, wie die r
   \end{subfigure}
 
   \caption{Vergleich zwischen der ursprünglichen und der verarbeiteten Skizze}
-  \label{fig:gridcompare}
+  \label{fig:normcompare}
 \end{figure}
 
 \subsubsection{Hough Transformation}
 \autor{Angelique Schygulla}
 
-TODO
+Der nächste Bildvorverarbeitungsschritt war die Bemaßungsanmerkungen innerhalb der technischen Zeichnungen zu isolieren. Dies wurde durch die Nutzung der 
+Hough Transformation erreicht, einer leistungsstarken Merkmalsextraktionstechnik in der Bildverarbeitung zur Erkennung von Formen wie Linien, Kreisen und anderen parametrisch 
+definierten Kurven \cite{Bässmann1991}. Das zugrunde liegende Prinzip besteht darin, Bildpunkte in einen Parameterraum (Hough-Raum) abzubilden, wo Formen als Schnittpunkte oder 
+Peaks dargestellt werden. Durch die Erkennung dieser Peaks können die entsprechenden Formen im Bild identifiziert werden.
+
+Die Strategie umfasste die spezifische Erkennung und Umrandung von Linien und Kreisen, die gemeinsame geometrische Elemente in technischen Zeichnungen darstellen, mit dem 
+Ziel, sich nach deren Entfernung oder Isolation selektiv auf die Bemaßungstexte zu konzentrieren.
+
+Vor der Anwendung der Hough-Transformation erfordert das Bild eine spezifische Vorverarbeitung zur Verbesserung der Merkmale und zur Rauschunterdrückung, was für eine genaue Erkennung 
+entscheidend ist.
+
+Als erstes wurde ein Gaußscher Weichzeichner auf das Bild unter Verwendung eines 5x5-Kernels angewendet. Gaußsche Glättung ist ein häufig verwendeter Filter in der Bildverarbeitung, 
+um ein Bild zu glätten und Rauschen zu reduzieren, indem Pixelwerte mit einer Gauß-Funktion gemittelt werden \cite{gaussianBlur}. Dieser Schritt ist entscheidend, da er hilft, 
+störende Kantenpunkte zu unterdrücken, die sonst zu falsch-positiven Ergebnissen bei der nachfolgenden Kantenerkennung führen könnten. Nach der Glättung wurde die Canny-Kantenerkennung 
+eingesetzt. Der Canny-Algorithmus ist ein mehrstufiger Kantenerkennungsoperator, der für seine Fähigkeit bekannt ist, eine Vielzahl von Kanten in Bildern zu erkennen, während er 
+Rauschen unterdrückt und falsch-positive Ergebnisse minimiert.
+
+Für die Erkennung von Linien innerhalb der technischen Zeichnungen wurde die Probabilistische Hough Linientransformation (\texttt{cv2.HoughLinesP}) verwendet. Diese Variante der 
+Hough Transformation ist im Allgemeinen effizienter als die Standard-Hough Transformation (\texttt{cv2.HoughLines}) zur Erkennung von Liniensegmenten, da sie nur eine Teilmenge von 
+Punkten berücksichtigt und die Endpunkte der erkannten Linien direkt zurückgibt, anstatt deren Parameter (rho, theta). Dies ist besonders vorteilhaft für technische Zeichnungen, 
+wo Linien typischerweise endliche Segmente sind.
+
+Die Parameter für \texttt{cv2.HoughLinesP} wurden sorgfältig ausgewählt, um die Linienerkennung zu optimieren:
+
+\begin{itemize}
+  \item Rho = 1: (Die Auflösung des Rho-Parameters in Pixeln)
+  \item Theta = np.pi / 180: (Die Auflösung des Theta-Parameters in Radiant (1 Grad)).
+  \item threshold = 100: Die minimale Anzahl der Stimmen (Schnittpunkte im Hough-Raum), um eine Linie zu berücksichtigen.
+  \item minLineLength = 30: Die minimale Länge einer Linie, um als gültige Linie betrachtet zu werden. Kürzere Linien werden abgelehnt.
+  \item maxLineGap = 10: Der maximal zulässige Abstand zwischen Punkten auf derselben Linie, um sie zu verbinden.
+\end{itemize}
+
+Die erkannten Linien wurden dann auf eine Kopie des Bildes, img\_with\_lines, gezeichnet, mit einer prominenten roten Farbe und einer Dicke von 5 Pixeln, um die erkannten 
+Segmente zu visualisieren.
+
+\begin{figure}[H]
+  \centering
+
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/hough_testimage.png}
+    \caption{Original Skizze}
+  \end{subfigure}
+  \hspace{0.02\textwidth}
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.9\linewidth]{img/hough_lines.png}
+    \caption{Linien, die mittels der Hough Transformation erkannt wurden}
+  \end{subfigure}
+
+  \caption{Vergleich zwischen der ursprünglichen und der verarbeiteten Skizze}
+  \label{fig:houghLinesCompare}
+\end{figure}
+
+Um kreisförmige Elemente, wie sie häufig mit Radien oder Bohrspezifikationen in technischen Zeichnungen verbunden sind, zu identifizieren, wurde die Hough Kreistransformation 
+(\texttt{cv2.HoughCircles}) eingesetzt. Diese Funktion verwendet die Hough-Gradienten-Methode (\texttt{cv2.HOUGH\_GRADIENT}), eine optimierte Version der Hough Transformation 
+für Kreise, die die Bildgradienteninformationen nutzt, um potenzielle Kreismittelpunkte effizienter zu finden.
+
+Die Parameter für cv2.HoughCircles wurden wie folgt festgelegt:
+
+\begin{itemize}
+  \item dp = 1: Das inverse Verhältnis der Akkumulatorauflösung zur Bildauflösung. Bedeutet, dass der Akkumulator die gleiche Auflösung wie das Eingabebild hat.
+  \item minDist = 150: Der minimale Abstand zwischen den Mittelpunkten der erkannten Kreise. Dieser Parameter ist entscheidend, um die Erkennung mehrerer konzentrischer 
+  Kreise für denselben physischen Kreis zu vermeiden.
+  \item param1 = 200: Der höhere Schwellenwert für den Canny-Kantendetektor (intern von \texttt{HOUGH\_GRADIENT} verwendet).
+  \item param2 = 100: Der Akkumulator-Schwellenwert für die Kreismittelpunkte in der Erkennungsphase. Je kleiner er ist, desto mehr Fehlkreise können erkannt werden.
+  \item minRadius = 30: Minimaler Radius der zu erkennenden Kreise.
+  \item maxRadius = 750: Maximaler Radius der zu erkennenden Kreise.
+\end{itemize}
+
+Nach der Erkennung wurden die Kreisparameter (Kreismittelpunkt-Koordinaten (x, y) und Radius r) extrahiert, auf ganze Zahlen gerundet und dann aufgezeichnet, wobei die 
+Kreisumrisse rot und ihre Mittelpunkte mit einem weißen Punkt markiert wurden. Zuletzt wurden alle erkannten Linien auf weiß gesetzt, um diese aus der technischen Zeichnung 
+zu entfernen.
+
+\begin{figure}[H]
+  \centering
+
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/hough_circles.png}
+    \caption{Kreise, die mittels der Hough Transformation erkannt wurden}
+  \end{subfigure}
+  \hspace{0.02\textwidth}
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.9\linewidth]{img/hough_compare.png}
+    \caption{Zeichnung mit extrahierten Linien}
+  \end{subfigure}
+
+  \caption{Angewendete Hough Transformation auf dem Testbild}
+  \label{fig:houghResult}
+\end{figure}
 
 \subsection{Modelltests}
 \autor{Felix Dirksen}
