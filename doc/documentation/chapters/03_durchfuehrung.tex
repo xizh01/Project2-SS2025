@@ -2,7 +2,20 @@
 \section{Projektdurchführung}
 
 \subsection{Label-Erstellung}
-\autor{Der Autor des Abschnitts}
+\autor{Angelique Schygulla}
+
+Für die quantitative Bewertung der \ac{vlm}-Leistung bei der Identifizierung von Bemaßungen war die Annotierung der technischen Zeichnung notwendig. Um die notwendige Ground 
+Truth für diesen Evaluationssatz zu erstellen, wurde LabelMe verwendet \cite{labelMe}. LabelMe ist ein Open-Source-Bildannotationswerkzeug, das von MIT entwickelt wurde. 
+Es bietet eine benutzerfreundliche grafische Oberfläche zum Annotieren von Bildern mit verschiedenen geometrischen Formen, einschließlich Polygonen, Rechtecken (Bounding Boxes), 
+Kreisen und Linien.
+
+Eine Bounding Box wurde um jede Bemaßungseinheit gesetzt, und diese wurde in einer Untermenge der technischen Zeichnungen generiert. Für 
+jede technische Zeichnung, die für den Evaluationssatz bestimmt war, wurde jede numerische Bemaßung, einschließlich der zugehörigen Einheit und aller verwandten Symbole 
+(z.B. Durchmesserzeichen, Toleranzindikatoren), sorgfältig in eine rechteckige Bounding Box eingeschlossen.
+
+Die Ausgabe von LabelMe ist typischerweise eine JSON-Datei für jedes annotierte Bild, die die Koordinaten der Bounding Boxes zusammen mit ihren entsprechenden Labels enthält. 
+Diese strukturierten Daten dienten als definitive Ground Truth, mit der die Ausgabe der VLMs verglichen wurde, um deren Genauigkeit bei der Erkennung und Lokalisierung von 
+Bemaßungen zu bewerten.
 
 \subsection{Bildvorverarbeitung}
 \autor{Angelique Schygulla}
@@ -90,23 +103,19 @@ Die untersuchten Interpolationsmethoden mit ihren allgemeinen Eigenschaften sind
 
 \begin{enumerate}
   \item Nächste-Nachbar-Interpolation (\texttt{cv2.INTER\_NEAREST}): Dies ist die einfachste und schnellste Methode. Sie weist dem neuen Pixel den Wert des nächsten Pixels im Originalbild 
-  zu. Obwohl recheneffizient, kann sie zu einem blockigen oder verpixelten Aussehen führen, insbesondere beim Hochskalieren, und Aliasing-Artefakte beim Herunterskalieren einführen.
+  zu.
   \item Bilineare Interpolation (\texttt{cv2.INTER\_LINEAR}): Diese Methode berechnet den Wert für einen neuen Pixel, indem sie einen gewichteten Durchschnitt der vier nächsten Pixel im 
-  Originalbild bildet. Sie erzeugt ein glatteres Ergebnis als \texttt{INTER\_NEAREST} und ist eine gute Standardwahl für viele Größenänderungsoperationen, die im Allgemeinen ein 
-  Gleichgewicht zwischen Geschwindigkeit und Qualität bieten.
+  Originalbild bildet.
   \item Bikubische Interpolation (\texttt{cv2.INTER\_CUBIC}): Diese Methode berechnet den Wert für einen neuen Pixel, indem sie einen gewichteten Durchschnitt der 16 nächsten Pixel im 
-  Originalbild bildet. Sie ist im Allgemeinen langsamer als \texttt{INTER\_LINEAR}, erzeugt aber noch glattere Ergebnisse mit weniger gezackten Kanten und liefert oft eine höhere Qualität 
-  beim Hochskalieren.
+  Originalbild bildet.
   \item Resampling mittels Pixel-Flächen-Beziehung (\texttt{cv2.INTER\_AREA}): Diese Methode ist besonders effektiv für die Bilddezimierung (Verkleinerung). Sie berechnet den Pixelwert, 
   indem sie alle Pixel im Quellbild mittelt, die in den Bereich des Zielpixels fallen. Für die Verkleinerung liefert sie typischerweise die besten Ergebnisse, verhindert Aliasing 
-  und erhält Kanten effektiv. Beim Zoomen ist sie äquivalent zu \texttt{INTER\_NEAREST}.
+  und erhält Kanten effektiv.
   \item Lanczos-Interpolation über eine 8x8-Nachbarschaft (\texttt{cv2.INTER\_LANCZOS4}): Dies ist eine komplexere und rechenintensivere Methode, die eine Sinc-Funktion (mathematisch 
-  abgeleitet vom idealen Tiefpassfilter) verwendet, um einen gewichteten Durchschnitt über eine größere Pixelnachbarschaft (typischerweise 8x8) durchzuführen. Sie erzeugt oft 
-  sehr scharfe Ergebnisse mit minimalem Aliasing sowohl beim Hoch- als auch beim Herunterskalieren, kann aber langsamer sein als andere Methoden.
+  abgeleitet vom idealen Tiefpassfilter) verwendet, um einen gewichteten Durchschnitt über eine größere Pixelnachbarschaft (typischerweise 8x8) durchzuführen.
   \item \texttt{cv2.INTER\_LINEAR\_EXACT}: Diese Methode ähnelt \texttt{INTER\_LINEAR}, bietet jedoch eine exakte Ganzzahl-Pixel-Zuordnung, was für spezifische Anwendungen, die eine 
   präzise Pixelausrichtung erfordern, vorteilhaft sein kann, insbesondere in Szenarien, die mehrere Größenänderungsoperationen umfassen.
-  \item \texttt{cv2.INTER\_NEAREST\_EXACT}: Analog zu \texttt{INTER\_NEAREST}, aber mit exakter Ganzzahl-Pixel-Zuordnung. Es teilt die Geschwindigkeitsvorteile von \texttt{INTER\_NEAREST} 
-  und bietet gleichzeitig eine vorhersehbarere Pixelausrichtung.
+  \item \texttt{cv2.INTER\_NEAREST\_EXACT}: Analog zu \texttt{INTER\_NEAREST}, aber mit exakter Ganzzahl-Pixel-Zuordnung.
 \end{enumerate}
 
 Die qualitative Bewertung dieser skalierten Bilder wurde anschließend anhand der technischen Zeichnung durchgeführt, um festzustellen, welche Interpolationsmethode die kritischen 
