@@ -60,7 +60,7 @@ def plot_mean_eval_scores(eval_scores: dict[str, dict[str, NDArray]], name: str 
     plt.ylim(0, 1)
     plt.xlabel("Measurement")
     plt.ylabel("Score")
-    plt.title(f"Model scores ({name})")
+    plt.title(f"Model scores ({name})", c="black")
     plt.xticks(x + bar_width * (num_bars - 1) / 2, list(mean_scores.keys()), rotation=45, ha="right")
     legend = plt.legend(loc="center left", bbox_to_anchor=(1, 0.5))
     for text in legend.get_texts():
@@ -120,7 +120,7 @@ def plot_images_eval_scores(eval_scores: dict[str, dict[str, NDArray]], name: st
     plt.ylim(0, 1)
     plt.xlabel("Measurement")
     plt.ylabel("Score")
-    plt.title(f"Model scores ({name})")
+    plt.title(f"Model scores ({name})", c="black")
     plt.xticks(x + bar_width * (num_bars - 1) / 2, list(mean_scores.keys()), rotation=45, ha="right")
     plt.legend(loc="center left", bbox_to_anchor=(1, 0.5))
 
