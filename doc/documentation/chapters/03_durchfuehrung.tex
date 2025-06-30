@@ -40,7 +40,7 @@ Folgende Vorverarbeitungsschritte wurden angewendet und detailliert betrachtet:
 \subsubsection{Skalierung}
 \autor{Angelique Schygulla}
 
-Technische Zeichnungen weisen üblicherweise eine sehr hohe Auflösung auf, während \ac{vlm}'s mit einer festen Auflösung trainiert und getestet werden. Diese ist typischerweise niedriger 
+Technische Zeichnungen weisen üblicherweise eine sehr hohe Auflösung auf, während \ac*{vlm}'s mit einer festen Auflösung trainiert und getestet werden. Diese ist typischerweise niedriger 
 als die von technischen Zeichnungen, beispielsweise \texttt{352x352 pixels} für CLIPSeg und \texttt{224x224 pixels} für SAM. Um Unterschiede in der Laufzeit und der Leistung der 
 Modelle bezüglich der Bemaßungserkennung feststellen zu können, wurden die Zeichnungen für die Identifizierung der Bemaßungen auf eine niedrigere Auflösung herunterskaliert, gefolgt 
 von der Bemaßungserkennung mittels des \ac{vlm}s.
@@ -60,10 +60,10 @@ von der Bemaßungserkennung mittels des \ac{vlm}s.
 \end{figure}
 
 Der erste wichtige Aspekt, der berücksichtigt werden musste, war die Liniendicke, um eine starke Verpixelung zu verhindern, die frühzeitig während des Skalierungsprozesses entstehen 
-könnte. Um die Liniendicke zu ändern, wurde \ac{opencv} \cite{opencv} verwendet. \ac{opencv} ist eine Open-Source-Bibliothek, die Computer-Vision-Tools anbietet, die die Programmierung 
+könnte. Um die Liniendicke zu ändern, wurde \ac{opencv} \cite{opencv} verwendet. \ac*{opencv} ist eine Open-Source-Bibliothek, die Computer-Vision-Tools anbietet, die die Programmierung 
 mit C++, Java und Python unterstützen.
 
-Insbesondere wurde die \texttt{cv2.dilate}-Funktion von \ac{opencv} genutzt, um dies zu erreichen. Dilatation in der Bildverarbeitung fügt Pixel zu den Grenzen von Objekten in 
+Insbesondere wurde die \texttt{cv2.dilate}-Funktion von \ac*{opencv} genutzt, um dies zu erreichen. Dilatation in der Bildverarbeitung fügt Pixel zu den Grenzen von Objekten in 
 einem Bild hinzu. Dies verdickt effektiv die Linien und Bemaßungen in der technischen Zeichnung, wodurch sie robuster gegenüber dem anschließenden Herunterskalierungsprozess werden. 
 Vor der Anwendung der Dilatation wurde das Bild mit \texttt{cv2.bitwise\_not} invertiert, da die Dilatation typischerweise auf Vordergrundpixeln (weiß auf schwarzem Hintergrund) arbeitet. 
 Nach der Dilatation wurde das Bild wieder in seine ursprüngliche Darstellung invertiert.
@@ -88,7 +88,7 @@ new_height = int(heightratio)
 new_dimensions = (new_width, new_height)
 \end{verbatim}
 
-Hier wurde eine \texttt{new\_width} von 1408 Pixeln als repräsentative Auflösung gewählt, die immer noch deutlich höher ist als die native Eingabe des \ac{vlm}s, aber niedriger 
+Hier wurde eine \texttt{new\_width} von 1408 Pixeln als repräsentative Auflösung gewählt, die immer noch deutlich höher ist als die native Eingabe des \ac*{vlm}s, aber niedriger 
 als die ursprüngliche hochauflösende technische Zeichnung. Durch die Berechnung eines Verhältnisses basierend auf dieser neuen Breite und der ursprünglichen Breite wurde dann 
 die \texttt{new\_height} proportional bestimmt. Dies stellt sicher, dass das skalierte Bild seine korrekten Proportionen beibehält, was für die Wahrung der Integrität des Inhalts 
 der technischen Zeichnung entscheidend ist \cite{opencvResize}.
@@ -137,7 +137,7 @@ Merkmale wie scharfe Linien und lesbare Bemaßungen am besten bewahrt, ohne dabe
 \subsubsection{Zerlegung}
 \autor{Ella Pak}
 
-Nachdem im ersten Schritt die Auflösung der technischen Zeichnungen an die typischen Eingabedimensionen der \ac{vlm} angepasst wurde,
+Nachdem im ersten Schritt die Auflösung der technischen Zeichnungen an die typischen Eingabedimensionen der \ac*{vlm} angepasst wurde,
 lag der Fokus im zweiten Schritt auf der Verbesserung der Segmentierungsgenauigkeit durch gezielte Bildausschnitte.
 Technische Zeichnungen sind oftmals sehr groß und enthalten feine Bemaßungselemente, die bei einer globalen Betrachtung leicht übersehen werden.
 Um die Modelle gezielter auf kleinere Bildbereiche anzuwenden, wurde daher ein Verfahren zur Aufteilung der Zeichnungen in kleinere Teilbilder entwickelt.

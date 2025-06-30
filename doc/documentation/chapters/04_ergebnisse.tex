@@ -14,7 +14,7 @@ Templates integriert und anschließend dessen Leistung gemessen, um eine faire V
 \subsection{Evaluierungsmaße}
 \autor{Felix Dirksen}
 
-Zur quantitativen Bewertung der Detektionsgenauigkeit wurden die Metriken Intersection over Union (\ac{iou}), Precision, Recall 
+Zur quantitativen Bewertung der Detektionsgenauigkeit wurden die Metriken \ac{iou}, Precision, Recall 
 und der F1-Score herangezogen. Die IoU misst die Überlappung zwischen einer vorhergesagten Bounding Box ($B_p$) und einer 
 Ground-Truth-Bounding-Box ($B_{gt}$) nach der Formel:
 
@@ -22,7 +22,7 @@ $$\text{IoU} = \frac{\text{Fläche}(B_p \cap B_{gt})}{\text{Fläche}(B_p \cup B_
 
 \begin{figure}[H]
   \begin{minipage}{0.48\textwidth}
-    Für die Berechnung von Precision, Recall und F1-Score wurde ein \ac{iou}-Schwellenwert von 0,4 als Kriterium für eine korrekte 
+    Für die Berechnung von Precision, Recall und F1-Score wurde ein \ac*{iou}-Schwellenwert von 0,4 als Kriterium für eine korrekte 
     Erkennung (True Positive) festgelegt. Eine Vorhersage gilt demnach als korrekt, wenn ihre IoU mit der zugehörigen 
     Ground-Truth-Box diesen Wert überschreitet. Dieser Schwellenwert wurde gewählt, um eine gewisse Toleranz für geringfügige 
     Abweichungen in der Positionierung der Bounding Boxen zu ermöglichen, da auch leicht versetzte, aber inhaltlich korrekte 
@@ -91,7 +91,7 @@ kombinierten \texttt{transfAndSliced}-Methode zu einem Spitzenwert von ca. 0,61.
   \begin{minipage}{0.48\textwidth}
     Dieser massive Zuwachs an gefundenen Objekten geht jedoch mit einem starken Abfall der Precision einher, weshalb der F1-Score mit ca. 0,19 seinen 
     Höhepunkt bereits bei der \texttt{sliced}-Methode erreicht und sich nicht weiter verbessert. Positiv hervorzuheben ist der im Vergleich zu \texttt{CLIPSeg} durchweg 
-    höhere \ac{iou}, der auf eine grundsätzlich bessere Genauigkeit der Bounding-Box-Lokalisierung hindeutet.   
+    höhere \ac*{iou}, der auf eine grundsätzlich bessere Genauigkeit der Bounding-Box-Lokalisierung hindeutet.   
   \end{minipage}
   \hspace{0.02\textwidth}
   \begin{minipage}{0.5\textwidth}
