@@ -66,8 +66,8 @@ Segmente. Wenn es dann ein neues, unsegmentiertes Bild erhält, wendet es die au
 \texttt{OWLv2} ist ein Modell, das Objekte in Bildern anhand von mehreren freien Textbeschreibungen identifiziert. Seine Architektur basiert ähnlich wie \texttt{CLIPSeg} auf einem \ac{vit} 
 für die Bildverarbeitung und einem CLIP-basierten Text-Encoder. Als Input verarbeitet das Modell ein Bild und Text-Prompts und gibt als Output Bounding Boxen mit den entsprechenden Labels und Konfidenzwerten aus. 
 
-Im Unterschied zu \texttt{CLIPSeg} erfolgte das Training von \texttt{OWLv2} nicht nur auf von Menschen galabelten, sondern auch auf syntetischen Trainingsdaten. Dies wird mittels einer Self-Training-Methode 
-namens \texttt{OWL-ST} ungesetzt, die ein bereits trainierten Lehrer-Detektor-Modell nutzt. 
+Im Unterschied zu \texttt{CLIPSeg} erfolgte das Training von \texttt{OWLv2} nicht nur auf von Menschen galabelten, sondern auch auf synthetischen Trainingsdaten. Dies wird mittels einer Self-Training-Methode 
+namens \texttt{OWL-ST} ungesetzt, die ein bereits trainiertes Lehrer-Detektor-Modell nutzt. 
 Dieses Lehrermodell erzeugt zunächst automatisch Bounding-Box-Annotationen, sogenannte Pseudo-Annotationen, auf einem riesigen Datensatz von Milliarden Bild-Text-Paaren aus dem Internet. 
 Anschließend wird das neue \texttt{OWLv2}-Modell auf diesen automatisch gelabelten Daten trainiert, was zu einer breiteren Generalisiert führt. \cite{owlv2Paper}
 
