@@ -557,14 +557,15 @@ Da die Ausgabe des Modells bereits Bounding-Boxen enthält, ist keine Konvertier
 \subsubsection{Florence OCR}
 \autor{Robin Bartels}
 
-\texttt{FlorenceOCR} wird geladen von der Plattform Huggingface mit vortrainierten Gewichten (QUELLE). Es wird zur Vorbereitung der Bildeingaben zusätzlich zu den Vorverarbeitungsschritten,
+Das Modell wird geladen von der Plattform Huggingface mit den vortrainierten Gewichten. \cite{Florence2Microsoft} Es wird zur Vorbereitung der Bildeingaben zusätzlich zu den Vorverarbeitungsschritten,
 welche im Rahmen dieses Projektes erstellt wurden, der auf Huggingface hinterlegte Preprocessor verwendet. Es wird das Bild übergeben. Als Prompt wird \texttt{<OCR\_WITH\_REGION>} übergeben.
-Dies erzeugt neben der Erkennung von Buchstaben auch zu einer Ausgabe von Boxen. Es handelt sich nicht hier um einen Text basierten Prompt sondern nur um ein Flag der die Ausgabe
-beeinflusst. Die Boxen die ausgegeben werden sind Quadboxen. Es werden zu jeder der vier Ecken X und Y Koordinate ausgegeben. Es werden im Kontext dieses Projektes nur Quadrate benötigt.
-Das heißt es müssen nur 2 gegenüberliegende Ecken definiert sein. Es wird also die Ausgabe im Format für die Evaluierung angepasst gemäß dem Evaluierungsformat. Die Quadboxen zuvor
-enthielten nur Redundante Informationen da nur Quadrate ausgegeben wurden. Es kommt bei der Umwandlung also zu keinem Informationsverlust.
+Dies erzeugt neben der Erkennung von Buchstaben auch zu einer Ausgabe von Boxen. Es handelt sich nicht hier um einen simplen vorgegebenen Prompt von Microsoft. Die Boxen die ausgegeben werden sind Quadboxen.
+Es werden zu jeder der vier Ecken X und Y Koordinate ausgegeben. Es werden im Kontext dieses Projektes nur Quadrate benötigt.
+Das heißt es müssen nur 2 gegenüberliegende Ecken definiert sein. Es wird also die Ausgabe im Format für die Evaluierung angepasst gemäß dem Zielformat. Die Quadboxen zuvor
+enthielten nur redundante Informationen da nur Quadrate ausgegeben wurden. Es kommt bei der Umwandlung also zu keinem Informationsverlust.
 
-Mittels der Transformers library wurde \texttt{microsoft/Florence-2-base-ft} von Huggingface heruntergeladen und lokal verwendet (Quellen)
+Mittels der Transformers library wurde \texttt{microsoft/Florence-2-base-ft} von Huggingface heruntergeladen und lokal verwendet
+\cite{florence2Microsoft}
 
 
 

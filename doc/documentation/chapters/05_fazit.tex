@@ -7,3 +7,18 @@ stark von gezielten Vorverarbeitungsschritten, insbesondere der Aufteilung der B
 unterstreichen, dass es keine universell gültige Vorverarbeitungsstrategie gibt und die Auswahl des Modells sowie der dazugehörigen Bildtransformationen entscheidend für den 
 Erfolg bei der automatisierten Bemaßungsextraktion sind.
 
+SAM ist besonders abhängig von Prompts die nicht direkt selbst angegeben werden, sondern generiert werden müssten. Hierbei konnte es aber nicht einmal die Qualität der eingegebenen
+Inputboxen von \texttt{Florence OCR} verbessern. Der Vorgang war zusätzlich zu den genannten Vorverarbeitungsschritten sehr Aufwendig da 2 neuronale Netze aufgerufen werden mussten und die
+Boxen von OCR einzeln an SAM übergeben werden mussten. Es war pro erkannter Box eine Inference von SAM Notwendig.
+Die Stärke von Modellen wie \texttt{OWLv2} mit nur einem einzelnen Prompt und der Bildeingabe zu arbeiten wird hier im Vergleich besonders deutlich.
+
+Das Verbesserungspotenzial von \texttt{SAM} hängt ab von einer stärkeren Möglichkeit Prompts zu generieren. Von einem OCR ist kein Gesamtverständnis der Zeichnung 
+zu erwarten da hier erstmal nur Zeichen gefunden werden. Dieses Gesamtverständnis konnte \texttt{SAM} in dieser Methode nicht ergänzen.
+
+\texttt{OWLv2} würde nach diesen Ergebnissen für die zugrundeliegende Aufgabenstellung gewählt werden. 
+
+
+
+
+
+

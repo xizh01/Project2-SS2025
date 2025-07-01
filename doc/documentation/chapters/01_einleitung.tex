@@ -89,16 +89,21 @@ Es wird angenommen dass das verzichten auf Prompts keine Möglichkeit ist. Es wi
 Messwerte in CAD Zeichungen ohne Prompt segmentiert. Diese Art der Verwendung von SAM wurde nicht untersucht. SAM ist dazu designed Objekte zu segmentieren in Bildern. Objekt wäre auch ein 
 Bild das eingefügt wird in der Zeichnung oder Formen die gezeichnet sind. Diese Grundannahme führt zu der Entscheidung, dass ein Prompt gefunden werden muss. Hierbei gibt es die Möglichkeit
 zunächst Boxen mit einem OCR-Modell zu erstellen und diese als Prompt an SAM weiterzugeben. Dies ist ein Vorgehen das hier evaluiert wird. Dafür wird das Florence2-OCR Modell getestet.
+\cite{samPaper}
+\cite{segmentAnything}
 
 
 \subsubsection{Florence OCR}
 \autor{Robin Bartels}
 
-FlorenceOCR ist ein von Microsoft entwickeltes foundation OCR Modell das im Juni 2024 veröffentlicht wurde. OCR als Optical Character Recognition ist der Vorgang der Erkennung von Buchstaben in Pixeldaten also in Bildern.
-Das Modell soll Text ausgeben den es in Bildern erkannt hat. Es ist aber auch dafür entwickelt Bounding Boxes auszugeben an der Position, an der es diesen Text erkannt hat. 
+Es wird das Florence 2 von Microsoft vortrainierte foundation Modell, dass im Juni 2024 veröffentlicht wurde und für OCR verwendet werden kann. OCR als Optical Character Recognition
+ist der Vorgang der Erkennung von Zeichen wie zum Beispiel Buchstaben und Zahlen in Pixeldaten. Es kann also Text in verschiedenen Formen in Bildern gefunden werden.
+Das Modell kann Text ausgeben den es in Bildern erkannt hat. Es ist aber auch dafür entwickelt Bounding Boxes auszugeben an der Position, an der es diesen Text erkannt hat. 
 
-FlorenceOCR wurde mit dem FLD-5B-Datensatz trainiert. Dieser Datensatz umfasst 126 Millionen Bilder und enthält 5,4 Milliarden Annotationen.
+Florence 2 wurde mit dem FLD-5B-Datensatz trainiert. Dieser Datensatz umfasst 126 Millionen Bilder und enthält 5,4 Milliarden Annotationen.
 Verwendet wurde die Variante Florence-2-base mit rund 0,23 Milliarden Parametern.
 
 Dieses Modell soll wie zuvor beschrieben für SAM zur generierung von Bounding Boxes als Prompt verwendet werden. Aber auch die Ausgaben ohne Verwendung von SAM sollen evaluiert werden.
-Es soll auch festgestellt werden können ob SAM die Ergebnisse von FlorenceOCR verbessern kann.
+Es muss auch festgestellt werden können ob SAM die Ergebnisse von FlorenceOCR verbessern kann.
+\cite{Florence2}
+\cite{Florence2Microsoft}
