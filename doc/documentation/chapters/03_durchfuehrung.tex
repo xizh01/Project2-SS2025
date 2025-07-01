@@ -497,7 +497,7 @@ dazu durchgeführten Schritte erläutert.
 Das \texttt{CLIPSeg}-Modell nimmt als Input einen Bild-Tensor sowie einen oder mehrere textuelle Prompts entgegen und generiert für jeden Prompt eine korrespondierende 
 Segmentierungsmaske in Form eines Graustufenbildes, bei dem die Intensität der Pixel die semantische Ähnlichkeit zum Prompt widerspiegelt. Diese Maske wird
 zur Überführung zu Bounding-Boxen per Schwellwert in eine Binärmaske umgewandelt. Dabei ist aufgrund der in den Tests durchgehend niedrigen 
-Wahrscheinlichkeitswerten auf der von ClipSeg zurückgegebenen Maske auch ein niedriger Schwellwert von 0,2 sinnvoll, da sonst zu wenige Bereiche erkannt werden.
+Wahrscheinlichkeitswerten auf der von \texttt{CLIPSeg} zurückgegebenen Maske auch ein niedriger Schwellwert von 0,2 sinnvoll, da sonst zu wenige Bereiche erkannt werden.
 Anhand der Binärmaske werden per \texttt{OpenCV} \texttt{findContours}-Funktion die zusammenhängenden Bereiche zu Bounding-Boxen umgewandelt.
 
 \begin{figure}[H]
@@ -536,6 +536,8 @@ Zielbild, um eine Segmentierung des Zielobjekts abzuleiten. Für den Vergleichst
   \caption{\texttt{SegGPT} Bild-Prompt, Masken-Prompt \& beide übereinander}
 \end{figure}
 
+Da \texttt{SegGPT} wie auch \texttt{CLIPSeg} eine Segmentierungsmaske ausgibt, wird die Ausgabe wie bei \texttt{CLIPSeg} zu Bounding-Boxen umgewandelt.
+
 \subsubsection{OWLv2}
 \autor{Felix Dirksen}
 
@@ -548,6 +550,8 @@ Messungen verwendet.
   \includegraphics[width=\linewidth,clip]{img/owlv2\_example}
   \caption{\texttt{OWLv2} Beispiel Vorhersage ohne Nachbereitung der Bounding-Boxen}
 \end{figure}
+
+Da die Ausgabe des Modells bereits Bounding-Boxen enthält, ist keine Konvertierung der Ausgabe nötig.
 
 
 \subsubsection{Florence OCR}

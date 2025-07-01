@@ -47,7 +47,8 @@ In folgendem Abschnitten eine Kurzuebersicht der gestesteten Modelle.
 
 Der CLIP-Encoder transformiert sowohl das Eingangsbild als auch eine textuelle oder visuelle Eingabeaufforderung (Prompt) in einen gemeinsamen Merkmalsraum.
 In diesem Raum werden semantisch ähnliche Bild- und Textrepräsentationen nahe beieinander positioniert. Der Decoder generiert daraus eine pixelgenaue Segmentierungsmaske. Da die Gewichte des CLIP-Encoders während des 
-Trainings nicht verändert werden, bleibt dessen generalisiertes Wissen erhalten, was eine Zero-Shot-Segmentierung ermöglicht. \cite{clipSegPaper}
+Trainings nicht verändert werden, bleibt dessen generalisiertes Wissen erhalten, was eine \texttt{Zero-Shot}-Segmentierung ermöglicht. Optional kann ein Bild-Prompt von einem zu erkennenden Objekt als \texttt{One-Shot} 
+hinzu gegeben werden. \cite{clipSegPaper}
 
 \subsubsection{SegGPT}
 \autor{Felix Dirksen}
