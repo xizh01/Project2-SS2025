@@ -557,7 +557,7 @@ Da die Ausgabe des Modells bereits Bounding-Boxen enthält, ist keine Konvertier
 \subsubsection{Florence OCR}
 \autor{Robin Bartels}
 
-Das Modell wird geladen von der Plattform Huggingface mit den vortrainierten Gewichten. \cite{Florence2Microsoft} Es wird zur Vorbereitung der Bildeingaben zusätzlich zu den Vorverarbeitungsschritten,
+Das Modell wird geladen von der Plattform Huggingface mit den vortrainierten Gewichten. \cite{florence2Microsoft} Es wird zur Vorbereitung der Bildeingaben zusätzlich zu den Vorverarbeitungsschritten,
 welche im Rahmen dieses Projektes erstellt wurden, der auf Huggingface hinterlegte Preprocessor verwendet. Es wird das Bild übergeben. Als Prompt wird \texttt{<OCR\_WITH\_REGION>} übergeben.
 Dies erzeugt neben der Erkennung von Buchstaben auch zu einer Ausgabe von Boxen. Es handelt sich nicht hier um einen simplen vorgegebenen Prompt von Microsoft. Die Boxen die ausgegeben werden sind Quadboxen.
 Es werden zu jeder der vier Ecken X und Y Koordinate ausgegeben. Es werden im Kontext dieses Projektes nur Quadrate benötigt.
