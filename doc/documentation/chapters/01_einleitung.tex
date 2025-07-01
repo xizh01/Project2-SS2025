@@ -11,7 +11,7 @@ insbesondere bei großen Mengen historischer oder heterogener Zeichnungen in ver
 Ziel des Projekts ist es, ein Verfahren zur automatisierten Segmentierung und Extraktion von Maßangaben aus technischen Zeichnungen zu entwickeln, 
 das auf \ac{vlm} basiert. Dabei liegt der Fokus ausschließlich auf der Identifikation 
 und Segmentierung der reinen Zahlenwerte, die typischerweise als Maßangaben in Zeichnungen erscheinen.
-Es werden keine Einheiten (z. B. mm), Symbole (z. B. "Durchscnittssymbol", R) oder graphische Elemente (z. B. Maßlinien oder Pfeile) berücksichtigt.
+Es werden dabei keine Einheiten (z. B. mm) oder graphische Elemente (z. B. Maßlinien oder Pfeile) berücksichtigt.
 Ziel ist es, ausschließlich die numerischen Inhalte der Bemaßungen robust zu extrahieren, unabhängig von Schriftart, Lage oder Zeichnungstyp.
 
 Die automatisierte Maßauslesung erlaubt erhebliche Effizienzgewinne in der Digitalisierung technischer Dokumentation.
@@ -21,12 +21,12 @@ Besonders in der Qualitätssicherung, der Angebotserstellung und bei Retrofit-Pr
 \autor{Ella Pak}
 
 \ac{vlm}s sind multimodale künstliche Intelligenzsysteme, die auf der gemeinsamen Verarbeitung und Repräsentation visueller und sprachlicher Informationen basieren.
-Sie kombinieren Methoden des maschinellen Sehens \ac{cv} mit Techniken des \ac{nlp}, um komplexe Aufgaben wie Bildbeschreibung, visuelles Frage-Antworten,
+Sie kombinieren Methoden des \ac{cv} mit Techniken des \ac{nlp}, um komplexe Aufgaben wie Bildbeschreibung, visuelles Frage-Antworten,
 multimodale Übersetzung oder visuelle Dialogführung zu bewältigen. \ac*{vlm}s beruhen auf tiefen neuronalen Netzwerken,
 die über große Mengen an Bild-Text-Paaren trainiert werden, sodass sie semantische Zusammenhänge zwischen Bildinhalten und sprachlichen Ausdrücken erfassen und generieren können.
 Ziel ist es, eine semantisch kohärente, kontextuelle Integration beider Modalitäten zu ermöglichen, um eine menschenähnliche multimodale Interaktion zu realisieren.
 
-In folgendem Abschnitten eine Kurzuebersicht der gestesteten Modelle. 
+In folgendem Abschnitten eine Kurzübersicht der gestesteten Modelle. 
 
 
 \newpage
@@ -35,7 +35,7 @@ In folgendem Abschnitten eine Kurzuebersicht der gestesteten Modelle.
 
 \begin{figure}[H]
   \begin{minipage}{0.48\textwidth}
-    CLIPSeg (Contrastive Language-Image Pre-training for Segmentation) ist ein Modell zur semantischen Bildsegmentierung, das Bildbereiche auf Basis von natürlichsprachlichen oder visuellen Vorgaben (Prompts) 
+     \texttt{CLIPSeg} ist ein Modell zur semantischen Bildsegmentierung, das Bildbereiche auf Basis von natürlichsprachlichen oder visuellen Vorgaben (Prompts) 
     abgrenzt. Es basiert auf einem vortrainierten, eingefrorenen CLIP-Encoder und einem nachgeschalteten Segmentierungs-Decoder.  
   \end{minipage}
   \hspace{0.02\textwidth}
@@ -54,13 +54,14 @@ hinzu gegeben werden. \cite{clipSegPaper}
 \autor{Felix Dirksen}
 
 Das Kernprinzip von SegGPT ist das In-Context-Learning. Anstatt spezifische textuelle Anweisungen oder Klassendefinitionen für die Segmentierung zu verwenden, lernt das Modell die auszuführende Aufgabe 
-anhand von visuellen Beispielen, die im Kontext der Eingabe bereitgestellt werden. Das Modell kann räumliche Beziehungen und Merkmale über das gesamte Bild hinweg zu erfassen. 
+anhand von visuellen Beispielen, die im Kontext der Eingabe bereitgestellt werden. Das Modell kann räumliche Beziehungen und Merkmale über das gesamte Bild hinweg erfassen. 
 
 Die Funktionsweise besteht darin, dass alle Segmentierungsaufgaben als ein \texttt{Image-to-Image} -Problem formuliert werden. Das Modell erhält ein oder mehrere Beispielpaare, bestehend aus einem Bild und der dazugehörigen 
 Ziel-Segmentierungsmaske. Diese Maske ist als ein farbiges Bild kodiert. Dabei lernt es die Korrelation zwischen dem Bild und seiner farbigen Repräsentation der 
 Segmente. Wenn es dann ein neues, unsegmentiertes Bild erhält, wendet es die aus den Beispielen gelernte Logik an, um eine entsprechende Segmentierungsmaske zu generieren. Dieser Mechanismus wird durch eine 
 \texttt{Masked Image Modeling}-Strategie während des Trainings unterstützt, bei der das Modell lernt, fehlende oder maskierte Teile eines Bildes basierend auf dem sichtbaren Kontext zu rekonstruieren. \cite{seggptPaper}
 
+\newpage
 \subsubsection{OWLv2}
 \autor{Felix Dirksen}
 
@@ -68,26 +69,26 @@ Segmente. Wenn es dann ein neues, unsegmentiertes Bild erhält, wendet es die au
 für die Bildverarbeitung und einem CLIP-basierten Text-Encoder. Als Input verarbeitet das Modell ein Bild und Text-Prompts und gibt als Output Bounding Boxen mit den entsprechenden Labels und Konfidenzwerten aus. 
 
 Im Unterschied zu \texttt{CLIPSeg} erfolgte das Training von \texttt{OWLv2} nicht nur auf von Menschen galabelten, sondern auch auf synthetischen Trainingsdaten. Dies wird mittels einer Self-Training-Methode 
-namens \texttt{OWL-ST} ungesetzt, die ein bereits trainiertes Lehrer-Detektor-Modell nutzt. 
+namens \texttt{OWL-ST} umgesetzt, die ein bereits trainiertes Lehrer-Detektor-Modell nutzt. 
 Dieses Lehrermodell erzeugt zunächst automatisch Bounding-Box-Annotationen, sogenannte Pseudo-Annotationen, auf einem riesigen Datensatz von Milliarden Bild-Text-Paaren aus dem Internet. 
-Anschließend wird das neue \texttt{OWLv2}-Modell auf diesen automatisch gelabelten Daten trainiert, was zu einer breiteren Generalisiert führt. \cite{owlv2Paper}
+Anschließend wird das neue \texttt{OWLv2}-Modell auf den automatisch gelabelten Daten trainiert, was zu einer breiteren Generalisierung führt. \cite{owlv2Paper}
 
 \subsubsection{SAM}
 \autor{Robin Bartels}
 
-Das Segment Anything Model (SAM) ist ein von Meta AI entwickeltes sogenanntes Foundation Model. Als Foundation Model soll es ein auf einer Ausreichend breiten Datenbasis
-vortrainiertes Modell sein,das als anpassbare Grundlage für spezialisierte nachgelagerten Aufgaben dienen kann. SAM wurde auf dem SA-1B Datensatz trainiert,
+Das Segment Anything Model (SAM) ist ein von Meta AI entwickeltes Foundation Model. Als Foundation Model soll es ein auf einer ausreichend breiten Datenbasis
+vortrainiertes Modell sein, das als anpassbare Grundlage für spezialisierte nachgelagerten Aufgaben dienen kann. SAM wurde auf dem SA-1B Datensatz trainiert,
 was ihm eine hohe Zero-Shot-Generalisierungsfähigkeit
 verleiht.
-SAM ermöglicht prompt-gesteuerte Segmentierung. Anstatt auf einen festen Satz von Objektklassen trainiert zu sein, kann das Modell interaktiv durch verschiedene Eingabe-Prompts dazu
+SAM ermöglicht Prompt-gesteuerte Segmentierung. Anstatt auf einen festen Satz von Objektklassen trainiert zu sein, kann das Modell interaktiv durch verschiedene Eingabe-Prompts dazu
 veranlasst werden, Objekte in einem Bild zu segmentieren. Diese Prompts können in Form von Punkten die entweder Hintergrund-Punkte oder Vordergrund-Punkte sind, Bounding Boxes oder 
-Masken in Form von Pixeln bereitgestellt werden. Basierend auf diesem Input generiert SAM Segmentierungsmasken. Diese zielt darauf ab es zu ermöglichen SAM in  Szenarien einzusetzen,
-für die keine spezifischen Trainingsdaten verfügbar sind. Es ist also eine zero-shot Klassifikation möglich.
+Masken in Form von Pixeln bereitgestellt werden. Basierend auf diesem Input generiert SAM Segmentierungsmasken. Diese zielen darauf ab, SAM in Szenarien einzusetzen,
+für die keine spezifischen Trainingsdaten verfügbar sind. Es ist also eine Zero-Shot Klassifikation möglich.
 Für die vorliegende Arbeit soll die Generalisierungsfähigkeit von SAM geprüft werden, um Messwerte in den zuvor beschriebenen Zeichnungen zu finden. Dieser Ansatz beinhaltet also kein
 eigenes Training und damit keinen Trainingsdatensatz.
-Es wird angenommen dass das verzichten auf Prompts keine Möglichkeit ist. Es wird nicht angenommen für diese Arbeit, dass SAM, was auf allgemeinen Bildern trainiert wurde, 
-Messwerte in CAD Zeichungen ohne Prompt segmentiert. Diese Art der Verwendung von SAM wurde nicht untersucht. SAM ist dazu designed Objekte zu segmentieren in Bildern. Objekt wäre auch ein 
-Bild das eingefügt wird in der Zeichnung oder Formen die gezeichnet sind. Diese Grundannahme führt zu der Entscheidung, dass ein Prompt gefunden werden muss. Hierbei gibt es die Möglichkeit
+Es wird angenommen, dass das Verzichten auf Prompts keine Möglichkeit ist. Es wird nicht angenommen, für diese Arbeit, dass SAM, was auf allgemeinen Bildern trainiert wurde, 
+Messwerte in CAD Zeichungen ohne Prompt segmentiert. Diese Art der Verwendung von SAM wurde nicht untersucht. SAM ist dazu entwickelt, Objekte in Bilder zu segmentieren. Ein Objekt wäre auch ein 
+Bild, das in der Zeichnung eingefügt wird oder Formen, die gezeichnet sind. Diese Grundannahme führt zu der Entscheidung, dass ein Prompt gefunden werden muss. Hierbei gibt es die Möglichkeit
 zunächst Boxen mit einem OCR-Modell zu erstellen und diese als Prompt an SAM weiterzugeben. Dies ist ein Vorgehen das hier evaluiert wird. Dafür wird das Florence2-OCR Modell getestet.
 \cite{samPaper}
 \cite{segmentAnything}
@@ -96,14 +97,14 @@ zunächst Boxen mit einem OCR-Modell zu erstellen und diese als Prompt an SAM we
 \subsubsection{Florence OCR}
 \autor{Robin Bartels}
 
-Es wird das Florence 2 von Microsoft vortrainierte foundation Modell, dass im Juni 2024 veröffentlicht wurde und für OCR verwendet werden kann. OCR als Optical Character Recognition
+Es wird das von Microsoft vortrainierte Foundation Modell \texttt{Florence 2}, das im Juni 2024 veröffentlicht wurde und für OCR verwendet werden kann. OCR als Optical Character Recognition
 ist der Vorgang der Erkennung von Zeichen wie zum Beispiel Buchstaben und Zahlen in Pixeldaten. Es kann also Text in verschiedenen Formen in Bildern gefunden werden.
-Das Modell kann Text ausgeben den es in Bildern erkannt hat. Es ist aber auch dafür entwickelt Bounding Boxes auszugeben an der Position, an der es diesen Text erkannt hat. 
+Das Modell kann Text ausgeben den es in Bildern erkannt hat. Es ist aber auch dafür entwickelt, Bounding Boxes auszugeben an der Position, an der es diesen Text erkannt hat. 
 
 Florence 2 wurde mit dem FLD-5B-Datensatz trainiert. Dieser Datensatz umfasst 126 Millionen Bilder und enthält 5,4 Milliarden Annotationen.
 Verwendet wurde die Variante Florence-2-base mit rund 0,23 Milliarden Parametern.
 
-Dieses Modell soll wie zuvor beschrieben für SAM zur generierung von Bounding Boxes als Prompt verwendet werden. Aber auch die Ausgaben ohne Verwendung von SAM sollen evaluiert werden.
+Dieses Modell soll wie zuvor beschrieben für SAM zur Generierung von Bounding Boxes als Prompt verwendet werden. Aber auch die Ausgaben ohne Verwendung von SAM sollen evaluiert werden.
 Es muss auch festgestellt werden können ob SAM die Ergebnisse von FlorenceOCR verbessern kann.
 \cite{florence2}
 \cite{florence2Microsoft}

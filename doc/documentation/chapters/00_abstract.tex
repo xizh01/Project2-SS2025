@@ -2,7 +2,7 @@
 \section*{Kurzfassung}
 \autor{Felix Dirksen}
 
-Diese Arbeit untersucht die Leistungsfähigkeit aktueller Vision Language Modelle (VLMs) zur Lokalisierung von 
+Diese Arbeit untersucht die Leistungsfähigkeit aktueller \ac{vlm} zur Lokalisierung von 
 Bemaßungselementen in technischen Zeichnungen. 
 Dazu werden die Modelle \texttt{CLIPSeg}, \texttt{OWLv2}, \texttt{SegGPT} sowie eine Kombination aus Segment Anything Model (\texttt{SAM}) und 
 \texttt{Florence-OCR}-basierten Ansätzen evaluiert. Der Fokus liegt auf der Fähigkeit der Modelle, die exakten räumlichen Positionen 
@@ -12,11 +12,11 @@ Bildtransformationstechniken und andererseits eine Strategie des Zerteilens der 
 mit anschließender aggregierter Vorhersage über alle Segmente. 
 
 Zur vergleichenden Analyse werden alle Modelle in einer identischen Testumgebung gemessen. Die Leistung wird anhand der 
-Metriken Precision, Recall, F1-Score und \ac{iou} quantifiziert, wobei ein IoU-Schwellenwert von 0,4 für 
+Metriken Precision, Recall, F1-Score und \ac{iou} quantifiziert, wobei ein \ac*{iou}-Schwellenwert von 0,4 für 
 die Klassifizierung als True Positive festgelegt wird. 
 
-Die Ergebnisse zeigen signifikante Leistungsunterschiede und eine starke Abhängigkeit von der angewandten Datenvorverarbeitung. 
+Die Ergebnisse zeigen signifikante Leistungsunterschiede und eine starke Abhängigkeit von der angewandten Bildvorverarbeitung. 
 Dabei erweist sich das \texttt{OWLv2}-Modell als überlegen. Es erzielt bereits auf den unbearbeiteten Rohbildern mit 
 einem \texttt{F1-Score} von 0,67, einem \texttt{Recall} von 0,72 und einer \texttt{Precision} von 0,64 die mit Abstand besten Ergebnisse aller getesteten 
-Konfigurationen. Zusammenfassend lässt sich feststellen, dass \texttt{OWLv2} das robusteste und leistungsstärkste Modell für die gestellte 
-Aufgabe ist, da es eine hohe Detektionsgenauigkeit ohne aufwendige Datenvorverarbeitung ermöglicht.
+Konfigurationen. Zusammenfassend lässt sich feststellen, dass \texttt{OWLv2} das leistungsstärkste Modell für die gestellte 
+Aufgabe ist, da es eine hohe Detektionsgenauigkeit ohne aufwendige Bildvorverarbeitung ermöglicht.

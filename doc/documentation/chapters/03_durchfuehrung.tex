@@ -6,14 +6,13 @@
 
 Für die quantitative Bewertung der \ac{vlm}-Leistung bei der Identifizierung von Bemaßungen war die Annotierung der technischen Zeichnung notwendig. Um die notwendige Ground 
 Truth für diesen Evaluationssatz zu erstellen, wurde LabelMe verwendet \cite{labelMe}. LabelMe ist ein Open-Source-Bildannotationswerkzeug, das von MIT entwickelt wurde. 
-Es bietet eine benutzerfreundliche grafische Oberfläche zum Annotieren von Bildern mit verschiedenen geometrischen Formen, einschließlich Polygonen, Rechtecken (Bounding Boxes), 
-Kreisen und Linien.
+Es bietet eine benutzerfreundliche grafische Oberfläche zum Annotieren von Bildern mit verschiedenen geometrischen Formen, einschließlich Polygonen, Rechtecken, Kreisen und Linien.
 
-Eine Bounding Box wurde um jede Bemaßungseinheit gesetzt, und diese wurde in einer Untermenge der technischen Zeichnungen generiert. Für 
+Eine Bounding-Box wurde um jede Bemaßungseinheit gesetzt, und diese wurde in einer Untermenge der technischen Zeichnungen generiert. Für 
 jede technische Zeichnung, die für den Evaluationssatz bestimmt war, wurde jede numerische Bemaßung, einschließlich der zugehörigen Einheit und aller verwandten Symbole 
-(z.B. Durchmesserzeichen, Toleranzindikatoren), sorgfältig in eine rechteckige Bounding Box eingeschlossen.
+(z. B. Durchmesserzeichen, Toleranzindikatoren), sorgfältig in eine rechteckige Bounding-Box eingeschlossen.
 
-Die Ausgabe von LabelMe ist typischerweise eine JSON-Datei für jedes annotierte Bild, die die Koordinaten der Bounding Boxes zusammen mit ihren entsprechenden Labels enthält. 
+Die Ausgabe von LabelMe ist typischerweise eine JSON-Datei für jedes annotierte Bild, die die Koordinaten der Bounding-Boxes zusammen mit ihren entsprechenden Labels enthält. 
 Diese strukturierten Daten dienten als definitive Ground Truth, mit der die Ausgabe der VLMs verglichen wurde, um deren Genauigkeit bei der Erkennung und Lokalisierung von 
 Bemaßungen zu bewerten.
 
@@ -24,24 +23,24 @@ Technische Zeichnungen stellen aufgrund ihrer Komplexität und der Menge an enth
 für die automatische Verarbeitung dar. Sie beinhalten oft eine Vielzahl weiterer Bezeichnungen, Anmerkungen oder für die Bemaßungserkennung irrelevante grafische Elemente. 
 Um diese Zeichnungen optimal für die nachfolgende Evaluierung der Modelle aufzubereiten und gleichzeitig die Effizienz der Verarbeitung zu steigern, werden umfassende 
 Bildvorverarbeitungsschritte angewendet. Diese gezielten Maßnahmen helfen nicht nur dabei, die relevanten Informationen zu isolieren, sondern tragen auch maßgeblich dazu bei, 
-die Laufzeiten der Modelle zu beschleunigen, indem unnötige Daten reduziert und die Bildqualität für die spezifische Aufgabe optimiert wird.
+die Vorhersagequälitat zu erhöhen. 
 
 Folgende Vorverarbeitungsschritte wurden angewendet und detailliert betrachtet:
 
 \begin{enumerate}
   \item Skalierung der Bilder (\texttt{image\_rescaling})
   \item Zerlegung der Bilder in kleinere Teilabschnitte (\texttt{image\_slicing})
-  \item Morphologische Transformation der Bilder(\texttt{image\_transformation})
+  \item Morphologische Transformation der Bilder (\texttt{image\_transformation})
   \item Entfernung der Ränder und Titelblöcke (\texttt{image\_normen})
-  \item Linienentfernung durch Hough Transformation (\texttt{image\_hough\_transformation})
+  \item Linienentfernung durch Hough-Transformation (\texttt{image\_hough\_transformation})
 \end{enumerate}
 
 
 \subsubsection{Skalierung}
 \autor{Angelique Schygulla}
 
-Technische Zeichnungen weisen üblicherweise eine sehr hohe Auflösung auf, während \ac*{vlm}'s mit einer festen Auflösung trainiert und getestet werden. Diese ist typischerweise niedriger 
-als die von technischen Zeichnungen, beispielsweise \texttt{352x352 pixels} für CLIPSeg und \texttt{224x224 pixels} für SAM. Um Unterschiede in der Laufzeit und der Leistung der 
+Technische Zeichnungen weisen üblicherweise eine sehr hohe Auflösung auf, während \ac*{vlm}s mit einer festen Auflösung trainiert und getestet werden. Diese ist typischerweise niedriger 
+als die von technischen Zeichnungen, beispielsweise \texttt{352x352} Pixel für  und \texttt{224x224} Pixel für SAM. Um Unterschiede in der Laufzeit und der Leistung der 
 Modelle bezüglich der Bemaßungserkennung feststellen zu können, wurden die Zeichnungen für die Identifizierung der Bemaßungen auf eine niedrigere Auflösung herunterskaliert, gefolgt 
 von der Bemaßungserkennung mittels des \ac{vlm}s.
 
@@ -97,21 +96,21 @@ Mit der angepassten Liniendicke und den definierten Zieldimensionen umfasste der
 mit proportionaler Höhe). Eine kritische Überlegung während dieses Prozesses ist die Interpolationsmethode, die von der Größenänderungsfunktion verwendet wird. Die Interpolation 
 bestimmt, wie Pixelwerte im neuen Bild basierend auf den Pixelwerten des Originalbildes berechnet werden \cite[S. 2]{Guerreiro2023SuperResolution}. Die Wahl der 
 Interpolationsmethode beeinflusst die visuelle Qualität des herunterskalierten Bildes erheblich, insbesondere hinsichtlich Schärfe, Detailerhaltung und der Einführung von 
-Artefakten. Um die am besten geeignete Methode für unsere technischen Zeichnungen zu identifizieren, wurden systematisch mehrere gängige OpenCV-Interpolationsalgorithmen getestet.
+Artefakten. Um die am besten geeignete Methode für die technischen Zeichnungen zu identifizieren, wurden systematisch mehrere gängige OpenCV-Interpolationsalgorithmen getestet. 
 
 Die untersuchten Interpolationsmethoden mit ihren allgemeinen Eigenschaften sind wie folgt \cite{opencvResize}\cite{opencvInterArea}:
 
 \begin{enumerate}
-  \item Nächste-Nachbar-Interpolation (\texttt{cv2.INTER\_NEAREST}): Dies ist die einfachste und schnellste Methode. Sie weist dem neuen Pixel den Wert des nächsten Pixels im Originalbild 
+  \item \textbf{Nächste-Nachbar-Interpolation} (\texttt{cv2.INTER\_NEAREST}): Dies ist die einfachste und schnellste Methode. Sie weist dem neuen Pixel den Wert des nächsten Pixels im Originalbild 
   zu.
-  \item Bilineare Interpolation (\texttt{cv2.INTER\_LINEAR}): Diese Methode berechnet den Wert für einen neuen Pixel, indem sie einen gewichteten Durchschnitt der vier nächsten Pixel im 
+  \item \textbf{Bilineare Interpolation} (\texttt{cv2.INTER\_LINEAR}): Diese Methode berechnet den Wert für einen neuen Pixel, indem sie einen gewichteten Durchschnitt der vier nächsten Pixel im 
   Originalbild bildet.
-  \item Bikubische Interpolation (\texttt{cv2.INTER\_CUBIC}): Diese Methode berechnet den Wert für einen neuen Pixel, indem sie einen gewichteten Durchschnitt der 16 nächsten Pixel im 
+  \item \textbf{Bikubische Interpolation} (\texttt{cv2.INTER\_CUBIC}): Diese Methode berechnet den Wert für einen neuen Pixel, indem sie einen gewichteten Durchschnitt der 16 nächsten Pixel im 
   Originalbild bildet.
-  \item Resampling mittels Pixel-Flächen-Beziehung (\texttt{cv2.INTER\_AREA}): Diese Methode ist besonders effektiv für die Bilddezimierung (Verkleinerung). Sie berechnet den Pixelwert, 
+  \item \textbf{Resampling} mittels Pixel-Flächen-Beziehung (\texttt{cv2.INTER\_AREA}): Diese Methode ist besonders effektiv für die Bilddezimierung (Verkleinerung). Sie berechnet den Pixelwert, 
   indem sie alle Pixel im Quellbild mittelt, die in den Bereich des Zielpixels fallen. Für die Verkleinerung liefert sie typischerweise die besten Ergebnisse, verhindert Aliasing 
   und erhält Kanten effektiv.
-  \item Lanczos-Interpolation über eine 8x8-Nachbarschaft (\texttt{cv2.INTER\_LANCZOS4}): Dies ist eine komplexere und rechenintensivere Methode, die eine Sinc-Funktion (mathematisch 
+  \item \textbf{Lanczos-Interpolation} über eine 8x8-Nachbarschaft (\texttt{cv2.INTER\_LANCZOS4}): Dies ist eine komplexere und rechenintensivere Methode, die eine Sinc-Funktion (mathematisch 
   abgeleitet vom idealen Tiefpassfilter) verwendet, um einen gewichteten Durchschnitt über eine größere Pixelnachbarschaft (typischerweise 8x8) durchzuführen.
   \item \texttt{cv2.INTER\_LINEAR\_EXACT}: Diese Methode ähnelt \texttt{INTER\_LINEAR}, bietet jedoch eine exakte Ganzzahl-Pixel-Zuordnung, was für spezifische Anwendungen, die eine 
   präzise Pixelausrichtung erfordern, vorteilhaft sein kann, insbesondere in Szenarien, die mehrere Größenänderungsoperationen umfassen.
@@ -142,9 +141,9 @@ lag der Fokus im zweiten Schritt auf der Verbesserung der Segmentierungsgenauigk
 Technische Zeichnungen sind oftmals sehr groß und enthalten feine Bemaßungselemente, die bei einer globalen Betrachtung leicht übersehen werden.
 Um die Modelle gezielter auf kleinere Bildbereiche anzuwenden, wurde daher ein Verfahren zur Aufteilung der Zeichnungen in kleinere Teilbilder entwickelt.
 
-Die Idee besteht darin, das große Bild in eine Rasterstruktur (engl. grid) zu zerlegen. Dadurch können auch kleinste Bemaßungen,
+Die Idee besteht darin, das große Bild in eine Rasterstruktur (\texttt{engl. grid}) zu zerlegen. Dadurch können auch kleinste Bemaßungen,
 die in einem globalen Modellkontext untergehen würden, lokal fokussiert und besser erkannt werden. Zur Umsetzung dieser Strategie
- wurde eine Funktion img\_to\_grid implementiert, die ein gegebenes Bild in eine definierte Anzahl an Zeilen (rows) und Spalten (cols) unterteilt.
+ wurde eine Funktion \texttt{img\_to\_grid()} implementiert, die ein gegebenes Bild in eine definierte Anzahl an Zeilen (\texttt{rows}) und Spalten (\texttt{cols}) unterteilt.
 Dabei wird das Bild intern in zusammenhängende Pixelbereiche gesplittet:
 
 \begin{verbatim}
@@ -177,6 +176,7 @@ Um die resultierenden Gridausschnitte visuell zu überprüfen, wurde eine ergän
   \label{fig:gridcompare}
 \end{figure}
 
+\newpage
 Ein entscheidender Aspekt dieser Vorgehensweise ist die Vermeidung zufällig ungünstiger Schnitte. Da die Bemaßungen in technischen Zeichnungen nicht regelmäßig verteilt sind,
 kann es vorkommen, dass ein Rasterausschnitt exakt über eine Bemaßung hinwegschneidet. In einem solchen Fall wäre die Segmentierung durch das Modell unter Umständen erschwert.
 Um diesem Problem vorzubeugen, wurde ein probabilistischer Ansatz gewählt: Für jedes Bild werden mehrere zufällige Kombinationen von Zeilen- und Spaltenrastergrößen erzeugt,
@@ -202,7 +202,7 @@ Durch diese zufällige Variabilität wird die Wahrscheinlichkeit signifikant red
 Gleichzeitig erhöht sich die Chance, dass zumindest ein Slice einen vollständigen und gut segmentierbaren Ausschnitt der relevanten Zeichnung enthält.
 
 Um die Übersichtlichkeit der Zerlegung zusätzlich zu verbessern, wurden alle Kacheln, die nach dem Zuschneiden ausschließlich eine einfarbige Fläche enthalten
-also z.B. vollständig weiß sind, visuell invertiert bzw. geschwärzt. Dadurch entsteht ein binäres Kachelmuster, bei dem nur Bildausschnitte mit relevanter 
+also z. B. vollständig weiß sind, visuell invertiert bzw. geschwärzt. Dadurch entsteht ein binäres Kachelmuster, bei dem nur Bildausschnitte mit relevanter 
 Zeicheninformation sichtbar bleiben. Dieses Verfahren erleichtert die Analyse: Man erkennt auf einen Blick, welche Kacheln keine Informationen enthalten und 
 wo sich gegebenenfalls kleinere, fragmentierte Bemaßungselemente am Rand zweier Kacheln befinden. Abbildung~\ref{fig:gridcompare} zeigt ein Beispiel mit Originalskizze
 und der daraus erzeugten binären Gitterdarstellung.
@@ -219,10 +219,10 @@ und werden insbesondere zur Strukturverstärkung oder -unterdrückung verwendet.
 
 
 \begin{itemize}
-  \item \texttt{Opening}: Erosion \textrightarrow Dilation\\
+  \item \texttt{Opening}: Erosion \textrightarrow \, Dilation\\
   Entfernt kleine helle Strukturen, ohne größere zu zerstören \-– nützlich zur Unterdrückung von dünnen Linien oder kleinen Artefakten.
-  \item \texttt{Closing}: Dilation \textrightarrow Erosion\\
-  Schließt kleine Lücken innerhalb von Objekten \-– z.B. nützlich, um unterbrochene Linien zu verbinden.
+  \item \texttt{Closing}: Dilation \textrightarrow \, Erosion\\
+  Schließt kleine Lücken innerhalb von Objekten \-– z. B. nützlich, um unterbrochene Linien zu verbinden.
 \end{itemize}
 
 Für diese Anwendung wurde das Opening gewählt, da es die Fähigkeit besitzt, gezielt lange Linien zu unterdrücken, während kleinere Strukturen wie Maßzahlen erhalten bleiben.
@@ -287,10 +287,21 @@ rotated_image = rotate_image(resulting_image, -15)
 resulting_image = apply_transformation(rotated_image)
 
 rotated_image = rotate_image(resulting_image, 60)
+
+rotated_image = rotate_image(cropped_image, 15)
+resulting_image = apply_transformation(rotated_image)
+
+rotated_image = rotate_image(resulting_image, 30)
+resulting_image = apply_transformation(rotated_image)
+    
+rotated_image = rotate_image(resulting_image, 15)
+resulting_image = apply_transformation(rotated_image) 
+    
+rotated_image = rotate_image(resulting_image, -60)
 final_image = center_crop_to_original(rotated_image, original_shape)
 \end{verbatim}
 
-Die Funktion center\_crop\_to\_original() stellt dabei sicher, dass das am Ende entstandene Bild wieder die Originalgröße besitzt und somit mit den vorherigen Bearbeitungsschrittenkonsistent weiterverwendet werden kann.
+Die Funktion \texttt{center\_crop\_to\_original()} stellt dabei sicher, dass das am Ende entstandene Bild wieder die Originalgröße besitzt und somit mit den vorherigen Bearbeitungsschrittenkonsistent weiterverwendet werden kann.
 
 Im Ergebnis dieser Schritte wurde eine deutliche Reduktion der ursprünglichen Linienstrukturen erzielt. Abbildung~\ref{fig:morphcompare} zeigt exemplarisch den Vergleich 
 zwischen einer originalen technischen Skizze und der daraus resultierenden, transformierten Version. Besonders gut erkennbar ist,
@@ -341,16 +352,16 @@ Die Entfernung dieser Ränder basiert auf der Umrechnung von metrischen Maßen i
 der Auflösung der gescannten Zeichnung:
 
 \begin{itemize}
-  \item Linker Rand (ca. 20mm): Dies entspricht ca. \texttt{236,2204724px}.
-  \item Andere Ränder (ca. 10mm): Dies entspricht ca. \texttt{118,1102362px}.
+  \item Linker Rand (ca. 20mm): Dies entspricht ca. \texttt{236,22px}.
+  \item Andere Ränder (ca. 10mm): Dies entspricht ca. \texttt{118,11px}.
 \end{itemize}
 
-Diese Berechnung ergibt sich aus der angenommenen Zeichnungsauflösung von 4961x3508 Pixeln bei 300dpi, wobei \texttt{1px 0,084666667mm} und somit \texttt{1mm 11,81102362px} entspricht. 
+Diese Berechnung ergibt sich aus der angenommenen Zeichnungsauflösung von 4961x3508 Pixeln bei 300dpi, wobei \texttt{1px 0,08mm} und somit \texttt{1mm 11,81px} entspricht. 
 Basierend auf diesen präzisen Berechnungen und Normdefinitionen werden die identifizierten Randbereiche in der digitalen Darstellung auf Weiß gesetzt oder zugeschnitten, um sie 
 effektiv zu entfernen.
 
 Titelblöcke werden nach der Norm \ac{din} \ac{en} \ac{iso} 7200 (2005-05) definiert. Diese Norm legt die Struktur und Abmessungen des Schriftfeldes fest, das wesentliche 
-Informationen zur Zeichnung enthält (z.B. Zeichnungsnummer, Titel, Ersteller, Maßstab). Hier wird festgelegt, dass die Breite des Schriftfeldes 180mm beträgt, während die Höhen der 
+Informationen zur Zeichnung enthält (z. B. Zeichnungsnummer, Titel, Ersteller, Maßstab). Hier wird festgelegt, dass die Breite des Schriftfeldes 180mm beträgt, während die Höhen der 
 verschiedenen Datenfelder zwischen 9mm und 27mm betragen. Somit beträgt die Mindesthöhe des gesamten Schriftfeldes 36mm. Typischerweise befindet sich dieser Titelblock unten rechts 
 auf der Zeichnung.
 
@@ -358,8 +369,8 @@ Die Umrechnung von metrischen Maßen in Pixelwerte erfolgt hier ähnlich wie fü
 ermittelt:
 
 \begin{itemize}
-  \item Breite (180mm): Dies entspricht ca. \texttt{2244,094488px} (dieser Wert beinhaltet auch den rechten Rand, da der Titelblock bis zum Rand reicht).
-  \item Höhe (min. 36mm): Dies entspricht ca. \texttt{543,3070865px} (dieser Wert beinhaltet auch den unteren Rand, da der Titelblock bis zum Rand reicht).
+  \item Breite (180mm): Dies entspricht ca. \texttt{2244,10px} (dieser Wert beinhaltet auch den rechten Rand, da der Titelblock bis zum Rand reicht).
+  \item Höhe (min. 36mm): Dies entspricht ca. \texttt{543,31px} (dieser Wert beinhaltet auch den unteren Rand, da der Titelblock bis zum Rand reicht).
 \end{itemize}
 
 Durch die präzise Identifizierung dieser Pixelbereiche basierend auf den Normvorgaben kann der Titelblock automatisiert erkannt und entfernt werden, indem der entsprechende Bereich 
@@ -388,11 +399,10 @@ Entfernung dieser Bereiche präsentiert. Dieser Vergleich illustriert, wie die r
   \label{fig:normcompare}
 \end{figure}
 
-\subsubsection{Hough Transformation}
+\subsubsection{Hough-Transformation}
 \autor{Angelique Schygulla}
 
-Der nächste Bildvorverarbeitungsschritt war die Bemaßungsanmerkungen innerhalb der technischen Zeichnungen zu isolieren. Dies wurde durch die Nutzung der 
-Hough Transformation erreicht, einer leistungsstarken Merkmalsextraktionstechnik in der Bildverarbeitung zur Erkennung von Formen wie Linien, Kreisen und anderen parametrisch 
+Der nächste Bildvorverarbeitungsschritt war die Bemaßungsanmerkungen innerhalb der technischen Zeichnungen zu isolieren. Dies wurde durch die Nutzung der Hough-Transfor- mation erreicht, einer leistungsstarken Merkmalsextraktionstechnik in der Bildverarbeitung zur Erkennung von Formen wie Linien, Kreisen und anderen parametrisch 
 definierten Kurven \cite{Bässmann1991}. Das zugrunde liegende Prinzip besteht darin, Bildpunkte in einen Parameterraum (Hough-Raum) abzubilden, wo Formen als Schnittpunkte oder 
 Peaks dargestellt werden. Durch die Erkennung dieser Peaks können die entsprechenden Formen im Bild identifiziert werden.
 
@@ -408,8 +418,8 @@ störende Kantenpunkte zu unterdrücken, die sonst zu falsch-positiven Ergebniss
 eingesetzt. Der Canny-Algorithmus ist ein mehrstufiger Kantenerkennungsoperator, der für seine Fähigkeit bekannt ist, eine Vielzahl von Kanten in Bildern zu erkennen, während er 
 Rauschen unterdrückt und falsch-positive Ergebnisse minimiert.
 
-Für die Erkennung von Linien innerhalb der technischen Zeichnungen wurde die Probabilistische Hough Linientransformation (\texttt{cv2.HoughLinesP}) verwendet. Diese Variante der 
-Hough Transformation ist im Allgemeinen effizienter als die Standard-Hough Transformation (\texttt{cv2.HoughLines}) zur Erkennung von Liniensegmenten, da sie nur eine Teilmenge von 
+Für die Erkennung von Linien innerhalb der technischen Zeichnungen wurde die Probabilistische Hough-Linientransformation (\texttt{cv2.HoughLinesP}) verwendet. Diese Variante der 
+Hough-Transformation ist im Allgemeinen effizienter als die Standard-Hough-Transformation (\texttt{cv2.HoughLines}) zur Erkennung von Liniensegmenten, da sie nur eine Teilmenge von 
 Punkten berücksichtigt und die Endpunkte der erkannten Linien direkt zurückgibt, anstatt deren Parameter (rho, theta). Dies ist besonders vorteilhaft für technische Zeichnungen, 
 wo Linien typischerweise endliche Segmente sind.
 
@@ -423,7 +433,7 @@ Die Parameter für \texttt{cv2.HoughLinesP} wurden sorgfältig ausgewählt, um d
   \item maxLineGap = 10: Der maximal zulässige Abstand zwischen Punkten auf derselben Linie, um sie zu verbinden.
 \end{itemize}
 
-Die erkannten Linien wurden dann auf eine Kopie des Bildes, img\_with\_lines, gezeichnet, mit einer prominenten roten Farbe und einer Dicke von 5 Pixeln, um die erkannten 
+Die erkannten Linien wurden dann auf eine Kopie des Bildes, \texttt{img\_with\_lines}, gezeichnet, mit einer prominenten roten Farbe und einer Dicke von 5 Pixeln, um die erkannten 
 Segmente zu visualisieren.
 
 \begin{figure}[H]
@@ -438,15 +448,15 @@ Segmente zu visualisieren.
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
     \includegraphics[width=0.9\linewidth]{img/hough_lines.png}
-    \caption{Linien, die mittels der Hough Transformation erkannt wurden}
+    \caption{Linien, die mittels der Hough-Transformation erkannt wurden}
   \end{subfigure}
 
   \caption{Vergleich zwischen der ursprünglichen und der verarbeiteten Skizze}
   \label{fig:houghLinesCompare}
 \end{figure}
 
-Um kreisförmige Elemente, wie sie häufig mit Radien oder Bohrspezifikationen in technischen Zeichnungen verbunden sind, zu identifizieren, wurde die Hough Kreistransformation 
-(\texttt{cv2.HoughCircles}) eingesetzt. Diese Funktion verwendet die Hough-Gradienten-Methode (\texttt{cv2.HOUGH\_GRADIENT}), eine optimierte Version der Hough Transformation 
+Um kreisförmige Elemente, wie sie häufig mit Radien oder Bohrspezifikationen in technischen Zeichnungen verbunden sind, zu identifizieren, wurde die Hough-Kreistransformation 
+(\texttt{cv2.HoughCircles}) eingesetzt. Diese Funktion verwendet die Hough-Gradienten-Methode (\texttt{cv2.HOUGH\_GRADIENT}), eine optimierte Version der Hough-Transformation 
 für Kreise, die die Bildgradienteninformationen nutzt, um potenzielle Kreismittelpunkte effizienter zu finden.
 
 Die Parameter für cv2.HoughCircles wurden wie folgt festgelegt:
@@ -462,8 +472,7 @@ Die Parameter für cv2.HoughCircles wurden wie folgt festgelegt:
 \end{itemize}
 
 Nach der Erkennung wurden die Kreisparameter (Kreismittelpunkt-Koordinaten (x, y) und Radius r) extrahiert, auf ganze Zahlen gerundet und dann aufgezeichnet, wobei die 
-Kreisumrisse rot und ihre Mittelpunkte mit einem weißen Punkt markiert wurden. Zuletzt wurden alle erkannten Linien auf weiß gesetzt, um diese aus der technischen Zeichnung 
-zu entfernen.
+Kreisumrisse rot markiert wurden. Zuletzt wurden alle erkannten Linien auf weiß gesetzt, um diese aus der technischen Zeichnung zu entfernen.
 
 \begin{figure}[H]
   \centering
@@ -471,7 +480,7 @@ zu entfernen.
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
     \includegraphics[width=\linewidth]{img/hough_circles.png}
-    \caption{Kreise, die mittels der Hough Transformation erkannt wurden}
+    \caption{Kreise, die mittels der Hough-Transformation erkannt wurden}
   \end{subfigure}
   \hspace{0.02\textwidth}
   \begin{subfigure}[t]{0.48\textwidth}
@@ -480,10 +489,11 @@ zu entfernen.
     \caption{Zeichnung mit extrahierten Linien}
   \end{subfigure}
 
-  \caption{Angewendete Hough Transformation auf dem Testbild}
+  \caption{Angewendete Hough-Transformation auf dem Testbild}
   \label{fig:houghResult}
 \end{figure}
 
+\newpage
 \subsection{Modelltests}
 \autor{Felix Dirksen}
 
@@ -498,7 +508,7 @@ Das \texttt{CLIPSeg}-Modell nimmt als Input einen Bild-Tensor sowie einen oder m
 Segmentierungsmaske in Form eines Graustufenbildes, bei dem die Intensität der Pixel die semantische Ähnlichkeit zum Prompt widerspiegelt. Diese Maske wird
 zur Überführung zu Bounding-Boxen per Schwellwert in eine Binärmaske umgewandelt. Dabei ist aufgrund der in den Tests durchgehend niedrigen 
 Wahrscheinlichkeitswerten auf der von \texttt{CLIPSeg} zurückgegebenen Maske auch ein niedriger Schwellwert von 0,2 sinnvoll, da sonst zu wenige Bereiche erkannt werden.
-Anhand der Binärmaske werden per \texttt{OpenCV} \texttt{findContours}-Funktion die zusammenhängenden Bereiche zu Bounding-Boxen umgewandelt.
+Anhand der Binärmaske werden per \texttt{OpenCV} \texttt{findContours()}-Funktion die zusammenhängenden Bereiche zu Bounding-Boxen umgewandelt.
 
 \begin{figure}[H]
   \begin{minipage}{0.30\textwidth}
@@ -512,7 +522,7 @@ Anhand der Binärmaske werden per \texttt{OpenCV} \texttt{findContours}-Funktion
   \begin{minipage}{0.30\textwidth}
     \includegraphics[width=\linewidth,clip]{img/clipseg\_bboxes}
   \end{minipage}
-  \caption{\texttt{CLIPSeg} Von der Segmentierungsmaske zur Binärmaske zu Bounding-Boxen}
+  \caption{\texttt{CLIPSeg} - von der Segmentierungsmaske zur Binärmaske zu Bounding-Boxen}
 \end{figure}
 
 \subsubsection{SegGPT}
@@ -547,8 +557,10 @@ Promptkombination \texttt{number with a sign} und \texttt{dimension number} als 
 Messungen verwendet.
 
 \begin{figure}[H]
-  \includegraphics[width=\linewidth,clip]{img/owlv2\_example}
-  \caption{\texttt{OWLv2} Beispiel Vorhersage ohne Nachbereitung der Bounding-Boxen}
+  \begin{minipage}{0.75\textwidth}
+    \includegraphics[width=\linewidth,clip]{img/owlv2\_example}
+    \caption{\texttt{OWLv2} Beispiel Vorhersage ohne Nachbereitung der Bounding-Boxen}
+  \end{minipage}
 \end{figure}
 
 Da die Ausgabe des Modells bereits Bounding-Boxen enthält, ist keine Konvertierung der Ausgabe nötig.
