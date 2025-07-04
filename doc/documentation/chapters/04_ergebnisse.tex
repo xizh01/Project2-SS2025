@@ -149,9 +149,9 @@ leistungsstärkste und genaues Modell im durchgeführten Vergleich.
 
 \begin{figure}[H]
   \begin{minipage}{0.48\textwidth}
-    Die Grafik zeigt die Ergebnisse der Predictions auf verschiedenen Bildern.iou prec recal f1. In rot sieht man den \ac{iou}-Score in Blau die Precision,
-    in Violet den Recall und in grau den F1-Score.
-    Man erkennt dass der Recall bei jeder Form der Vorverarbeitung im Schnitt am höchsten ist. Die Precision ist fast immer niedriger als der Recall. 
+    Man erkennt in der Abbildung, dass der Recall bei jeder Form der Vorverarbeitung im Schnitt am höchsten ist. Die Precision ist immer niedriger als der Recall.
+    Die Vorverarbeitung sliced (mit und ohne Transformation) hebt sich heraus durch einen im Schnitt rund doppelt so hohen \ac{iou} und einen rund 80\% erhöhten Recall.
+    Der durchschnittlich höchste \ac{iou}-Score und F1-Score wird bei den nur sliced Bildern erreicht ohne Transformation.
   \end{minipage}
   \hspace{0.02\textwidth}
   \begin{minipage}{0.5\textwidth}
@@ -160,9 +160,9 @@ leistungsstärkste und genaues Modell im durchgeführten Vergleich.
   \end{minipage}
 \end{figure}
 
-Der durchschnittlich höchste \ac{iou} Score und F1-Score wird bei den nur sliceed Bildern erreicht ohne Transformation.
+
 Bei der Eingabe von nicht vorverarbeiteten Bildern wird in 3 Bildern sogar ein Score von 0 in allen Kategorien erzielt.
-Ein höherer Recall bei niedriger kann ein Hinweis auf ein zu sensitives System sein. Dies war zu erwarten bei Verwendung von \ac{ocr} alleine, da viele Zeichen in den Bildern nicht erkannt werden sollen.
+Ein höherer Recall bei niedriger Precision kann ein Hinweis auf ein zu sensitives System sein. Dies war zu erwarten bei Verwendung von \ac{ocr} alleine, da viele Zeichen in den Bildern nicht erkannt werden sollen.
 Diese sind dann also immer False-Positives, was sich in der niedrigeren Precision zeigt. Der höhere Recall ist zentrale Bedingunge für eine sinnvolle weiterverwendung, da erst alles an Zeichen gefunden werden soll und
 später selektiert werden soll. Der Recall beträgt in der Erfolgreichsten Vorverarbeitung jedoch nur 0.75. Es werden 25\% der Maßangaben nicht gefunden bzw. so ungenau
 abgedeckt, dass der \ac{iou}-Schwellwert unterschritten wurde.
