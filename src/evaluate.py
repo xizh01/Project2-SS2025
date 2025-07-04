@@ -35,6 +35,22 @@ def plot_mean_times(time_results: dict[str, dict[str, float]], name: str = "") -
     plt.show()
 
 
+def plot_model_scores(model_results: dict[str, NDArray], best_measurements: dict[str, str]) -> None:
+    """Creates a sorted bar plot of the f1 scores"""
+
+    model_names, scores = zip(*sorted(model_results.items(), key=lambda kv: kv[1][3]))
+    model_names = list(map(lambda name: f"{name}\n {best_measurements[name]}", model_names))
+    f1_scores = list(map(lambda r: r[3], scores))
+
+    # Plot
+    plt.bar(model_names, f1_scores)
+    plt.ylabel("f1 score")
+    plt.title("Models F1 scores")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    plt.show()
+
+
 def calc_mean_scores(eval_scores: dict[str, dict[str, NDArray]]) -> dict[str, NDArray]:
     """Creates numpy array with mean - iou_score, precision, recall, f1_score, support"""
     mean_scores: dict[str, NDArray] = {}

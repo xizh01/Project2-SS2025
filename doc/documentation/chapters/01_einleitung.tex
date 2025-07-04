@@ -53,7 +53,7 @@ hinzu gegeben werden. \cite{clipSegPaper}
 \subsubsection{SegGPT}
 \autor{Felix Dirksen}
 
-Das Kernprinzip von SegGPT ist das In-Context-Learning. Anstatt spezifische textuelle Anweisungen oder Klassendefinitionen für die Segmentierung zu verwenden, lernt das Modell die auszuführende Aufgabe 
+Das Kernprinzip von \texttt{SegGPT} ist das In-Context-Learning. Anstatt spezifische textuelle Anweisungen oder Klassendefinitionen für die Segmentierung zu verwenden, lernt das Modell die auszuführende Aufgabe 
 anhand von visuellen Beispielen, die im Kontext der Eingabe bereitgestellt werden. Das Modell kann räumliche Beziehungen und Merkmale über das gesamte Bild hinweg erfassen. 
 
 Die Funktionsweise besteht darin, dass alle Segmentierungsaufgaben als ein \texttt{Image-to-Image} -Problem formuliert werden. Das Modell erhält ein oder mehrere Beispielpaare, bestehend aus einem Bild und der dazugehörigen 
@@ -72,6 +72,10 @@ Im Unterschied zu \texttt{CLIPSeg} erfolgte das Training von \texttt{OWLv2} nich
 namens \texttt{OWL-ST} umgesetzt, die ein bereits trainiertes Lehrer-Detektor-Modell nutzt. 
 Dieses Lehrermodell erzeugt zunächst automatisch Bounding-Box-Annotationen, sogenannte Pseudo-Annotationen, auf einem riesigen Datensatz von Milliarden Bild-Text-Paaren aus dem Internet. 
 Anschließend wird das neue \texttt{OWLv2}-Modell auf den automatisch gelabelten Daten trainiert, was zu einer breiteren Generalisierung führt. \cite{owlv2Paper}
+
+In der im Projekt benutzten Version \texttt{Google/owlv2-base-patch16} wurde das Modell auf Bildern mit variabler
+Auflösung trainiert, die jedoch auf eine Auflösung von 960x960 skaliert werden. Um alle Bilder in ein quadratisches
+Format zu bekommen, werden per \texttt{OWLv2ImageProcessor} durch das Seitenverhältnis fehlende Pixel mit schwarzen Pixeln (0) aufgefüllt. \cite{HuggingFaceOwlv2}
 
 \subsubsection{SAM}
 \autor{Robin Bartels}

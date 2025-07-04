@@ -143,10 +143,9 @@ leistungsstärkste und genaues Modell im durchgeführten Vergleich.
   \caption{Beispiel \texttt{OWLv2} Vorhersage \texttt{raw} übertrifft \texttt{transformed}}
 \end{figure}
 
-
+\newpage
 \subsubsection{Florence OCR}
 \autor{Robin Bartels}
-
 
 \begin{figure}[H]
   \begin{minipage}{0.48\textwidth}
@@ -172,11 +171,9 @@ Auf den gesliceten Bildern wurden die besten Ergebnisse erzielt. Die Transformat
 Verbesserung des F1 Scores erzielen. Der \ac{iou} war aber sehr ähnlich und es gab Bilder, bei denen diese nach Verwendung der Transformationsschritte besser war.
 Alleine die Transformation anzuwenden, zeigt keine signifikante Verbesserung im Vergleich zur Prediction auf den Rohdaten.
 
-
-
+\newpage
 \subsubsection{SAM}
 \autor{Robin Bartels}
-
 
 Es wird zunächst \texttt{SAM} mit der Eingabe der Punkte als Prompt aus der Ground Truth untersucht.
 Dies führt jedoch auf erneut zunächst 5 getesteten Bildern zu teils nicht sinnvoll nachvollziehbaren Masken.
@@ -205,9 +202,23 @@ auf einer weißen Fläche Lagen. Hier hat \texttt{SAM} zum Teil eine leere Maske
 könnte aufgrund dieses Erfolges weitere Fortschritte bringen. \texttt{SAM} liefert auch einen Konfidenzwert. Es wäre denkbar, dass hier ein Schwellwert festgelegt werden könnte. Wenn das
 Modell keine Maske mit einer ausreichend hohen Konfidenz erzeugt, könnte die Ausgabe verworfen werden als in der Nachbearbeitung.
 
+\newpage
+\subsection{Gesamtvergleich der Modelle}
+\autor{Felix Dirksen}
 
+Zum Gesamtvergleich wird von jedem Modell das beste Ergebnis der Messungen miteinander verglichen. Dazu wird der F1-Score als Metrik herangezogen, da dieser durch das harmonische Mittel aus Präzision und Recall einen guten Gesamteindruck der Leistung der Modelle gibt. Folgende Messungen haben sich pro Modell als am besten herausgestellt:
 
-
+\begin{enumerate}
+  \item \texttt{CLIPSeg} Transformed \& Sliced
+  \item \texttt{SegGPT} Sliced
+  \item \texttt{SAMandOCR} Transformed
+  \item \texttt{FlorenceOCR} Sliced
+  \item \texttt{OWLv2} Raw
+\end{enumerate}
+\begin{figure}[H]
+  \includegraphics[width=\linewidth,clip]{img/model_scores}
+  \caption{Gesamtvergleich der Modelle per F1-Score}
+\end{figure}
 
 
 
