@@ -147,24 +147,67 @@ leistungsstärkste und genaues Modell im durchgeführten Vergleich.
 \subsubsection{Florence OCR}
 \autor{Robin Bartels}
 
-Die Grafik zeigt die Ergebnisse der Predictions auf verschiedenen Bildern.iou prec recal f1. In rot sieht man den IOU Score in Blau die Precision,
-in Violet den Recall und in grau den F1-Score.
-Man erkennt dass der Recall bei jeder Form der Vorverarbeitung im Schnitt am höchsten ist. Die Precision ist fast immer niedriger als der Recall. 
-Der durchschnittlich höchste IoU SCore und F1-Score wird bei den nur sliceed Bildern erreicht ohne Transformation.
-Bei der Eingabe von nicht vorverarbeiteten Bildern wird in 3 Bildern sogar ein Score von 0 in allen Kategorien erzielt.
 
-Ein höherer Recall kann ein Hinweis auf ein zu sensitives System sein.
-Das Slicen hat in den Bildern welche zuvor 0 Punkte erzielten zu 0.3 bzw. 0.4 F1-Score geführt. Der IoU ist hier 0.2 und 0.3.
+\begin{figure}[H]
+  \begin{minipage}{0.48\textwidth}
+    Die Grafik zeigt die Ergebnisse der Predictions auf verschiedenen Bildern.iou prec recal f1. In rot sieht man den \ac{iou}-Score in Blau die Precision,
+    in Violet den Recall und in grau den F1-Score.
+    Man erkennt dass der Recall bei jeder Form der Vorverarbeitung im Schnitt am höchsten ist. Die Precision ist fast immer niedriger als der Recall. 
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.5\textwidth}
+    \includegraphics[width=\linewidth]{img/ocrRes.png}
+    \caption{Ergebnisse Florence OCR}
+  \end{minipage}
+\end{figure}
+
+Der durchschnittlich höchste \ac{iou} Score und F1-Score wird bei den nur sliceed Bildern erreicht ohne Transformation.
+Bei der Eingabe von nicht vorverarbeiteten Bildern wird in 3 Bildern sogar ein Score von 0 in allen Kategorien erzielt.
+Ein höherer Recall bei niedriger kann ein Hinweis auf ein zu sensitives System sein. Dies war zu erwarten bei Verwendung von \ac{ocr} alleine, da viele Zeichen in den Bildern nicht erkannt werden sollen.
+Diese sind dann also immer False-Positives, was sich in der niedrigeren Precision zeigt. Der höhere Recall ist zentrale Bedingunge für eine sinnvolle weiterverwendung, da erst alles an Zeichen gefunden werden soll und
+später selektiert werden soll. Der Recall beträgt in der Erfolgreichsten Vorverarbeitung jedoch nur 0.75. Es werden 25\% der Maßangaben nicht gefunden bzw. so ungenau
+abgedeckt, dass der \ac{iou}-Schwellwert unterschritten wurde.
+Das Slicen hat in den Bildern, welche zuvor 0 Punkte erzielten, zu 0.3 bzw. 0.4 F1-Score geführt. Der \ac{iou} ist hier 0.2 und 0.3.
 Auf den gesliceten Bildern wurden die besten Ergebnisse erzielt. Die Transformationsschritte zusätzlich zu dem Slicing konnten im Schnitt keine  
-Verbesserung des F1 Scores erzielen. Der IoU war aber sehr ähnlich und es gab Bilder bei denen dieser bei nach Verwendung der Transformationsschritte besser war. 
-Alleine die Transformation anzuwenden zeigt keine signifikante Verbesserung im Vergleich zur Prediction auf den Rohdaten.
+Verbesserung des F1 Scores erzielen. Der \ac{iou} war aber sehr ähnlich und es gab Bilder, bei denen diese nach Verwendung der Transformationsschritte besser war.
+Alleine die Transformation anzuwenden, zeigt keine signifikante Verbesserung im Vergleich zur Prediction auf den Rohdaten.
+
 
 
 \subsubsection{SAM}
 \autor{Robin Bartels}
 
-Bei SAM ist wie bei der alleinigen Verwendung von Florence OCR der Recall in bei jeder Art der Vorverarbeitung im Schnitt am Höchsten. 
-SAM zusätzlich zu OCR erzielt im Schnitt niedrigere Ergebnisse bei dem Slicing als Vorverabreitung. Auffällig ist hier das der IoU Score im Schnitt bei der Verwendung 
-der Transformationen und des Slicing zusammen besser ist als nur bei der reinen Verwendung von Slicings. Dies ist anders als bei der Verwendung von Florence OCR alleine.
-SAM verbesserte die Ergebnisse im Vergleich zu Florence OCR bei der Verwendung von rohen und nur transformierten Bildern.
-Im Schnitt konnte SAM nicht das Ergebnis von einer reinen Verwendung von OCR verbessern. Die Verwendung von Florence OCR auf sliced Bildern lieferte das beste Ergebnis.
+
+Es wird zunächst \texttt{SAM} mit der Eingabe der Punkte als Prompt aus der Ground Truth untersucht.
+Dies führt jedoch auf erneut zunächst 5 getesteten Bildern zu teils nicht sinnvoll nachvollziehbaren Masken.
+Das Modell hat hierbei Probleme, Zeichenketten als solche zu erkennen. Bei einer Zahl aus mehreren Ziffern kam es zum Beispiel vor,
+dass nur eine Ziffer markiert wurde. In 3 von 5 Bildern kam es jedoch auch zu Masken, die einen Bereich um das Objekt und auch freie Fläche markierten.
+In diesem Vorgehen wird als Möglichkeit gesehen anhand der eingegebenen Punkte einen kleineren Ausschnitt zu erstellen und diesen an \texttt{SAM} weiterzugeben als Bild.
+Dieses Vorgehen wurde nicht weiter untersucht und daher auch nicht in der finalen Evaluierung berücksichtigt.
+
+\begin{figure}[H]
+  \begin{minipage}{0.48\textwidth}
+    Bei \texttt{SAM} ist wie bei der alleinigen Verwendung von \texttt{Florence OCR} der Recall in bei jeder Art der Vorverarbeitung im Schnitt am höchsten.
+    \texttt{SAM} zusätzlich zu \ac{ocr} erzielt im Schnitt niedrigere Ergebnisse beim Slicing als Vorverarbeitung. Auffällig ist hier das der IoU Score im Schnitt bei der Verwendung
+    der Transformationen und des Slicings zusammen besser ist als nur bei der reinen Verwendung des Slicings. Dies ist anders als bei der Verwendung von \texttt{Florence OCR}  alleine.
+    \texttt{SAM} verbesserte die Ergebnisse im Vergleich zu \texttt{Florence OCR}  bei der Verwendung von rohen und nur transformierten Bildern.
+    Im Schnitt konnte \texttt{SAM} nicht das Ergebnis einer reinen Verwendung von \ac{ocr} verbessern. Die Verwendung von \texttt{Florence OCR}  auf sliced Bildern lieferte das beste Ergebnis.
+  \end{minipage}
+  \hspace{0.02\textwidth}
+  \begin{minipage}{0.5\textwidth}
+    \includegraphics[width=\linewidth]{img/SAMocrRes.png}
+    \caption{Ergebnisse Florence OCR mit SAM}
+  \end{minipage}
+\end{figure}
+
+Allerdings konnte \texttt{SAM} eine Verbesserung der Precision erzielen, um durchschnittlich rund 0,05 auf den rohen Bildern. Dies ist darauf zurückzuführen, dass \texttt{Florence} hier zum Teil Boxen ausgegeben hat die nur
+auf einer weißen Fläche Lagen. Hier hat \texttt{SAM} zum Teil eine leere Maske ausgegeben. Es wurde also keine Box erkannt, womit der Fehler von \ac{ocr} korrigiert wurde. Eine weitere exploration von \texttt{SAM}
+könnte aufgrund dieses Erfolges weitere Fortschritte bringen. \texttt{SAM} liefert auch einen Konfidenzwert. Es wäre denkbar, dass hier ein Schwellwert festgelegt werden könnte. Wenn das
+Modell keine Maske mit einer ausreichend hohen Konfidenz erzeugt, könnte die Ausgabe verworfen werden als in der Nachbearbeitung.
+
+
+
+
+
+
+

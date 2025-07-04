@@ -570,26 +570,37 @@ Da die Ausgabe des Modells bereits Bounding-Boxen enthält, ist keine Konvertier
 \autor{Robin Bartels}
 
 Das Modell wird geladen von der Plattform Huggingface mit den vortrainierten Gewichten. \cite{florence2Microsoft} Es wird zur Vorbereitung der Bildeingaben zusätzlich zu den Vorverarbeitungsschritten,
-welche im Rahmen dieses Projektes erstellt wurden, der auf Huggingface hinterlegte Preprocessor verwendet. Es wird das Bild übergeben. Als Prompt wird \texttt{<OCR\_WITH\_REGION>} übergeben.
-Dies erzeugt neben der Erkennung von Buchstaben auch zu einer Ausgabe von Boxen. Es handelt sich nicht hier um einen simplen vorgegebenen Prompt von Microsoft. Die Boxen die ausgegeben werden sind Quadboxen.
-Es werden zu jeder der vier Ecken X und Y Koordinate ausgegeben. Es werden im Kontext dieses Projektes nur Quadrate benötigt.
-Das heißt es müssen nur 2 gegenüberliegende Ecken definiert sein. Es wird also die Ausgabe im Format für die Evaluierung angepasst gemäß dem Zielformat. Die Quadboxen zuvor
-enthielten nur redundante Informationen da nur Quadrate ausgegeben wurden. Es kommt bei der Umwandlung also zu keinem Informationsverlust.
+welche im Rahmen dieses Projektes erstellt wurden, der auf Huggingface {florence2Microsoft} hinterlegte Preprocessor verwendet. Es wird das Bild übergeben. Als Prompt wird \texttt{<OCR\_WITH\_REGION>} übergeben.
+Dies führt neben der Erkennung von Buchstaben auch zu einer Ausgabe von Boxen. Es handelt sich hier um einen simplen, vorgegebenen Prompt von Microsoft. Die Boxen, die ausgegeben werden, sind Quad Boxen.
+Es werden zu jeder der vier Ecken X und Y Koordinaten ausgegeben. Es werden im Kontext dieses Projektes nur Quadrate benötigt.
+Das heißt, es müssen nur 2 gegenüberliegende Ecken definiert sein. Es wird also die Ausgabe im Format für die Evaluierung angepasst gemäß dem Zielformat, das nur die Koordinate von der linken oberen und der rechten unteren Ecke enthält. Die Quadboxen zuvor enthielten nur redundante Informationen, da nur Quadrate ausgegeben wurden. Es kommt bei der Umwandlung also zu keinem Informationsverlust.
 
-Mittels der Transformers library wurde \texttt{microsoft/Florence-2-base-ft} von Huggingface heruntergeladen und lokal verwendet
+\texttt{microsoft/Florence-2-base-ft} wurde von Huggingface heruntergeladen und lokal ausgeführt.
 \cite{florence2Microsoft}
+
+Hierbei wurde auch betrachtet, ob die Rotation der Bilder einen Einfluss auf die Erkennung hat. Dafür wurde eine Rotations-Methode implementiert.
+Dabei konnten keine Hinweise auf eine Verbesserung gefunden werden im Verlauf, wodurch entschieden wurde, dies bei der Evaluation nicht explizit weiter zu untersuchen.
+
 
 
 
 \subsubsection{SAM}
 \autor{Robin Bartels}
 
-Das Modell \texttt{sam\_vit\_b\_01ec64.pth} wurde vorab heruntergeladen von GitHub \cite{segmentAnything}.
-An SAM wird das Eingabebild und das Ergebnis von Ocr als Prompt Inform von Input Boxen übergeben.
-SAM kann jeweils unterschiedliche Masken mit einem Konfidenzwert ausgeben. Es wird die Maske mit dem höchsten Konfidenzwert Empfangen.
-Die Ausgabe von SAM ist eine binäre Maske. Es werden also Pixeldaten ausgegeben mit Werten von 0 oder 1 für ein Pixel. Die Zielausgabe sind Boxen.
-Es muss also ein Umwandlungsschritt erflogen. Hierbei wird die Funktion zur Umwandlung von Felix Dirksen verwendet siehe folgender Abschnitt \"Aufbereitung der Vorhersage\",
+Das Modell \texttt{sam\_vit\_b\_01ec64.pth} wurde vorab heruntergeladen von GitHub \cite{segmentAnything}. Das Modell wird lokal ausgeführt.
+An \texttt{SAM} wird das Eingabebild und das Ergebnis von \ac{ocr} als Prompt Inform von Input Boxen übergeben.
+\texttt{SAM} kann jeweils unterschiedliche Masken mit einem Konfidenzwert ausgeben. Es wird die Maske mit dem höchsten Konfidenzwert empfangen.
+Die Ausgabe von \texttt{SAM} ist eine binäre Maske. Es werden also Pixeldaten ausgegeben mit Werten von 0 oder 1 für ein Pixel. Die Zielausgabe sind Boxen.
+Es muss also ein Umwandlungsschritt erfolgen. Hierbei wird die Funktion zur Umwandlung von Felix Dirksen verwendet siehe folgender Abschnitt \"Aufbereitung der Vorhersage\",
 um aus der Binärmaske eine Menge von Boxen zu generieren.
+
+Auf 5 getesteten Bildern werden die Prompt Boxen in einem Schritt übergeben. Hierbei konnten keine sinnvollen Masken generiert werden.
+Daher wird dieser Schritt aus Zeitgründen nicht weiter berücksichtigt. Stattdessen wird jede Box einzeln an \texttt{SAM} übergeben.
+Das bedeutet folglich, dass es pro erkanntem Zeichenabschnitt zu einer Inference von \texttt{SAM} kommt.
+
+Es wurden außerdem für \texttt{SAM} Funktionen entwickelt, um aus der Ground Truth einen Punkt pro Box zu extrahieren. Diese Punkte werden als Prompt an \texttt{SAM} übergeben.
+Dabei soll das Modell weiter untersucht werden und festgelegt, werden wie geeignet es wäre, wenn man einen Inputpunkt pro Bemessung in den Bildern hat. 
+
 
 
 

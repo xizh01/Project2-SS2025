@@ -76,35 +76,37 @@ Anschließend wird das neue \texttt{OWLv2}-Modell auf den automatisch gelabelten
 \subsubsection{SAM}
 \autor{Robin Bartels}
 
-Das Segment Anything Model (SAM) ist ein von Meta AI entwickeltes Foundation Model. Als Foundation Model soll es ein auf einer ausreichend breiten Datenbasis
-vortrainiertes Modell sein, das als anpassbare Grundlage für spezialisierte nachgelagerten Aufgaben dienen kann. SAM wurde auf dem SA-1B Datensatz trainiert,
+Das Segment Anything Model (\texttt{SAM}) ist ein von Meta AI entwickeltes Foundation Model. Als Foundation Model soll es ein auf einer ausreichend breiten Datenbasis
+vortrainiertes Modell sein, das als anpassbare Grundlage für spezialisierte nachgelagerten Aufgaben dienen kann. \texttt{SAM} wurde auf dem SA-1B Datensatz trainiert,
 was ihm eine hohe Zero-Shot-Generalisierungsfähigkeit
 verleiht.
-SAM ermöglicht Prompt-gesteuerte Segmentierung. Anstatt auf einen festen Satz von Objektklassen trainiert zu sein, kann das Modell interaktiv durch verschiedene Eingabe-Prompts dazu
+
+\texttt{SAM} ermöglicht Prompt-gesteuerte Segmentierung. Anstatt auf einen festen Satz von Objektklassen trainiert zu sein, kann das Modell interaktiv durch verschiedene Eingabe-Prompts dazu
 veranlasst werden, Objekte in einem Bild zu segmentieren. Diese Prompts können in Form von Punkten die entweder Hintergrund-Punkte oder Vordergrund-Punkte sind, Bounding Boxes oder 
-Masken in Form von Pixeln bereitgestellt werden. Basierend auf diesem Input generiert SAM Segmentierungsmasken. Diese zielen darauf ab, SAM in Szenarien einzusetzen,
+Masken in Form von Pixeln bereitgestellt werden. Basierend auf diesem Input generiert \texttt{SAM} Segmentierungsmasken. Diese zielen darauf ab, \texttt{SAM} in Szenarien einzusetzen,
 für die keine spezifischen Trainingsdaten verfügbar sind. Es ist also eine Zero-Shot Klassifikation möglich.
-Für die vorliegende Arbeit soll die Generalisierungsfähigkeit von SAM geprüft werden, um Messwerte in den zuvor beschriebenen Zeichnungen zu finden. Dieser Ansatz beinhaltet also kein
+Für die vorliegende Arbeit soll die Generalisierungsfähigkeit von \texttt{SAM} geprüft werden, um Messwerte in den zuvor beschriebenen Zeichnungen zu finden. Dieser Ansatz beinhaltet also kein
 eigenes Training und damit keinen Trainingsdatensatz.
-Es wird angenommen, dass das Verzichten auf Prompts keine Möglichkeit ist. Es wird nicht angenommen, für diese Arbeit, dass SAM, was auf allgemeinen Bildern trainiert wurde, 
-Messwerte in CAD Zeichungen ohne Prompt segmentiert. Diese Art der Verwendung von SAM wurde nicht untersucht. SAM ist dazu entwickelt, Objekte in Bilder zu segmentieren. Ein Objekt wäre auch ein 
+
+Es wird angenommen, dass das Verzichten auf Prompts keine Möglichkeit ist. Es wird nicht angenommen, für diese Arbeit, dass \texttt{SAM}, was auf allgemeinen Bildern trainiert wurde, 
+Messwerte in CAD Zeichungen ohne Prompt segmentiert. Diese Art der Verwendung von \texttt{SAM} wurde nicht untersucht. \texttt{SAM} ist dazu entwickelt, Objekte in Bilder zu segmentieren. Ein Objekt wäre auch ein 
 Bild, das in der Zeichnung eingefügt wird oder Formen, die gezeichnet sind. Diese Grundannahme führt zu der Entscheidung, dass ein Prompt gefunden werden muss. Hierbei gibt es die Möglichkeit
-zunächst Boxen mit einem OCR-Modell zu erstellen und diese als Prompt an SAM weiterzugeben. Dies ist ein Vorgehen das hier evaluiert wird. Dafür wird das Florence2-OCR Modell getestet.
+zunächst Boxen mit einem \ac{ocr}-Modell zu erstellen und diese als Prompt an \texttt{SAM} weiterzugeben. Dies ist ein Vorgehen das hier evaluiert wird. Dafür wird das Florence2-OCR Modell getestet.
 \cite{samPaper}
 \cite{segmentAnything}
 
 
 \subsubsection{Florence OCR}
 \autor{Robin Bartels}
-
-Es wird das von Microsoft vortrainierte Foundation Modell \texttt{Florence 2}, das im Juni 2024 veröffentlicht wurde und für OCR verwendet werden kann. OCR als Optical Character Recognition
+Das grundlegende Modell ist florence2. Dies ist ein Foundation Modell für Vision Aufgaben. \cite{florence2}
+Es wird das von Microsoft vortrainierte Modell  verwendet, das im Juni 2024 veröffentlicht wurde und für \ac{ocr} verwendet werden kann. \ac{ocr} als Optical Character Recognition
 ist der Vorgang der Erkennung von Zeichen wie zum Beispiel Buchstaben und Zahlen in Pixeldaten. Es kann also Text in verschiedenen Formen in Bildern gefunden werden.
 Das Modell kann Text ausgeben den es in Bildern erkannt hat. Es ist aber auch dafür entwickelt, Bounding Boxes auszugeben an der Position, an der es diesen Text erkannt hat. 
 
-Florence 2 wurde mit dem FLD-5B-Datensatz trainiert. Dieser Datensatz umfasst 126 Millionen Bilder und enthält 5,4 Milliarden Annotationen.
+Dieses Florence 2 wurde mit dem FLD-5B-Datensatz trainiert. Dieser Datensatz umfasst 126 Millionen Bilder und enthält 5,4 Milliarden Annotationen.
 Verwendet wurde die Variante Florence-2-base mit rund 0,23 Milliarden Parametern.
 
-Dieses Modell soll wie zuvor beschrieben für SAM zur Generierung von Bounding Boxes als Prompt verwendet werden. Aber auch die Ausgaben ohne Verwendung von SAM sollen evaluiert werden.
-Es muss auch festgestellt werden können ob SAM die Ergebnisse von FlorenceOCR verbessern kann.
+Dieses Modell soll wie zuvor beschrieben für \texttt{SAM} zur Generierung von Bounding Boxes als Prompt verwendet werden. Aber auch die Ausgaben ohne Verwendung von \texttt{SAM} sollen evaluiert werden.
+Es muss auch festgestellt werden können ob \texttt{SAM} die Ergebnisse von \texttt{FlorenceOCR} verbessern kann.
 \cite{florence2}
 \cite{florence2Microsoft}

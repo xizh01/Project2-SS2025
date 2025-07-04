@@ -1,22 +1,23 @@
+\newpage
 \section{Fazit}
-\autor{Felix Dirksen}
+\autor{Robin Bartels}
 
-Zusammenfassend lässt sich festhalten, dass \texttt{OWLv2} fur die Aufgabe das mit Abstand beste der getesteten Modelle ist, da es als einziges eine hohe Erkennungsgenauigkeit auf 
+Zusammenfassend lässt sich festhalten, dass \texttt{OWLv2} fur die Aufgabe das mit Abstand beste der getesteten Modelle ist, da es als einziges eine hohe Erkennungsgenauigkeit auf
 unbearbeiteten technischen Zeichnungen ohne jegliche Vorverarbeitung erzielt. Im Gegensatz dazu war die Leistungsfähigkeit anderer Modelle wie \texttt{CLIPSeg} oder \texttt{Florence OCR}
-stark von gezielten Vorverarbeitungsschritten, insbesondere der Aufteilung der Bilder in Segmente, abhängig, um überhaupt brauchbare Ergebnisse zu liefern. Diese Ergebnisse 
-unterstreichen, dass es keine universell gültige Vorverarbeitungsstrategie gibt und die Auswahl des Modells sowie der dazugehörigen Bildtransformationen entscheidend für den 
+stark von gezielten Vorverarbeitungsschritten, insbesondere der Aufteilung der Bilder in Segmente, abhängig, um überhaupt brauchbare Ergebnisse zu liefern. Diese Ergebnisse
+unterstreichen, dass es keine universell gültige Vorverarbeitungsstrategie gibt und die Auswahl des Modells sowie der dazugehörigen Bildtransformationen entscheidend für den
 Erfolg bei der automatisierten Bemaßungsextraktion sind.
 
-SAM ist besonders abhängig von Prompts die nicht direkt selbst angegeben werden, sondern generiert werden müssten. Hierbei konnte es aber nicht einmal die Qualität der eingegebenen
+\texttt{SAM} ist besonders abhängig von Prompts, die nicht direkt selbst angegeben werden, sondern generiert werden müssen. Hierbei konnte es aber nicht einmal die Qualität der eingegebenen
 Inputboxen von \texttt{Florence OCR} verbessern. Der Vorgang war zusätzlich zu den genannten Vorverarbeitungsschritten sehr Aufwendig da 2 neuronale Netze aufgerufen werden mussten und die
-Boxen von OCR einzeln an SAM übergeben werden mussten. Es war pro erkannter Box eine Inference von SAM Notwendig.
+Boxen von \ac{ocr} einzeln an SAM übergeben werden mussten. Es war pro erkannter Box eine Inference von \texttt{SAM} Notwendig.
 Die Stärke von Modellen wie \texttt{OWLv2} mit nur einem einzelnen Prompt und der Bildeingabe zu arbeiten wird hier im Vergleich besonders deutlich.
 
-Das Verbesserungspotenzial von \texttt{SAM} hängt ab von einer stärkeren Möglichkeit Prompts zu generieren. Von einem OCR ist kein Gesamtverständnis der Zeichnung 
-zu erwarten da hier erstmal nur Zeichen gefunden werden. Dieses Gesamtverständnis konnte \texttt{SAM} in dieser Methode nicht ergänzen.
+Das Verbesserungspotenzial von \texttt{SAM} hängt von der starken Möglichkeit, Prompts zu generieren ab. Von einem \ac{ocr} ist kein Gesamtverständnis der Zeichnung
+zu erwarten, da hier erstmal nur Zeichen gefunden werden. Dieses Gesamtverständnis konnte \texttt{SAM} in dieser Methode nicht ergänzen.
 
-\texttt{OWLv2} würde nach diesen Ergebnissen für die zugrundeliegende Aufgabenstellung gewählt werden. 
-
+\texttt{OWLv2} würde nach diesen Ergebnissen für die zugrundeliegende Aufgabenstellung gewählt werden. Die Leistung des Modelles könnte bereits einen Mehrwert in der Realität
+schöpfen in unterstützender Form. Für eine vollständige Automatisierung sollten jedoch weitere Verbesserungsmöglichkeiten ergründet werden.
 
 
 
