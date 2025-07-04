@@ -214,6 +214,7 @@ Ein zentrales Ziel der Vorverarbeitung bestand darin, die eigentlichen Produktze
 um den Fokus der nachfolgenden Modellanwendung auf die Bemaßungselemente zu lenken. Da viele der dargestellten Bauteile geometrisch simpel aufgebaut sind \-–
 insbesondere in Form von rechten Winkeln, horizontalen und vertikalen Linien \-– erschien es vielversprechend, diese Linienstrukturen gezielt zu eliminieren.
 
+\newpage
 Zur Umsetzung dieses Ziels wurden morphologische Transformationen eingesetzt. Diese Techniken aus der Bildverarbeitung basieren auf der Formanalyse von Pixelmustern
 und werden insbesondere zur Strukturverstärkung oder -unterdrückung verwendet. Zwei grundlegende Operatoren sind dabei das Opening und das Closing:
 
@@ -259,6 +260,7 @@ diff_v = cv2.subtract(diff_h, open_v)
 im_result = cv2.bitwise_not(diff_v)
 \end{verbatim}
 
+\newpage
 Die Zwischenbilder nach jedem Schritt wurden gespeichert, um die Wirkung der Filterung nachvollziehbar zu machen (siehe vorheriger Abschnitt).
 Diese Methode erwies sich als effektiv, um den Hauptanteil der rechteckigen Bauteildarstellung zu entfernen, sodass vorrangig die Beschriftungen, Maßlinien oder Pfeile erhalten blieben.
 
@@ -301,6 +303,7 @@ rotated_image = rotate_image(resulting_image, -60)
 final_image = center_crop_to_original(rotated_image, original_shape)
 \end{verbatim}
 
+\newpage
 Die Funktion \texttt{center\_crop\_to\_original()} stellt dabei sicher, dass das am Ende entstandene Bild wieder die Originalgröße besitzt und somit mit den vorherigen Bearbeitungsschrittenkonsistent weiterverwendet werden kann.
 
 Im Ergebnis dieser Schritte wurde eine deutliche Reduktion der ursprünglichen Linienstrukturen erzielt. Abbildung~\ref{fig:morphcompare} zeigt exemplarisch den Vergleich 
